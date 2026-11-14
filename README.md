@@ -1,2 +1,8 @@
-# babalebay-data-ml
-Jupyter Notebooks, pengumpulan data, skrip cleaning &amp; preprocessing data, serta eksplorasi dataset (EDA) untuk menghasilkan dataset bersih siap latih bagi AI Engineer.
+# Babalebay Data Science
+
+Repository untuk pengumpulan, eksplorasi, dan pembersihan dataset proyek Capstone tim **Babalebay**.
+
+## Ruang Lingkup
+- Pengumpulan data (*data collection*) dan *Exploratory Data Analysis* (EDA).
+- Pembersihan data (*data cleaning*) dan *preprocessing*.
+- Penyediaan *dataset* siap latih (*clean dataset*) untuk tim AI Engineer.
