@@ -1,34 +1,34 @@
 # Draf Skema Dataset Intent Kos Babalebay
 
-Draf ini menunggu kesepakatan tim AE. Dataset ini untuk klasifikasi intent dari pertanyaan berbahasa Indonesia. Setiap baris memuat satu pertanyaan dan satu label intent.
+Draf untuk dibahas dengan tim AE. Satu baris berisi satu pertanyaan berbahasa Indonesia dan satu label intent.
 
 ## Format CSV
 
-Gunakan CSV UTF-8 dengan pemisah koma dan header `id,text,intent,group_id,split`. Apit teks yang mengandung koma atau tanda kutip dengan tanda kutip ganda. Gandakan tanda kutip ganda yang muncul di dalam teks.
+Pakai CSV UTF-8 dengan pemisah koma dan header `id,text,intent,group_id,split`. Kalau teks berisi koma atau tanda kutip, apit teks dengan tanda kutip ganda. Gandakan tanda kutip ganda di dalam teks.
 
 | Kolom | Isi |
 | --- | --- |
-| `id` | ID unik dan stabil untuk setiap pertanyaan, misalnya `INT-0001`. |
-| `text` | Pertanyaan pengguna yang utuh dan tidak kosong. Gunakan variasi bahasa baku dan percakapan. |
+| `id` | ID unik dan tetap untuk tiap pertanyaan, misalnya `INT-0001`. |
+| `text` | Pertanyaan utuh. Pakai variasi bahasa baku dan sehari-hari. |
 | `intent` | Tepat satu dari lima label di bawah. |
-| `group_id` | ID kelompok, misalnya `GRP-0001`. Gunakan ID yang sama untuk parafrasa atau variasi dari skenario atau templat dasar yang sama. Pertanyaan yang berdiri sendiri mendapat ID kelompok tersendiri. |
-| `split` | Salah satu dari `train`, `validation`, atau `test`. Seluruh baris dengan `group_id` yang sama berada dalam split yang sama. |
+| `group_id` | ID kelompok, misalnya `GRP-0001`. Satukan parafrasa dan variasi dari skenario atau templat yang sama. Beri pertanyaan yang berdiri sendiri ID kelompok baru. |
+| `split` | `train`, `validation`, atau `test`. Semua baris dalam satu kelompok masuk ke split yang sama. |
 
 ## Label dan batasnya
 
 | Label | Informasi yang diminta |
 | --- | --- |
-| `check_payment_status` | Status tagihan tertentu, misalnya apakah tagihan sudah dibayar, lunas, atau baru dibayar sebagian. |
+| `check_payment_status` | Status tagihan tertentu, misalnya sudah dibayar, lunas, atau baru dibayar sebagian. |
 | `check_due_date` | Tanggal atau batas waktu membayar tagihan. |
-| `check_outstanding_payment` | Sisa nominal yang harus dibayar atau daftar tagihan yang masih tersisa. |
-| `payment_summary` | Riwayat pembayaran atau rekap nominal yang sudah dibayar dalam suatu periode. |
-| `out_of_scope` | Permintaan di luar empat fungsi pembayaran tersebut, misalnya fasilitas kos atau perubahan jadwal piket. |
+| `check_outstanding_payment` | Sisa yang perlu dibayar atau daftar tagihan yang masih tersisa. |
+| `payment_summary` | Riwayat pembayaran atau total yang sudah dibayar dalam suatu periode. |
+| `out_of_scope` | Permintaan di luar empat label tadi, misalnya soal parkir atau jadwal piket. |
 
-Tentukan label dari informasi yang diminta. Pertanyaan tentang apakah tagihan sudah lunas masuk `check_payment_status`. Pertanyaan tentang berapa rupiah yang masih harus dibayar masuk `check_outstanding_payment`. Pertanyaan tentang berapa rupiah yang sudah dibayar selama suatu periode masuk `payment_summary`. Jika satu kalimat memuat beberapa permintaan atau maksudnya ambigu, tinjau bersama AE sebelum memasukkannya ke dataset.
+Pilih label dari yang ditanyakan. Kalau satu kalimat berisi beberapa permintaan atau maksudnya belum jelas, bahas dengan AE sebelum memasukkannya ke dataset.
 
 ## Contoh sintetis
 
-Semua pertanyaan, ID, dan penempatan `split` di bawah dibuat untuk mengilustrasikan format dan pengelompokan.
+Pertanyaan, ID, dan split di bawah semuanya contoh.
 
 ```csv
 id,text,intent,group_id,split
@@ -44,8 +44,8 @@ INT-0009,Di kos ini ada tempat parkir sepeda nggak?,out_of_scope,GRP-0008,train
 INT-0010,Bisa bantu ubah jadwal piket dapur?,out_of_scope,GRP-0009,test
 ```
 
-## Pemeriksaan sebelum handoff ke AE
+## Cek sebelum diserahkan ke AE
 
-- Periksa header, ID unik, teks terisi, dan nilai `intent` serta `split` sesuai daftar. Tinjau label yang meragukan bersama AE.
-- Cari duplikat setelah menormalkan spasi, kapitalisasi, dan tanda baca untuk pemeriksaan. Kelompokkan parafrasa dan variasi templat sebelum membagi data, lalu pastikan setiap `group_id` muncul di satu split saja. Pertahankan split uji untuk evaluasi. Target Minggu 2 adalah 100 pertanyaan uji, 20 per label.
-- Simpan dataset berlabel di `data/intent/` dan serahkan melalui kanal privat yang disepakati dengan AE. Gunakan pertanyaan sintetis tanpa nama, inisial, ID penghuni asli, atau informasi modal sesuai [aturan anonimisasi](../reports/anonymization_rules.md).
+- Cek header, ID unik, teks terisi, serta nilai `intent` dan `split`. Bahas label yang meragukan dengan AE.
+- Samakan spasi, kapitalisasi, dan tanda baca saat mencari duplikat. Kelompokkan parafrasa dan variasi templat sebelum membagi data. Cek agar tiap `group_id` hanya ada di satu split. Simpan set uji untuk evaluasi. Target Minggu 2 adalah 100 pertanyaan uji, 20 per label.
+- Simpan dataset di `data/intent/` dan serahkan lewat kanal privat yang disepakati dengan AE. Pakai pertanyaan sintetis tanpa nama, inisial, ID penghuni asli, atau informasi modal. Lihat [aturan anonimisasi](../reports/anonymization_rules.md).
