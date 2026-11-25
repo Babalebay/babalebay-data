@@ -1,0 +1,19 @@
+# Data privat. Hanya penanda folder yang boleh masuk Git.
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/data/intent/*
+!/data/intent/.gitkeep
+
+# Rahasia dan file lokal Python/Jupyter
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

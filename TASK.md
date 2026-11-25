@@ -74,7 +74,7 @@ babalebay-data/
 
 **Bagus — Data Preparation & Intent Dataset**
 
-- [ ] Siapkan kerangka repository DS dan `.gitignore`; pastikan data asli tidak terunggah ke Git.
+- [x] Siapkan kerangka repository DS dan `.gitignore`; pastikan data asli tidak terunggah ke Git.
 - [ ] Kumpulkan/inventarisasi pembukuan Kos Babalebay **2021–2025** (Excel/PDF) yang diizinkan owner; catat sumber, periode, kelengkapan, dan batas penggunaan.
 - [ ] Tentukan aturan **anonimisasi** identitas penghuni; pastikan dataset yang dibagikan tidak memuat data pribadi/sensitif tanpa izin.
 - [ ] Petakan kolom kamar, tagihan, pembayaran, jatuh tempo, status/persetujuan pembayaran; susun **data dictionary awal**.
