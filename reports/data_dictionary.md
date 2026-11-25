@@ -1,0 +1,23 @@
+# Kamus Data Awal Pembayaran Kos Babalebay
+
+Pemetaan ini menggunakan pembukuan Excel `SRC-001` dan `SRC-002` untuk lingkup 2021–2025. Rujukan berkas dan cakupannya tersedia di [inventaris sumber](source_inventory.md). Posisi kolom dapat bergeser antarlembar. Cocokkan judul kolom dan blok transaksi sebelum mengambil data. Nomor lembar di bawah dihitung dari urutan tab, mulai dari 1.
+
+## Pemetaan kolom
+
+| Kolom hasil | Tipe | Kolom atau bagian sumber | Aturan pengisian |
+| --- | --- | --- | --- |
+| `kode_kamar` | Teks | `PERINCIAN` (C) pada buku kas bulanan jika baris menyebut kamar. Cocokkan dengan daftar `KAMAR` atau `No Kamar` (A), misalnya `SRC-001` lembar 51–52 dan `SRC-002` lembar 22–23. | Ambil kode kamar yang dapat dikenali. Simpan sebagai teks agar awalan dan nol di depan tetap utuh. Jika kode belum dapat dipastikan, biarkan kosong. |
+| `periode_tagihan` | Bulan (`YYYY-MM`) | Judul bulan pada lembar pembukuan dan `KETERANGAN` jika transaksi menyebut periode sewa. | Isi jika periode sewa dapat dikaitkan dengan tagihan berdasarkan sumber. Tanggal transaksi dan bulan lembar membantu penelusuran. Biarkan kosong bila periode sewa belum dapat dipastikan. |
+| `nominal_tagihan` | Desimal (rupiah) | `Harga` (F) pada blok bulanan. Lihat juga `PERINCIAN` dan `KETERANGAN` untuk konteks sewa atau penagihan. | Perlakukan `Harga` sebagai calon tarif atau nominal tagihan. Isi nominal tagihan hanya bila sumber mendukung jumlah yang benar-benar ditagih untuk kamar dan periode terkait. Jika yang tersedia hanya nilai penerimaan atau tarif, biarkan kosong. |
+| `tanggal_pembayaran` | Tanggal (`YYYY-MM-DD`) | `DATE` (B) di blok utama. Ada `DATE` (O) di blok kedua `SRC-001` lembar 13–14. | Ambil tanggal dari baris penerimaan sewa yang teridentifikasi. Jika tanggal kosong atau ambigu, biarkan kosong. |
+| `nominal_pembayaran` | Desimal (rupiah) | `DEBET`, `DEBET KAMAR`, atau `DEBIT` pada baris penerimaan sewa (umumnya G, atau T pada blok kedua `SRC-001` lembar 13–14). | Ambil nilai kas masuk yang dapat dikaitkan dengan pembayaran sewa. Pisahkan deposit, penerimaan lain, dan pengeluaran. Abaikan subtotal, saldo, dan rekap agar transaksi tidak dihitung ulang. |
+| `tanggal_jatuh_tempo` | Tanggal (`YYYY-MM-DD`), boleh kosong | Catatan jatuh tempo pada `KETERANGAN`, misalnya `SRC-001` lembar 5, 8, 13, dan 28 di kolom J. | Isi jika tanggal lengkap dapat ditetapkan dari bukti eksplisit yang terkait dengan tagihan. Untuk catatan yang hanya menyebut hari, tanggal yang ambigu, atau sumber kosong, simpan `null` dan tampilkan **Tidak diketahui**. |
+| `status_pembayaran` | Kategori `lunas`, `parsial`, `tidak_diketahui` | Diturunkan dari `nominal_tagihan` dan pembayaran yang dapat dialokasikan ke tagihan tersebut. | Untuk tagihan dengan nominal positif yang terverifikasi, gunakan `lunas` jika total pembayaran yang cocok sama dengan nominal tagihan dan `parsial` jika totalnya positif dan kurang dari nominal tagihan. Gunakan `tidak_diketahui` saat nominal belum jelas, pembayaran belum dapat dicocokkan, atau kelebihan pembayaran masih ditinjau. |
+| `status_persetujuan` | Kategori `disetujui`, `ditolak`, `tidak_diketahui` | Kolom persetujuan eksplisit belum teridentifikasi. Di `SRC-002`, `M.PAYMENT` dan `Methode payment` berkaitan dengan metode pembayaran. Ada juga catatan status di bagian kamar. | Isi `disetujui` atau `ditolak` hanya dari bukti persetujuan atau penolakan yang merujuk pada pembayaran terkait. Isi `tidak_diketahui` bila bukti belum tercatat. Pertahankan kolom ini terpisah dari `status_pembayaran`. |
+
+## Pencocokan dan keterbatasan sumber
+
+- Cocokkan tagihan dan pembayaran dengan bukti yang mengaitkan keduanya, misalnya rujukan transaksi atau kombinasi kamar, periode sewa, dan `id_penghuni` internal yang telah diverifikasi. Pembayaran dengan nominal sama atau tanggal berdekatan saja masih perlu ditinjau. Jika beberapa pembayaran cocok dengan satu tagihan, jumlahkan pembayaran yang sudah teralokasi dan hitung tiap transaksi sekali.
+- Lembar pendukung 2021 mencakup catatan meter air (`SRC-001` lembar 49 dan `SRC-002` lembar 20). Gunakan catatan meter sesuai peruntukannya. Lembar pembukuan bulanan yang tersedia mulai Desember 2021.
+- Juli 2025 memiliki beberapa versi di kedua sumber. Simpan rujukan berkas, lembar, dan baris secara privat agar versi dapat dibandingkan sebelum penggabungan. Catatan dengan kamar, periode, atau nilai yang meragukan tetap perlu ditinjau sebelum dipakai untuk menghitung status.
+- Ikuti [aturan anonimisasi](anonymization_rules.md) saat menyiapkan data kerja dan keluaran. Informasi modal serta pengenal penghuni asli dikeluarkan dari materi yang dibagikan.
