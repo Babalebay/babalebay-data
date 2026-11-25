@@ -76,7 +76,7 @@ babalebay-data/
 
 - [x] Siapkan kerangka repository DS dan `.gitignore`; pastikan data asli tidak terunggah ke Git.
 - [x] Kumpulkan/inventarisasi pembukuan Kos Babalebay **2021–2025** (Excel/PDF) yang diizinkan owner; catat sumber, periode, kelengkapan, dan batas penggunaan.
-- [ ] Tentukan aturan **anonimisasi** identitas penghuni; pastikan dataset yang dibagikan tidak memuat data pribadi/sensitif tanpa izin.
+- [x] Tentukan aturan **anonimisasi** identitas penghuni; pastikan dataset yang dibagikan tidak memuat data pribadi/sensitif tanpa izin. Lihat [aturan anonimisasi](reports/anonymization_rules.md).
 - [ ] Petakan kolom kamar, tagihan, pembayaran, jatuh tempo, status/persetujuan pembayaran; susun **data dictionary awal**.
 - [ ] Bersama AE, sepakati format pertanyaan, label, dan contoh untuk lima intent: `check_payment_status`, `check_due_date`, `check_outstanding_payment`, `payment_summary`, `out_of_scope`.
 
