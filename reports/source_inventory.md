@@ -4,10 +4,10 @@
 
 Kedua berkas Excel (`.xlsx`) diterima lewat email dari pemilik kos dan tersimpan di `data/raw/`. Untuk mengenali berkas, gunakan 12 karakter awal SHA-256 dari berkas terenkripsi.
 
-| ID sumber | SHA-256 (awal) | Tanggal diterima | Lembar bulanan           | Catatan                                                                           |
-| --------- | -------------- | ---------------- | ------------------------ | --------------------------------------------------------------------------------- |
-| `SRC-001` | `e440a4a6d30d` | 12 November 2026 | Desember 2021–Juli 2025  | Januari–November 2021 hanya ada di lembar pendukung. Juli 2025 punya dua lembar.  |
-| `SRC-002` | `d685f96002b4` | 28 Oktober 2026  | Juli 2025–September 2026 | Juli–Desember 2025 tercakup penuh. Ada lembar pendukung untuk periode sebelumnya. |
+| ID sumber | SHA-256 (awal) | Tanggal diterima | Bukti tanggal terima | Lembar bulanan           | Catatan                                                                           |
+| --------- | -------------- | ---------------- | --------------------- | ------------------------ | --------------------------------------------------------------------------------- |
+| `SRC-001` | `e440a4a6d30d` | 12 November 2026 | `SRC-001-email.png`   | Desember 2021–Juli 2025  | Januari–November 2021 hanya ada di lembar pendukung. Juli 2025 punya dua lembar.  |
+| `SRC-002` | `d685f96002b4` | 28 Oktober 2026  | `SRC-002-email.png`   | Juli 2025–September 2026 | Juli–Desember 2025 tercakup penuh. Ada lembar pendukung untuk periode sebelumnya. |
 
 ## Ringkasan cakupan per tahun
 
