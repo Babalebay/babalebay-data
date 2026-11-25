@@ -1,25 +1,26 @@
 # Inventaris Pembukuan Kos Babalebay 2021–2025
 
-## Daftar berkas
+## Berkas sumber
 
-Inventaris mencakup dua berkas Excel dari pembukuan Kos Babalebay yang tersedia di `data/raw/`. Nama referensi di bawah menggunakan 12 karakter pertama SHA-256 berkas terenkripsi agar tiap berkas dapat dikenali di penyimpanan privat.
+Kedua berkas Excel (`.xlsx`) berasal dari pembukuan Kos Babalebay dan tersimpan di `data/raw/`. Tanggal terima keduanya belum tercatat. Untuk mengenali berkas, gunakan 12 karakter awal SHA-256 dari berkas terenkripsi.
 
-| ID sumber | Nama referensi dan format | Asal berkas | Tanggal diterima | Periode tercatat | Kelengkapan dan catatan | Status izin pemilik dan tanggal konfirmasi | Cakupan dan batas penggunaan | Referensi bukti izin |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `SRC-001` | Pembukuan hingga Juli 2025 (Excel `.xlsx`, `e440a4a6d30d`) | Pembukuan Kos Babalebay | Belum tercatat | Lembar bulanan Desember 2021–Juli 2025. Lembar pendukung mencakup Januari–November 2021. | **Sebagian.** Lembar bulanan Januari–November 2021 belum tersedia. Ada dua lembar untuk Juli 2025. | Diizinkan dengan batasan, 13 November 2026 | Penggunaan untuk proyek ini. Sembunyikan informasi modal dan tulis nama sebagai inisial. | `IZIN-001` |
-| `SRC-002` | Pembukuan Juli 2025–September 2026 (Excel `.xlsx`, `d685f96002b4`) | Pembukuan Kos Babalebay | Belum tercatat | Lembar bulanan Juli 2025–September 2026. Periode dalam lingkup inventaris adalah Juli–Desember 2025, dengan lembar pendukung untuk periode sebelumnya. | **Lengkap** untuk enam bulan pada periode lembar bulanan 2025. Juli 2025 tumpang tindih dengan `SRC-001` dan sebagian nilai tersimpan berbeda. | Diizinkan dengan batasan, 13 November 2026 | Penggunaan untuk proyek ini. Sembunyikan informasi modal dan tulis nama sebagai inisial. | `IZIN-001` |
-
-- **Kelengkapan.** Periode diperiksa dari judul lembar, keterangan periode, dan tanggal di dalam pembukuan. Status `Lengkap` menunjukkan semua lembar bulanan untuk periode yang disebutkan tersedia. Kelengkapan dan akurasi transaksi per bulan masih perlu diperiksa.
-- **Izin pemilik.** `IZIN-001` merujuk pada konfirmasi pemilik melalui WhatsApp tanggal 13 November 2026 yang disampaikan oleh Bagus Uswanto. Cakupan berbagi data ke AE/FS belum dirinci dalam konfirmasi tersebut. Simpan berkas asli dan bukti izin di lokasi privat.
+| ID sumber | SHA-256 (awal) | Lembar bulanan | Catatan |
+| --- | --- | --- | --- |
+| `SRC-001` | `e440a4a6d30d` | Desember 2021–Juli 2025 | Januari–November 2021 hanya ada di lembar pendukung. Juli 2025 punya dua lembar. |
+| `SRC-002` | `d685f96002b4` | Juli 2025–September 2026 | Juli–Desember 2025 tercakup penuh. Ada lembar pendukung untuk periode sebelumnya. |
 
 ## Ringkasan cakupan per tahun
 
-Ringkasan membedakan lembar pembukuan bulanan dari lembar pendukung. Juli 2025 dihitung satu kali dalam cakupan tahunannya. Perbedaan antarlembar Juli 2025 perlu diperiksa sebelum penggabungan data.
+| Tahun | Lembar bulanan | Lembar pendukung | Cakupan bulanan |
+| --- | --- | --- | --- |
+| 2021 | Desember di `SRC-001` | Januari–November di kedua berkas | Sebagian |
+| 2022 | Januari–Desember di `SRC-001` | `SRC-002` | Lengkap |
+| 2023 | Januari–Desember di `SRC-001` | `SRC-002` | Lengkap |
+| 2024 | Januari–Desember di `SRC-001` | `SRC-002` | Lengkap |
+| 2025 | Januari–Juli di `SRC-001`, Juli–Desember di `SRC-002` | Tidak dirinci | Lengkap |
 
-| Tahun | ID sumber | Bulan yang tercakup | Bulan atau bagian yang belum tersedia | Status peninjauan |
-| --- | --- | --- | --- | --- |
-| 2021 | `SRC-001`, `SRC-002` | Januari–November di lembar pendukung pada kedua sumber. Desember di lembar bulanan `SRC-001`. | Lembar pembukuan bulanan Januari–November. | Sebagian |
-| 2022 | `SRC-001` (bulanan), `SRC-002` (pendukung) | Januari–Desember (12 bulan). | Semua bulan memiliki lembar pembukuan bulanan. | Lengkap |
-| 2023 | `SRC-001` (bulanan), `SRC-002` (pendukung) | Januari–Desember (12 bulan). | Semua bulan memiliki lembar pembukuan bulanan. | Lengkap |
-| 2024 | `SRC-001` (bulanan), `SRC-002` (pendukung) | Januari–Desember (12 bulan). | Semua bulan memiliki lembar pembukuan bulanan. | Lengkap |
-| 2025 | `SRC-001`, `SRC-002` | Januari–Juli di `SRC-001` dan Juli–Desember di `SRC-002` (12 bulan unik). | Semua bulan memiliki lembar pembukuan bulanan. Lembar Juli perlu dicocokkan. | Lengkap |
+Cakupan dicek dari judul lembar, keterangan periode, dan tanggal di pembukuan. `Lengkap` berarti semua lembar bulanan untuk tahun itu tersedia. Isi dan akurasi transaksi masih perlu dicek. Juli 2025 dihitung sekali. Karena sebagian nilainya berbeda antarberkas, cocokkan lembar Juli sebelum menggabungkan data.
+
+## Izin pemilik
+
+Kedua berkas boleh dipakai untuk proyek ini dengan dua syarat. Sembunyikan informasi modal dan tulis nama penghuni sebagai inisial. Bagus Uswanto menerima konfirmasi lewat WhatsApp pada 13 November 2026 (`IZIN-001`). Izin berbagi data ke AE/FS belum dirinci. Simpan berkas asli dan bukti izin di tempat privat.

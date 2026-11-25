@@ -1,23 +1,20 @@
 # Aturan Anonimisasi Data Penghuni Kos Babalebay
 
-Izin pemilik melalui WhatsApp pada 13 November 2026 menetapkan bahwa nama penghuni ditulis sebagai inisial dan informasi modal disembunyikan. Rujukan izin `IZIN-001` tercatat di [inventaris pembukuan](source_inventory.md).
+Pemilik mengizinkan penggunaan data lewat WhatsApp pada 13 November 2026. Nama penghuni pakai inisial dan informasi modal disembunyikan. Izin `IZIN-001` tercatat di [inventaris pembukuan](source_inventory.md).
 
-## Data kerja internal tim Data Science
+## Data kerja tim DS
 
-Salinan yang memuat inisial dan ID tetap bersifat privat karena identitas dapat ditelusuri melalui sumber atau daftar pemetaan.
-
-- Buat salinan kerja dari pembukuan asli. Simpan sumber asli, daftar pemetaan penghuni, dan salinan kerja di lokasi privat dengan akses sesuai kebutuhan tim DS.
-- Ubah nama menjadi huruf pertama setiap kata, dalam huruf kapital. Contoh sintetis `Rina Putri` menjadi `RP` dan `Rina` menjadi `R`. Biarkan inisial kosong jika nama sumber kosong. Gunakan inisial sebagai label tampilan internal.
-- Berikan `id_penghuni` yang unik dan stabil, misalnya `PH-0001`. Gunakan ID yang sama untuk setiap catatan milik penghuni yang sama setelah identitasnya diverifikasi di sumber privat. Berikan ID berbeda kepada penghuni dengan inisial yang sama. Tandai pencocokan yang meragukan untuk ditinjau sebelum menggabungkan catatan.
-- Keluarkan nama lengkap, kontak, alamat pribadi, nomor identitas, rekening, dan bukti transfer dari salinan kerja. Periksa juga teks bebas dan lampiran untuk informasi pengenal yang tersisip.
-- Keluarkan informasi modal dari salinan kerja dan semua materi proyek, termasuk baris atau kolom modal serta rumus, subtotal, dan grafik yang dapat mengungkap nilainya. Untuk angka yang mencampur modal dan pembayaran sewa, gunakan komponen pembayaran yang dapat dipisahkan dari sumber. Jika pemisahannya belum bisa diverifikasi, keluarkan angka campuran itu dari hasil.
+- Kerjakan dari salinan. Simpan berkas asli, salinan, dan daftar pemetaan ID di tempat privat dengan akses sesuai kebutuhan tim DS. Inisial dan ID masih bisa ditelusuri lewat sumber atau daftar itu.
+- Untuk tampilan internal, ambil huruf pertama tiap kata nama dan pakai huruf kapital. Contoh sintetis `Rina Putri` jadi `RP`, dan `Rina` jadi `R`. Kalau nama kosong, biarkan inisial kosong.
+- Beri tiap penghuni satu `id_penghuni` yang unik dan tetap, misalnya `PH-0001`. Pakai ID yang sama setelah catatannya cocok di sumber privat. Dua penghuni dengan inisial sama tetap punya ID berbeda. Kalau masih ragu, tandai untuk dicek sebelum menggabungkan catatan.
+- Buang nama lengkap, kontak, alamat pribadi, nomor identitas, rekening, dan bukti transfer dari salinan kerja. Cek juga catatan bebas dan lampiran.
+- Keluarkan informasi modal dari salinan kerja dan materi proyek. Cek baris, kolom, rumus, subtotal, dan grafik yang bisa menunjukkan nilainya. Kalau modal dan pembayaran sewa tercampur, pakai bagian sewa hanya jika bisa dipisahkan dengan jelas dari sumber. Jika belum bisa, keluarkan angka campuran itu dari hasil.
 
 ## Demo dan handoff ke AE/FS
 
-- Gunakan ringkasan atau data sintetis. Pada ringkasan data asli, tampilkan agregat pembayaran pada tingkat yang tidak mengungkap catatan individu. Gabungkan kategori atau hilangkan rincian jika penyaringan berdasarkan kamar, tanggal, atau kelompok kecil bisa mengungkap pembayaran seorang penghuni.
-- Hilangkan inisial, `id_penghuni` internal, dan tabel pemetaan dari materi yang dibagikan. Nilai pengenal pada data sintetis dibuat khusus untuk contoh. Tandai data tersebut sebagai **sintetis** di berkas dan tampilan demo.
+Pakai ringkasan atau data sintetis. Ringkas data asli tanpa menampilkan catatan per penghuni. Keluarkan inisial, `id_penghuni` asli, dan tabel pemetaan dari materi yang dibagikan. Pakai ID buatan untuk contoh dan beri label **sintetis** di berkas dan tampilan demo.
 
-## Pemeriksaan sebelum berbagi
+## Cek sebelum berbagi
 
-- Periksa hasil akhir yang akan diterima pengguna, termasuk tabel, grafik, hasil filter, ekspor, lembar tersembunyi, rumus, dan komentar jika ada. Pastikan informasi modal dan pengenal penghuni asli sudah dikeluarkan dari materi tersebut.
-- Untuk ringkasan dari data asli, periksa juga apakah kombinasi filter atau perbandingan subtotal dapat mengungkap catatan penghuni. Perbaiki hasil yang masih mengungkap data tersebut sebelum dibagikan.
+- Cek tabel, grafik, hasil filter, dan berkas ekspor, termasuk lembar tersembunyi, rumus, dan komentar. Pastikan informasi modal dan pengenal penghuni asli sudah dikeluarkan.
+- Pada ringkasan data asli, coba filter kamar dan tanggal serta bandingkan subtotal. Kalau kombinasi filter atau kelompok kecil bisa menunjukkan pembayaran seorang penghuni, gabungkan kategori atau hapus rincian itu sebelum berbagi.
