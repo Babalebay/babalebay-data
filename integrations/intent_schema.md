@@ -1,6 +1,6 @@
-# Draf Skema Dataset Intent Kos Babalebay
+# Skema Dataset Intent Kos Babalebay
 
-Draf untuk dibahas dengan tim AE. Satu baris berisi satu pertanyaan berbahasa Indonesia dan satu label intent.
+Tim AE sudah menyetujui skema ini. Bagus mencatat konfirmasinya pada 29 November 2026. Satu baris berisi satu pertanyaan berbahasa Indonesia dan satu label intent.
 
 ## Format CSV
 
