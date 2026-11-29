@@ -1,17 +1,21 @@
-# Kamus Data Awal Pembayaran Kos Babalebay
+# Kamus Data Pembayaran Kos Babalebay
 
-Pemetaan ini memakai dua berkas Excel untuk periode 2021–2025. Nomor lembar mengikuti urutan tab, mulai dari 1. Posisi kolom bisa bergeser, jadi cek judul kolom dan blok transaksi sebelum mengambil data. Rincian berkas ada di [inventaris sumber](source_inventory.md).
+Kamus ini menjelaskan kolom di `data/processed/payments_clean.csv`, hasil cleaning pembukuan Excel 2021–2025. Nomor lembar mengikuti urutan tab, mulai dari 1. Rincian berkas ada di [inventaris sumber](source_inventory.md).
 
 ## Pemetaan kolom
 
 | Kolom hasil | Tipe | Kolom atau bagian sumber | Aturan pengisian |
 | --- | --- | --- | --- |
-| `kode_kamar` | Teks | `PERINCIAN` (C) jika baris menyebut kamar. Daftar `KAMAR` atau `No Kamar` (A) ada di `SRC-001` lembar 51–52 dan `SRC-002` lembar 22–23. | Cocokkan dengan daftar kamar. Simpan sebagai teks agar awalan dan nol di depan tetap utuh. Kosongkan jika kodenya belum jelas. |
-| `periode_tagihan` | Bulan (`YYYY-MM`) | Judul bulan pada lembar dan `KETERANGAN` yang menyebut periode sewa. | Isi kalau sumber mengaitkan tagihan dengan bulan sewa. Gunakan tanggal transaksi dan bulan lembar untuk menelusuri sumber. Jika periode masih meragukan, biarkan kosong. |
-| `nominal_tagihan` | Desimal (rupiah) | `Harga` (F). Cek `PERINCIAN` dan `KETERANGAN` untuk konteksnya. | Isi kalau pembukuan mencatat jumlah yang ditagih untuk kamar dan bulan itu. Kalau sumber hanya mencatat tarif atau uang masuk, biarkan kosong. |
-| `tanggal_pembayaran` | Tanggal (`YYYY-MM-DD`) | `DATE` (B) di blok utama atau `DATE` (O) di blok kedua `SRC-001` lembar 13–14. | Ambil tanggal dari baris penerimaan sewa. Kalau tanggal kosong atau meragukan, biarkan kosong. |
-| `nominal_pembayaran` | Desimal (rupiah) | `DEBET`, `DEBET KAMAR`, atau `DEBIT` (biasanya G, atau T di blok kedua `SRC-001` lembar 13–14). | Ambil uang masuk yang tercatat sebagai pembayaran sewa. Pisahkan deposit, penerimaan lain, dan pengeluaran. Lewati subtotal, saldo, serta rekap agar transaksi dihitung sekali. |
-| `tanggal_jatuh_tempo` | Tanggal (`YYYY-MM-DD`), boleh kosong | Catatan jatuh tempo di `KETERANGAN` (J), misalnya `SRC-001` lembar 5, 8, 13, dan 28. | Isi jika bukti di sumber cukup untuk memastikan tanggal lengkap tagihan itu. Jika catatan hanya menyebut hari, tanggalnya meragukan, atau tidak ada catatan, simpan `null` dan tampilkan **Tidak diketahui**. |
+| `sumber_lembar` | Teks | ID dari inventaris dan nomor lembar, misalnya `SRC-001/45`. | Pakai bersama kolom awal blok dan nomor baris untuk menelusuri transaksi. |
+| `kolom_awal_blok` | Teks | Kolom `NO` di Excel. | `A` untuk blok utama, `N` untuk blok kedua di `SRC-001` lembar 13–14. |
+| `baris` | Bilangan bulat | Nomor baris di lembar sumber. | Mengikuti nomor baris Excel. |
+| `periode_lembar` | Bulan (`YYYY-MM`) | Bulan pembukuan dari lembar sumber. | Dipakai untuk penelusuran. Untuk rekap kas berdasarkan waktu pembayaran, pakai `tanggal_pembayaran`. Isi `periode_tagihan` hanya jika ada bukti yang mengaitkan tagihan dengan bulan sewa. |
+| `kode_kamar` | Teks | `NO` (A atau N) dan `PERINCIAN` (C atau P). Daftar kamar di kolom A tersedia di `SRC-001` lembar 51–52 dan `SRC-002` lembar 22–23. | Pakai `NO` jika cocok dengan daftar kamar. Jika belum cocok, cek kode di teks seperti `Kamar Kos #...` pada `PERINCIAN`, dengan judul blok sebagai petunjuk jika kode hanya berupa angka. Simpan kode yang cocok sebagai teks. Kosongkan jika belum pasti. |
+| `tanggal_pembayaran` | Tanggal (`YYYY-MM-DD`) | `DATE` (B) di blok utama atau O di blok kedua `SRC-001` lembar 13–14. | Simpan tanggal penerimaan yang bisa dipastikan. Baris bertanggal kosong, ambigu, atau di luar 2021–2025 ditahan untuk cek ulang. |
+| `nominal_pembayaran` | Bilangan bulat (rupiah) | `DEBET`, `DEBET KAMAR`, atau `DEBIT` (biasanya G, atau T di blok kedua `SRC-001` lembar 13–14). | Simpan debit positif yang bisa dikaitkan dengan penerimaan sewa. Pisahkan deposit, penerimaan lain, dan pengeluaran. Lewati subtotal, saldo, dan rekap. |
+| `periode_tagihan` | Bulan (`YYYY-MM`) | Bukti periode sewa pada tagihan atau catatan yang merujuk padanya. | Isi jika sumber mengaitkan tagihan dengan bulan sewa. Gunakan tanggal transaksi dan bulan lembar untuk penelusuran. |
+| `nominal_tagihan` | Desimal (rupiah) | `Harga` (F), dibaca bersama `PERINCIAN` dan `KETERANGAN`. Di blok kedua `SRC-001` lembar 13–14, ketiganya ada di S, P, dan W. | Isi jika pembukuan mendukung jumlah yang ditagih untuk kamar dan periode itu. Jika yang tercatat hanya tarif atau uang masuk, biarkan kosong. |
+| `tanggal_jatuh_tempo` | Tanggal (`YYYY-MM-DD`), boleh kosong | Catatan jatuh tempo di `KETERANGAN`, misalnya kolom J di `SRC-001` lembar 5, 8, 13, dan 28. Posisi kolom bisa bergeser sesuai blok. | Isi jika tanggal lengkap untuk tagihan itu bisa dipastikan. Jika bukti belum cukup, biarkan sel CSV kosong dan tampilkan **Tidak diketahui**. |
 | `status_pembayaran` | Kategori `lunas`, `parsial`, `tidak_diketahui` | Nominal tagihan dan total pembayaran yang cocok dengan tagihan itu. | Untuk tagihan dengan nominal positif yang sudah diverifikasi, pakai `lunas` jika totalnya sama dengan tagihan atau `parsial` jika totalnya positif dan masih kurang. Pakai `tidak_diketahui` jika nominal belum jelas, pembayaran belum cocok, atau pembayaran berlebih masih dicek. |
 | `status_persetujuan` | Kategori `disetujui`, `ditolak`, `tidak_diketahui` | Kolom khusus persetujuan belum ditemukan. Di `SRC-002`, `M.PAYMENT` dan `Methode payment` mencatat metode pembayaran. Catatan status juga muncul di bagian kamar. | Catat persetujuan terpisah dari status pembayaran. Isi `disetujui` atau `ditolak` jika ada bukti untuk pembayaran itu. Kalau buktinya belum tercatat, pakai `tidak_diketahui`. |
 
@@ -19,5 +23,5 @@ Pemetaan ini memakai dua berkas Excel untuk periode 2021–2025. Nomor lembar me
 
 - Cocokkan lewat rujukan transaksi atau lewat kamar, periode sewa, dan `id_penghuni` internal yang sudah dicek. Kalau petunjuknya hanya nominal yang sama atau tanggal berdekatan, cek lagi sebelum menetapkan status. Jika satu tagihan punya beberapa pembayaran yang cocok, jumlahkan dan hitung tiap transaksi sekali.
 - Pembukuan bulanan mulai Desember 2021. Catatan meter air 2021 ada di lembar pendukung `SRC-001` lembar 49 dan `SRC-002` lembar 20.
-- Ada beberapa versi Juli 2025. Simpan rujukan berkas, lembar, dan baris secara privat untuk membandingkannya sebelum menggabungkan data. Cek kamar, periode, atau nominal yang masih meragukan sebelum menghitung status.
+- Cleaning Juli 2025 memakai `SRC-001` lembar 45. Hasil saat ini memuat 1.493 baris penerimaan, termasuk 406 dengan kode kamar kosong. Kolom periode tagihan, nominal tagihan, dan jatuh tempo masih kosong. Status pembayaran dan persetujuan masih `tidak_diketahui`. Lihat [catatan cleaning](cleaning_log.md) untuk rincian sebelum–sesudah.
 - Saat menyiapkan data kerja dan materi untuk dibagikan, ikuti [aturan anonimisasi](anonymization_rules.md). Keluarkan informasi modal dan pengenal penghuni asli dari materi yang dibagikan.

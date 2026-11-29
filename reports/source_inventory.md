@@ -19,7 +19,9 @@ Kedua berkas Excel (`.xlsx`) diterima lewat email dari pemilik kos dan tersimpan
 | 2024  | Januari–Desember di `SRC-001`                         | `SRC-002`                        | Lengkap         |
 | 2025  | Januari–Juli di `SRC-001`, Juli–Desember di `SRC-002` | Tidak dirinci                    | Lengkap         |
 
-Cakupan dicek dari judul lembar, keterangan periode, dan tanggal di pembukuan. `Lengkap` berarti semua lembar bulanan untuk tahun itu tersedia. Isi dan akurasi transaksi masih perlu dicek. Juli 2025 dihitung sekali. Karena sebagian nilainya berbeda antarberkas, cocokkan lembar Juli sebelum menggabungkan data.
+Cakupan dicek dari judul lembar, keterangan periode, dan tanggal di pembukuan. `Lengkap` berarti semua lembar bulanan untuk tahun itu tersedia. Lembar pendukung Januari–November 2021 mencakup catatan meter air. Baris dengan masalah isi atau akurasi tetap perlu ditinjau.
+
+Hasil cleaning memakai `SRC-001` lembar 45 sebagai satu-satunya versi Juli 2025. Dari 54 baris di versi itu, 44 lolos dan 10 ditahan untuk cek ulang. Alasan pemilihan dan perbedaan antarversi ada di [catatan cleaning](cleaning_log.md#versi-juli-2025).
 
 ## Izin pemilik
 
