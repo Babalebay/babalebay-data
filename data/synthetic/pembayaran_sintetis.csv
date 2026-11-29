@@ -1,0 +1,8 @@
+id_tagihan,kode_kamar,periode_tagihan,tanggal_jatuh_tempo,tanggal_pembayaran,nominal_tagihan,nominal_pembayaran,status_pembayaran,status_persetujuan,jenis_data
+SYN-T001,SYN-K01,2025-07,2025-07-10,2025-07-08,600000,600000,lunas,disetujui,sintetis
+SYN-T002,SYN-K02,2025-07,2025-07-10,2025-07-10,700000,700000,lunas,disetujui,sintetis
+SYN-T003,SYN-K03,2025-07,2025-07-10,2025-07-14,800000,800000,lunas,disetujui,sintetis
+SYN-T004,SYN-K01,2025-08,2025-08-25,2025-08-18,600000,250000,parsial,disetujui,sintetis
+SYN-T005,SYN-K05,2025-08,2025-08-12,2025-08-11,900000,400000,parsial,disetujui,sintetis
+SYN-T006,SYN-K02,2025-08,2025-08-25,,700000,0,belum_bayar,tidak_diketahui,sintetis
+SYN-T007,SYN-K03,2025-08,2025-08-10,,800000,0,belum_bayar,tidak_diketahui,sintetis
