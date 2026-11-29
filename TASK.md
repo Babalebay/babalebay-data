@@ -96,7 +96,7 @@ babalebay-data/
 
 **Bagus — Wrangling & Data Handoff**
 
-- [ ] Lakukan **assessing data**: tipe/format kolom, nilai kosong, duplikasi, tanggal dan nominal tidak konsisten, serta ketidaksesuaian status pembayaran.
+- [x] Lakukan **assessing data**: tipe/format kolom, nilai kosong, duplikasi, tanggal dan nominal tidak konsisten, serta ketidaksesuaian status pembayaran. Lihat [notebook assessment](notebooks/01_data_assessment.ipynb).
 - [ ] Lakukan **cleaning** sesuai temuan; dokumentasikan sebelum–sesudah dan alasan perubahan tanpa menghapus/mengubah data demi mengarahkan kesimpulan.
 - [ ] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM.
 - [ ] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split.
