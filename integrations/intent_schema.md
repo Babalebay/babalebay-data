@@ -54,10 +54,20 @@ INT-0010,Bisa bantu saya ubah jadwal piket dapur untuk penghuni?,out_of_scope,GR
 
 300 pertanyaan memakai skenario fiktif dari pekerjaan pemilik dan pengelola kos, seperti mengecek setoran penghuni, menagih sisa, dan menyiapkan rekap penerimaan. Setiap kelompok skenario ditetapkan ke satu split sebelum variasi kalimat ditulis. Kelompok uji disimpan untuk evaluasi.
 
-| Berkas di `data/intent/` | Pertanyaan per label | Total |
-| --- | ---: | ---: |
-| `train.csv` | 30 | 150 |
-| `validation.csv` | 10 | 50 |
-| `test.csv` | 20 | 100 |
+| Intent | Train | Validation | Test | Total |
+| --- | ---: | ---: | ---: | ---: |
+| `check_payment_status` | 30 | 10 | 20 | 60 |
+| `check_due_date` | 30 | 10 | 20 | 60 |
+| `check_outstanding_payment` | 30 | 10 | 20 | 60 |
+| `payment_summary` | 30 | 10 | 20 | 60 |
+| `out_of_scope` | 30 | 10 | 20 | 60 |
+| **Total** | **150** | **50** | **100** | **300** |
 
-Jalankan `python src/intent_dataset.py` untuk cek format, distribusi, duplikat, dan kemiripan teks lintas split. Hasil cek kemiripan bisa ditinjau lewat ID pertanyaan. File CSV tetap di luar Git. Review distribusi dan penyerahan ke AE masih terbuka.
+## Panduan pemakaian untuk AE
+
+1. Buka `train.csv`, `validation.csv`, dan `test.csv` sebagai CSV UTF-8. Pakai `text` sebagai masukan model dan `intent` sebagai label. Simpan `id`, `group_id`, dan `split` untuk penelusuran.
+2. Latih model dengan `train.csv`. Pakai `validation.csv` untuk memilih konfigurasi model. Setelah konfigurasi dipilih, gunakan `test.csv` untuk evaluasi akhir dan laporkan hasil tiap intent.
+3. Saat review, cek apakah kalimat terdengar seperti pertanyaan pemilik atau pengelola kos dan labelnya sesuai. Kirim `id` baris serta usulan perbaikan jika ada. Jika satu pertanyaan direvisi, cek juga parafrasanya dalam `group_id` yang sama dan pertahankan split kelompoknya.
+4. Dengan ketiga CSV di `data/intent/`, jalankan `python src/intent_dataset.py` dari repo untuk cek format, distribusi, duplikat, dan kemiripan lintas split.
+
+Ketiga CSV tetap di luar Git dan dibagikan lewat kanal privat. Review distribusi dan penyerahan ke AE masih terbuka.
