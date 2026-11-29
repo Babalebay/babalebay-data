@@ -99,7 +99,7 @@ babalebay-data/
 - [x] Lakukan **assessing data**: tipe/format kolom, nilai kosong, duplikasi, tanggal dan nominal tidak konsisten, serta ketidaksesuaian status pembayaran. Lihat [notebook assessment](notebooks/01_data_assessment.ipynb).
 - [x] Lakukan **cleaning** sesuai temuan; dokumentasikan sebelum–sesudah dan alasan perubahan tanpa menghapus/mengubah data demi mengarahkan kesimpulan. Lihat [catatan cleaning](reports/cleaning_log.md).
 - [x] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM. Lihat [contoh dan hasil uji yang diharapkan](data/synthetic/README.md).
-- [ ] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split.
+- [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
 - [ ] Periksa distribusi kelas dengan AE, dan pastikan set uji dapat mendukung rencana AE: **100 pertanyaan (20 per kelas)**; serahkan file dan petunjuk pemakaian dataset.
 
 **Gontom — EDA & Validasi Definisi Metrik**

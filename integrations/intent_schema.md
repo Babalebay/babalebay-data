@@ -49,3 +49,15 @@ INT-0010,Bisa bantu ubah jadwal piket dapur?,out_of_scope,GRP-0009,test
 - Cek header, ID unik, teks terisi, serta nilai `intent` dan `split`. Bahas label yang meragukan dengan AE.
 - Samakan spasi, kapitalisasi, dan tanda baca saat mencari duplikat. Kelompokkan parafrasa dan variasi templat sebelum membagi data. Cek agar tiap `group_id` hanya ada di satu split. Simpan set uji untuk evaluasi. Target Minggu 2 adalah 100 pertanyaan uji, 20 per label.
 - Simpan dataset di `data/intent/` dan serahkan lewat kanal privat yang disepakati dengan AE. Pakai pertanyaan sintetis tanpa nama, inisial, ID penghuni asli, atau informasi modal. Lihat [aturan anonimisasi](../reports/anonymization_rules.md).
+
+## Dataset Minggu 2
+
+300 pertanyaan dibuat dari skenario fiktif. Setiap kelompok skenario ditetapkan ke satu split sebelum variasi kalimat ditulis. Kelompok uji disimpan untuk evaluasi.
+
+| Berkas di `data/intent/` | Pertanyaan per label | Total |
+| --- | ---: | ---: |
+| `train.csv` | 30 | 150 |
+| `validation.csv` | 10 | 50 |
+| `test.csv` | 20 | 100 |
+
+Jalankan `python src/intent_dataset.py` untuk cek format, distribusi, duplikat, dan kemiripan teks lintas split. Hasil cek kemiripan bisa ditinjau lewat ID pertanyaan. File CSV tetap di luar Git. Review distribusi dan penyerahan ke AE masih terbuka.
