@@ -78,6 +78,19 @@ class PaymentMappingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SRC-001/37 A59"):
             run_cleaning(row)
 
+    def test_december_row_79_removes_only_the_documented_deposit(self):
+        row = receipt(79, "25+29/12/2024", 200_500, sheet="SRC-001/37", period="2024-12")
+        payments, review, _ = run_cleaning(row)
+        self.assertEqual(len(payments), 1)
+        self.assertEqual(payments[0]["nominal_pembayaran"], 500)
+        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-12-25|2024-12-29")
+        self.assertIn("deposit_dipisahkan_berdasarkan_komentar_excel", {r["pemeriksaan"] for r in review})
+
+        payments, _, _ = run_cleaning(dict(row, row=80))
+        self.assertEqual(payments[0]["nominal_pembayaran"], 200_500)
+        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+
     def test_confirmed_qris_codes_reduce_only_the_reviewed_debits(self):
         for sheet, period, number, extra, expected, status in (
             ("SRC-001/40", "2025-03", 26, 31, 500, "lunas"),

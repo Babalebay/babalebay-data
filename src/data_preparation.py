@@ -26,6 +26,7 @@ CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
+    ("SRC-001/37", "A", 79): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     ("SRC-001/40", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
