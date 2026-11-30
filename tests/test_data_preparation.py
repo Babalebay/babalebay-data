@@ -177,6 +177,19 @@ class PaymentMappingTest(unittest.TestCase):
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_catatan_kas",
         })
 
+    def test_may_deposit_is_removed_and_credit_stays_under_review(self):
+        row = receipt(32, "04 + 06/05/2024", 1_400_000, sheet="SRC-001/30", period="2024-05")
+        row.update(price=1_200_000, dd=4)
+        payments, review, _ = run_cleaning(row)
+        payment, = payments
+        self.assertEqual(payment["nominal_pembayaran"], 1_200_000)
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-05-04|2024-05-06")
+        self.assertEqual({r["pemeriksaan"] for r in review}, {
+            "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_tanggal_masuk",
+            "peruntukan_kredit_belum_teridentifikasi",
+        })
+
     def test_july_deposit_is_removed_and_repeated_refund_assumption_is_flagged(self):
         row = receipt(52, "05+16/07/2024", 1_500_000, sheet="SRC-001/32", period="2024-07")
         row.update(price=1_300_000, note="DP awal")

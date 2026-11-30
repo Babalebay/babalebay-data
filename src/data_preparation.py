@@ -44,6 +44,11 @@ OCCUPANT_CHANGES = {
     },
 }
 RENT_DEBIT_ADJUSTMENTS = {
+    ("SRC-001/30", "A", 32): (
+        200_000,
+        "deposit_dipisahkan_berdasarkan_tanggal_masuk",
+        "peruntukan_kredit_belum_teridentifikasi",
+    ),
     ("SRC-001/32", "A", 52): (
         200_000,
         "deposit_dipisahkan_berdasarkan_komentar_excel",
