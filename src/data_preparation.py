@@ -22,6 +22,7 @@ REPO = Path(__file__).resolve().parents[1]
 SOURCES = {"e440a4a6d30d": "SRC-001", "d685f96002b4": "SRC-002"}
 ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
+CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 CORE_FIELDS = ("no", "date", "detail", "price", "debit")
 CODE = re.compile(r"[a-z]+[0-9]+")
 LEGACY_ROOM = re.compile(r"^kamar kos\s*#\s*([a-z]?)([0-9]+)(?=-ac\b|[\s(]|$)")
@@ -473,7 +474,8 @@ def clean_ledger(ledger):
         other = duplicate_rows.get((row["sheet"], row["block"], row["row"]))
         stats["tanggal_teks_terbaca"] += int(bool(dates and isinstance(row["date"], str)))
 
-        if price and debit and price > 0 and debit > 0 and price != debit:
+        confirmed_deposit = (row["sheet"], row["block"], row["row"]) == CONFIRMED_DEPOSIT_ROW
+        if price and debit and price > 0 and debit > 0 and price != debit and not confirmed_deposit:
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
             review.append(review_item(row, "cek_jatuh_tempo"))
@@ -515,6 +517,13 @@ def clean_ledger(ledger):
         if len(dates) > 1:
             stats["pembayaran_gabungan"] += 1
             review.append(review_item(row, "tanggal_gabungan_satu_debit"))
+        if confirmed_deposit:
+            # Pemilik mengonfirmasi DP di J64 sebagai deposit. Cek ke angka Excel.
+            dp = re.search(r"\bdp\s*(\d+)\s*(?:rb|ribu|k)\b", note)
+            if not dp or price is None or price <= 0 or debit - price != int(dp[1]) * 1000:
+                raise ValueError("Rincian sewa dan deposit pada SRC-001/37 A64 perlu dicek ulang.")
+            debit = price
+            review.append(review_item(row, "deposit_dipisahkan_sesuai_konfirmasi_pemilik"))
         payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,

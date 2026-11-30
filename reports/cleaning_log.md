@@ -47,14 +47,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Baris ditahan setelah pemilihan Juli | 337 | 295 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.446 |
 | Baris dengan jatuh tempo terisi | 0 | 1.420 |
-| Baris berstatus `lunas` | 0 | 1.196 |
+| Baris berstatus `lunas` | 0 | 1.197 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 339 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 338 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.535 |
 
 - Ada 42 baris tambahan dengan beberapa tanggal pembayaran yang bisa dibaca dan satu debit gabungan per baris. Simpan daftar tanggal di `tanggal_pembayaran_gabungan` dan hitung debitnya sekali. Untuk rekap harian, laporkan baris gabungan terpisah sampai rincian nominal per tanggal tersedia. Dari 42 baris itu, 14 debit sama dengan `Harga`, 24 lebih besar dan perlu dicek alokasinya, dan 4 belum punya pasangan tagihan yang pasti.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 250 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 249 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Tindak lanjut 24 debit gabungan di atas Harga
 
@@ -64,13 +64,15 @@ Pencocokan memakai kamar dan rincian yang sama, dengan jendela dua bulan sebelum
 
 Kolom `KETERANGAN` ada di J untuk 20 baris dan di K untuk empat baris. Dari 24 baris, 18 punya catatan dan enam kosong. Sebelas catatan menyebut DP, refund, atau pindah kamar, dengan beberapa kategori tumpang tindih. Pada enam baris, angka dalam catatan cocok dengan salah satu komponen debit. Pada satu kasus, nominal yang tertulis sebagai DP sama persis dengan selisih antara debit dan `Harga`. Ini mempersempit pertanyaan menjadi bagaimana DP dicatat dan ke tagihan mana alokasinya.
 
-**Semua 24 kasus masih perlu konfirmasi pemilik.** Catatan yang menyebut dua bulan juga menyebut DP dan refund, sehingga arti dua bulan itu perlu dipastikan. Untuk kasus dengan DP, refund, atau pindah kamar, konfirmasi apakah komponen tersebut masuk debit dan berapa yang dialokasikan ke masing-masing tagihan. Daftar sel `KETERANGAN`, petunjuk, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`. Debit tetap dicatat sekali dan status pembayaran tetap `tidak_diketahui` sampai alokasinya jelas.
+**Satu kasus dikonfirmasi, 23 masih terbuka.** Pemilik menjelaskan lewat WhatsApp bahwa debit di `SRC-001` tab `Dec '24`, baris 64, terdiri dari sewa sebesar `Harga` dan deposit sebesar DP di `J64`. Cleaning memasukkan bagian sewa saja dan menandai tagihan Desember sebagai `lunas`. Tanggal gabungan tetap dicatat sesuai isi sel sumber.
+
+Untuk 23 kasus lainnya, status pembayaran masih `tidak_diketahui`. Daftar sel `KETERANGAN`, hasil konfirmasi, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
 - `data/processed/payments_clean.csv` berisi hasil cleaning. Nama, inisial, teks catatan, dan rincian modal dikeluarkan dari hasil. Bulan lembar tetap tersedia untuk menelusuri tanggal lintas bulan.
 - `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang.
-- `data/interim/konfirmasi_pembayaran_gabungan.csv` adalah catatan penelusuran lanjutan. File ini memuat 24 kasus terbuka beserta pertanyaan untuk pemilik.
+- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 23 kasus yang masih terbuka.
 
 Ketiga CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.
