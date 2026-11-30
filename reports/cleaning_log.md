@@ -78,7 +78,9 @@ Di `April '24` baris 55 dan `Feb '25` baris 63, tanggal masuk deposit juga cocok
 
 Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25` baris 24 (`H24`, `J24`) dicatat terpisah di kolom `nominal_refund_rupiah` pada daftar cek privat. Nominal di `KREDIT` (H) cocok dengan catatan di `KETERANGAN` (J). Total refund tercatat Rp330.000. Nominal `DEBIT` di hasil cleaning tetap seperti sumber dan status kedua baris tetap `tidak_diketahui` karena alokasi sewanya belum jelas.
 
-Di `Sept '24` baris 57, `KREDIT` cocok dengan deposit dikurangi nilai `AIR` dan ada catatan pindah. Baris itu ditandai sebagai indikasi refund. Tiga baris menyebut potong deposit tanpa menjelaskan alokasi debit. Enam baris punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
+Di `Sept '24` baris 57, kredit Rp196.000 (`H57`) cocok dengan deposit Rp200.000 (`S57`) dikurangi air Rp4.000 (`N57`), dan `J57` menyebut pindah. Baris 61 pada tab yang sama punya pola potongan air serupa dengan tanggal dan nominal pengembalian yang terisi. Di baris 57, `T57–U57` kosong. Komentar `W57` mencatat deposit Rp100.000 pada 27 September tanpa mengaitkannya dengan kredit Rp196.000. Refund di baris 57 masih berupa indikasi dan belum dimasukkan ke total refund tercatat.
+
+Tiga baris menyebut potong deposit tanpa menjelaskan alokasi debit. Enam baris punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
 
 Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
