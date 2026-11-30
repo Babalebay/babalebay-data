@@ -52,7 +52,7 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 323 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.537 |
 
-- Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, 13 kasus sudah dituntaskan dan 11 masih terbuka. Tindak lanjut mencakup kredit `May '24` baris 32 dan rincian potongan refund `Sept '24` baris 53 meski tagihan sewanya sudah lunas.
+- Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, 14 kasus sudah dituntaskan dan 10 masih terbuka, termasuk rincian potongan refund di `Sept '24` baris 53.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
 - Sebanyak 89 penerimaan masih perlu pencocokan tagihan. Ada 26 tagihan yang perlu cek `DD` dan 234 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
@@ -90,7 +90,7 @@ Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25`
 
 Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Tanggal keluar deposit di `T57` kosong. Komentar `W57` juga menyebut deposit Rp100.000 pada 27 September. Nominal deposit dan refund dicatat terpisah. Kaitan deposit itu dengan debit masih terbuka.
 
-Empat refund yang didukung catatan Excel atau konfirmasi berjumlah Rp716.000. Dua refund berdasarkan asumsi berjumlah Rp335.000, yaitu Rp150.000 di `Sept '24` baris 53 dan Rp185.000 di `Feb '25` baris 63. Total refund tercatat Rp1.051.000.
+Lima refund yang didukung catatan Excel atau konfirmasi berjumlah Rp916.000. Dua refund berdasarkan asumsi berjumlah Rp335.000, yaitu Rp150.000 di `Sept '24` baris 53 dan Rp185.000 di `Feb '25` baris 63. Total refund tercatat Rp1.251.000.
 
 Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas dari komentar Excel. Keduanya dicatat di kolom `nominal_deposit_berdasarkan_komentar_rupiah` pada daftar cek privat. Nominal potongan dan kaitannya dengan debit masih terbuka.
 
@@ -111,11 +111,13 @@ Enam kasus dengan selisih Rp200.000 dicek lagi lewat komentar sel dan tab bulan 
 | `Feb '24` 64 | Catatan deposit eksplisit di tab Januari terkait penghuni lain. Deposit di Februari belum bisa dikaitkan dengan debit pada baris 64. |
 | `May '24` 32 | `V32` berisi Rp200.000 dengan komentar 6 Mei, sesuai tanggal masuk penghuni baru di riwayat A9. Deposit 2 Maret di `R32–S32` berasal dari penghuni sebelumnya. |
 
-Di `May '24` baris 32, `G32` menjumlahkan Rp1.200.000 sesuai `Harga` dan Rp200.000 sesuai deposit di `V32`. Tab Juni mengulang komentar 6 Mei untuk penghuni yang sama. Nilai `V32` Juni Rp20.000, sedangkan debit Juni sudah sama dengan `Harga` Rp1.200.000. Setelah deposit dipisahkan dari debit Mei, penerimaan sewa turun dari Rp1.400.000 menjadi Rp1.200.000 dan status berubah dari `tidak_diketahui` menjadi `lunas`. Tanggal bayar 4 dan 6 Mei tetap tercatat sebagai tanggal gabungan. Kredit Rp200.000 di `H32` masih perlu dikonfirmasi peruntukannya.
+Di `May '24` baris 32, `G32` menjumlahkan Rp1.200.000 sesuai `Harga` dan Rp200.000 sesuai deposit di `V32`. Tab Juni mengulang komentar 6 Mei untuk penghuni yang sama. Nilai `V32` Juni Rp20.000, sedangkan debit Juni sudah sama dengan `Harga` Rp1.200.000. Setelah deposit dipisahkan dari debit Mei, penerimaan sewa turun dari Rp1.400.000 menjadi Rp1.200.000 dan status berubah dari `tidak_diketahui` menjadi `lunas`. Tanggal bayar 4 dan 6 Mei tetap tercatat sebagai tanggal gabungan.
+
+Kredit Rp200.000 di `H32` dicatat sebagai refund terpisah dari sewa. Catatan “Refound” di `J32` bertanggal 3 Mei dan merujuk penghuni sebelumnya, sesuai rincian penghuni di `April '24` baris 32. Nominalnya sama dengan deposit 2 Maret di `R32–S32`. `T32–U32` kosong. Catatan refund di `Jul '24` baris 32 merujuk penghuni yang masuk pada Mei.
 
 Di `Jul '24` baris 52, debit Rp1.500.000 diproses menjadi sewa Rp1.300.000 dan deposit Rp200.000. Tagihan Juli berstatus `lunas`. Tanggal bayar 5 dan 16 Juli tetap tercatat sebagai tanggal gabungan karena nominal sewa per tanggal belum dirinci.
 
-Sesuai arahan Bagus, kredit Rp200.000 di `H52` Juli diasumsikan sebagai pengulangan refund di `Jun '24` baris 52 (`H52` dan `J52`). `T52–U52` menampilkan tanggal keluar deposit 12 Juni dan nominal yang sama di tab Juni, Juli, dan Agustus. Catatan kas Juli belum menunjukkan refund baru yang bisa dikaitkan dengan `H52`. Kolom nominal refund untuk baris Juli dibiarkan kosong agar jumlah itu tidak dihitung dua kali. Total refund pada daftar cek tetap Rp1.051.000.
+Sesuai arahan Bagus, kredit Rp200.000 di `H52` Juli diasumsikan sebagai pengulangan refund di `Jun '24` baris 52 (`H52` dan `J52`). `T52–U52` menampilkan tanggal keluar deposit 12 Juni dan nominal yang sama di tab Juni, Juli, dan Agustus. Catatan kas Juli belum menunjukkan refund baru yang bisa dikaitkan dengan `H52`. Kolom nominal refund untuk baris Juli dibiarkan kosong agar jumlah itu tidak dihitung dua kali.
 
 Di `Aug '24` baris 57, `K57` mengulang catatan harian Rp150.000 dari tab Juli yang mencatat penghuni lain. `G57` memuat dua komponen Rp500.000 dan Rp1.100.000, yang totalnya cocok dengan `Harga` Rp1.400.000 dan deposit Rp200.000 di `V57`. Setelah deposit dipisahkan, sewa tercatat Rp1.400.000 dan tagihan Agustus berstatus `lunas`. Tanggal bayar 13 dan 21 Agustus tetap tercatat sebagai tanggal gabungan.
 
@@ -152,13 +154,13 @@ Bagus mengonfirmasi bahwa Rp31 dan Rp94 per transaksi adalah kode unik QRIS. Set
 
 Daftar tanggal gabungan tetap tercatat. Total penerimaan sewa di hasil cleaning turun Rp250 dengan jumlah baris tetap 1.535. Kode unik per baris dicatat di kolom `nominal_kode_unik_qris_rupiah` pada daftar cek privat.
 
-Daftar cek privat di `data/interim/konfirmasi_pembayaran_gabungan.csv` masih memuat 11 kasus yang perlu ditindaklanjuti. Pertanyaan per kasus merujuk sel dan komponen yang belum bisa dialokasikan.
+Daftar cek privat di `data/interim/konfirmasi_pembayaran_gabungan.csv` masih memuat 10 kasus yang perlu ditindaklanjuti. Pertanyaan per kasus merujuk sel dan komponen yang belum bisa dialokasikan.
 
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
 - `data/processed/payments_clean.csv` berisi hasil cleaning. Nama, inisial, teks catatan, dan rincian modal dikeluarkan dari hasil. Bulan lembar tetap tersedia untuk menelusuri tanggal lintas bulan.
 - `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang.
-- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 11 kasus yang masih terbuka.
+- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 10 kasus yang masih terbuka.
 
 Ketiga CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.

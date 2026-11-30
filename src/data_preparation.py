@@ -47,7 +47,7 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/30", "A", 32): (
         200_000,
         "deposit_dipisahkan_berdasarkan_tanggal_masuk",
-        "peruntukan_kredit_belum_teridentifikasi",
+        "refund_dicatat_terpisah_berdasarkan_catatan_excel",
     ),
     ("SRC-001/32", "A", 52): (
         200_000,
