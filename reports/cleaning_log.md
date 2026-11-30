@@ -52,6 +52,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
 - Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 250 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
+## Tindak lanjut 24 debit gabungan di atas Harga
+
+Pada 23 baris, rumus `DEBIT` menunjukkan dua atau tiga komponen yang jumlahnya sama dengan debit tercatat. Di sembilan baris, satu komponennya senilai `Harga`. Satu baris hanya mencatat total debit. Untuk semua 24 baris, tanggal-tanggal pembayaran berada dalam satu bulan.
+
+Pencocokan memakai kamar dan rincian yang sama, dengan jendela dua bulan sebelum sampai dua bulan sesudah lembar asal. Ada 16 kasus dengan baris pembanding di bulan lain. Baris tersebut punya debit positif pada tanggal lain. Dalam jendela ini, penjumlahan `Harga` dari dua periode atau lebih belum menghasilkan kecocokan dengan debit gabungan. Rumus debit juga belum menunjukkan bulan tagihan untuk tiap komponen.
+
+**Semua 24 kasus perlu konfirmasi pemilik.** Dahulukan satu catatan yang menyebut dua bulan dan dua kasus dengan debit lebih dari dua kali `Harga`. Untuk tiap kasus, konfirmasi bulan tagihan dan bagian debit yang dialokasikan, termasuk apakah ada komponen di luar sewa. Daftar lokasi baris, periode pembanding, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`. Debit tetap dicatat sekali dan status pembayaran tetap `tidak_diketahui` sampai alokasinya jelas.
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan meregenerasi kedua CSV di bawah.
