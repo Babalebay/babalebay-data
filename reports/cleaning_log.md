@@ -70,7 +70,11 @@ Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli
 
 Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima pengembalian Rp200.000 saat berhenti kos. Aturan ini dipakai untuk membedakan deposit dari sewa saat meninjau pembukuan. Pemisahan pada tiap baris tetap perlu bukti yang mengaitkan nominal dengan deposit atau pengembaliannya.
 
-Untuk 23 kasus lainnya, status pembayaran masih `tidak_diketahui`. Daftar sel `KETERANGAN`, hasil konfirmasi, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
+Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Baris 24 juga punya catatan refund dan nilai di `KREDIT DEPOSIT` yang berbeda dari Rp200.000. Deposit dan kredit itu sudah punya kolom sendiri. Alokasi `DEBET KAMAR` pada kedua baris masih perlu dicek sebelum nilai sewanya bisa dipastikan.
+
+Dari 21 kasus lain, tiga punya komponen debit Rp200.000 dan catatan terkait DP atau refund, tetapi catatan itu belum mengaitkan nominalnya. Dua punya Rp200.000 di kolom `KREDIT` umum tanpa rincian yang cukup. Delapan hanya cocok dari selisih angka, dan delapan belum memberi petunjuk yang cukup.
+
+Status pembayaran pada 23 kasus masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
 ## Berkas kerja internal
 
