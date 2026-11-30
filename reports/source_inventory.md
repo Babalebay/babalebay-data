@@ -23,6 +23,8 @@ Cakupan dicek dari judul lembar, keterangan periode, dan tanggal di pembukuan. `
 
 Hasil cleaning memakai `SRC-001` lembar 45 sebagai satu-satunya versi Juli 2025. Dari 54 baris di versi itu, 44 lolos dan 10 ditahan untuk cek ulang. Alasan pemilihan dan perbedaan antarversi ada di [catatan cleaning](cleaning_log.md#versi-juli-2025).
 
+Lembar 12 di `SRC-002` (Juni 2026) dipakai sebagai contoh untuk memperjelas pemetaan judul periode, `Harga`, dan `DD`. Cakupan CSV hasil cleaning tetap 2021–2025. Lihat [cek pemetaan Juni 2026](data_dictionary.md#cek-pemetaan-dari-lembar-juni-2026).
+
 ## Izin pemilik
 
 Kedua berkas boleh dipakai untuk proyek ini dengan dua syarat. Sembunyikan informasi modal dan tulis nama penghuni sebagai inisial. Saya Bagus Uswanto menerima konfirmasi lewat WhatsApp pada 13 November 2026 (`IZIN-001`). Izin berbagi data ke AE/FS belum dirinci. Simpan berkas asli dan bukti izin di tempat privat.

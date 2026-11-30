@@ -24,10 +24,16 @@ Di `SRC-001` lembar 44, ada satu nilai `Harga` yang berbeda. Tanggal dan debit b
 | Lima kunci berulang, mencakup 10 baris | Tahan kedua baris di tiap pasangan. Nomor atau kode, tanggal, rincian, dan debit sama. Cek bukti transaksi sebelum menentukan baris yang akan dipakai. |
 | 89 baris memuat petunjuk deposit, biaya lain, atau modal. Tiga baris perlu verifikasi konteks sewa. | Tahan baris yang unsur sewanya belum bisa dipastikan. Jangan masukkan jumlah campuran ke penerimaan sewa. |
 | 197 baris punya debit tanpa nomor atau kode pada lembar yang dipakai | Catat lokasi baris di daftar cek. Baris ini sudah berada di luar hitungan assessment utama. Banyak di antaranya berupa rekap atau hasil rumus. |
-| 378 baris punya `Harga` dan debit positif yang berbeda. Empat catatan menyebut jatuh tempo. Satu baris tercatat sudah dibayar dengan debit berbeda dari `Harga`. | Pertahankan perbedaan untuk pemeriksaan. Isi periode tagihan, nominal tagihan, dan jatuh tempo hanya jika buktinya sudah jelas. Untuk hasil ini ketiganya masih kosong. Status pembayaran dan persetujuan diisi `tidak_diketahui`. |
+| 378 baris punya `Harga` dan debit positif yang berbeda. Empat catatan menyebut jatuh tempo. Satu baris tercatat sudah dibayar dengan debit berbeda dari `Harga`. | Pada proses ini, perbedaan ditandai untuk dicek. Periode tagihan, nominal tagihan, dan jatuh tempo masih kosong. Status pembayaran dan persetujuan diisi `tidak_diketahui` sesuai pemetaan yang dipakai saat itu. |
 | 406 penerimaan lolos cek dengan kode kamar yang belum pasti | Biarkan kode kosong. Isikan kode hanya jika bisa dicocokkan ke daftar kamar. Gunakan baris ini untuk rekap penerimaan per tanggal. Cek kode sebelum menghitung rekap per kamar. |
 
 Angka temuan bisa tumpang tindih karena satu baris dapat punya beberapa masalah. Januari–November 2021 masih hanya punya lembar pendukung. Gunakan hasil ini sebagai bagian penerimaan yang lolos cek. Baris yang ditahan perlu ditinjau sebelum menghitung total final.
+
+## Klarifikasi setelah cleaning
+
+Di contoh `SRC-002` lembar 12, judul pembukuan di `B56` menunjukkan periode tagihan, `Harga` (F) nominal tagihan, dan `DD` (E) hari jatuh tempo. Untuk tagihan yang sama, cocokkan semua tanggal dan debit pembayaran sebelum menentukan lunas atau parsial. Transaksi pembayaran yang sudah tercatat di Excel dianggap `disetujui`. Rincian dan pengecualian ada di [kamus data](data_dictionary.md#pemetaan-kolom).
+
+Angka sebelum–sesudah di atas berasal dari proses cleaning sebelum klarifikasi ini. Pengolahan ulang 2021–2025 perlu mengecek posisi judul periode, validitas `DD`, dan baris cicilan yang merujuk ke tagihan yang sama.
 
 ## Berkas kerja internal
 
