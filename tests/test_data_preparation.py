@@ -164,6 +164,19 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["status_pembayaran"] for p in payments], ["lunas", "lunas"])
         self.assertEqual([r["pemeriksaan"] for r in review], ["debit_dipisah_per_penghuni"])
 
+    def test_january_deposit_is_removed_without_replacing_either_payment_date(self):
+        row = receipt(31, "25+28/01/2025", 1_500_000, sheet="SRC-001/38", period="2025-01")
+        row.update(price=1_300_000, note="Refund 150K. Cash 1,3 jt")
+        payments, review, _ = run_cleaning(row)
+        payment, = payments
+        self.assertEqual(payment["nominal_pembayaran"], 1_300_000)
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["tanggal_pembayaran"], "")
+        self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-01-25|2025-01-28")
+        self.assertEqual({r["pemeriksaan"] for r in review}, {
+            "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_catatan_kas",
+        })
+
     def test_february_deposit_is_removed_with_refund_assumed_and_deduction_flagged(self):
         row = receipt(63, "22+25/02/2025", 1_800_000, sheet="SRC-001/39", period="2025-02")
         row.update(price=1_600_000, note="22 Feb Refund C12")
