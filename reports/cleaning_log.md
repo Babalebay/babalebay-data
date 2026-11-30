@@ -2,13 +2,17 @@
 
 Minggu 2 · Bagus Uswanto
 
+CSV terbaru memuat **1.535 baris penerimaan**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) untuk perbandingan dengan cleaning awal dan [tindak lanjut 24 debit gabungan](#tindak-lanjut-24-debit-gabungan-di-atas-harga) untuk kasus yang menunggu konfirmasi.
+
 ## Versi Juli 2025
 
 Pakai **`SRC-001` lembar 45**. Semua 54 baris bisa dipasangkan dengan dua versi lain. Lima kolom utama (`NO`, `DATE`, `PERINCIAN`, `Harga`, dan debit) cocok dengan `SRC-002` lembar 1. `SRC-001` juga diterima lebih belakangan, pada 12 November 2026. Lihat [inventaris sumber](source_inventory.md).
 
 Di `SRC-001` lembar 44, ada satu nilai `Harga` yang berbeda. Tanggal dan debit baris itu sama di ketiga versi. Kolom deposit terpisah pada lembar 44 kosong di semua baris berkode yang dicek. Lembar 45 punya delapan perbedaan `KETERANGAN` terhadap lembar 44 dan sepuluh terhadap `SRC-002` lembar 1. Lokasi perbedaannya dicatat untuk dicek dari sumber privat. Salinan Juli dari dua lembar lain dikeluarkan dari gabungan tanpa menimpa catatan asli.
 
-## Sebelum dan sesudah
+## Hasil cleaning awal
+
+Angka di bagian ini berasal dari cleaning sebelum aturan pemetaan Juni 2026 diterapkan.
 
 | Tahap | Baris | Catatan |
 | --- | ---: | --- |
@@ -62,6 +66,9 @@ Pencocokan memakai kamar dan rincian yang sama, dengan jendela dua bulan sebelum
 
 ## Berkas kerja internal
 
-- Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan meregenerasi kedua CSV di bawah.
+- Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
 - `data/processed/payments_clean.csv` berisi hasil cleaning. Nama, inisial, teks catatan, dan rincian modal dikeluarkan dari hasil. Bulan lembar tetap tersedia untuk menelusuri tanggal lintas bulan.
-- `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang. Kedua CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.
+- `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang.
+- `data/interim/konfirmasi_pembayaran_gabungan.csv` adalah catatan penelusuran lanjutan. File ini memuat 24 kasus terbuka beserta pertanyaan untuk pemilik.
+
+Ketiga CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.
