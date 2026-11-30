@@ -72,7 +72,9 @@ Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima p
 
 Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Baris 24 juga punya catatan refund dan nilai di `KREDIT DEPOSIT` yang berbeda dari Rp200.000. Deposit dan kredit itu sudah punya kolom sendiri. Alokasi `DEBET KAMAR` pada kedua baris masih perlu dicek sebelum nilai sewanya bisa dipastikan.
 
-Dari 21 kasus lain, tiga punya komponen debit Rp200.000 dan catatan terkait DP atau refund, tetapi catatan itu belum mengaitkan nominalnya. Dua punya Rp200.000 di kolom `KREDIT` umum tanpa rincian yang cukup. Delapan hanya cocok dari selisih angka, dan delapan belum memberi petunjuk yang cukup.
+Pengecekan 21 kasus lain mencakup bagian `AIR`, `DEPOSIT`, dan catatan di sebelah kanan. Di tab `Dec '24` baris 59 dan 60, rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Ini pola yang sama dengan baris 64 yang dikonfirmasi. Di `April '24` baris 55 dan `Feb '25` baris 63, tanggal masuk deposit juga cocok dengan tanggal bayar, tetapi alokasi keseluruhan masih perlu dicek.
+
+Catatan refund di `Jan '25` baris 31 dan `Mar '25` baris 24 cocok dengan nominal `KREDIT`. Di `Sept '24` baris 57, `KREDIT` cocok dengan deposit dikurangi nilai `AIR` dan ada catatan pindah. Baris itu ditandai sebagai indikasi refund. Tiga baris menyebut potong deposit tanpa menjelaskan alokasi debit. Enam baris punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
 
 Status pembayaran pada 23 kasus masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
