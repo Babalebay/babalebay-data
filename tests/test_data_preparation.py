@@ -190,6 +190,18 @@ class PaymentMappingTest(unittest.TestCase):
             "kredit_diasumsikan_pengulangan_refund_juni",
         })
 
+    def test_august_deposit_is_the_only_amount_removed_from_the_debit(self):
+        row = receipt(57, "13+21/08/2024", 1_600_000, sheet="SRC-001/33", period="2024-08")
+        row.update(price=1_400_000, note="New Aug")
+        payments, review, _ = run_cleaning(row)
+        payment, = payments
+        self.assertEqual(payment["nominal_pembayaran"], 1_400_000)
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-08-13|2024-08-21")
+        self.assertEqual({r["pemeriksaan"] for r in review}, {
+            "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_komentar_excel",
+        })
+
     def test_february_deposit_is_removed_with_refund_assumed_and_deduction_flagged(self):
         row = receipt(63, "22+25/02/2025", 1_800_000, sheet="SRC-001/39", period="2025-02")
         row.update(price=1_600_000, note="22 Feb Refund C12")
