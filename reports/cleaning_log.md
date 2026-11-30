@@ -80,7 +80,15 @@ Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25`
 
 Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Refund ini dicatat terpisah dari sewa. Tanggal keluar deposit di `T57` kosong. Total tiga refund yang tercatat Rp526.000. Nominal `DEBIT` ketiga baris tetap seperti sumber dan status pembayaran masih `tidak_diketahui` karena alokasi sewanya belum jelas.
 
-Tiga baris menyebut potong deposit tanpa menjelaskan alokasi debit. Enam baris punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
+Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas dari komentar Excel. Keduanya dicatat di kolom `nominal_deposit_berdasarkan_komentar_rupiah` pada daftar cek privat. Nominal potongan dan kaitannya dengan debit masih terbuka.
+
+| Baris | Bukti di Excel |
+| --- | --- |
+| `Dec '24` 85 | Komentar `V85` menyebut deposit Rp200.000 pada 26 Desember. `KREDIT` Rp186.000 berselisih Rp14.000 dari deposit tersebut. `AIR Plan` Rp3.500 dan `Act` kosong, sehingga selisih itu belum bisa dijelaskan. |
+| `Jan '25` 41 | `AIR Plan` Rp7.500 disertai catatan potong deposit. `Act` dan `KREDIT` kosong. Catatan keluar deposit Rp200.000 di `T41–U41` bertanggal April 2024. Komentar `W41` bertanggal 6 Januari tanpa label deposit atau potongan. |
+| `Feb '25` 66 | Komentar `U66` menyebut deposit Rp200.000 pada 8 Februari. `AIR Plan` Rp19.000, `Act` nol, dan `KREDIT` kosong. Nominal potongan aktual belum bisa diketahui. |
+
+Enam baris lain punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
 
 Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
