@@ -90,7 +90,7 @@ Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25`
 
 Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Tanggal keluar deposit di `T57` kosong. Komentar `W57` juga menyebut deposit Rp100.000 pada 27 September. Nominal deposit dan refund dicatat terpisah. Kaitan deposit itu dengan debit masih terbuka.
 
-Lima refund yang didukung catatan Excel atau konfirmasi berjumlah Rp916.000. Dua refund berdasarkan asumsi berjumlah Rp335.000, yaitu Rp150.000 di `Sept '24` baris 53 dan Rp185.000 di `Feb '25` baris 63. Total refund tercatat Rp1.251.000.
+Enam refund yang didukung catatan Excel atau konfirmasi berjumlah Rp1.116.000, termasuk refund `Jul '24` baris 32 di luar 24 debit gabungan. Dua refund berdasarkan asumsi berjumlah Rp335.000, yaitu Rp150.000 di `Sept '24` baris 53 dan Rp185.000 di `Feb '25` baris 63. Total refund tercatat Rp1.451.000.
 
 Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas dari komentar Excel. Keduanya dicatat di kolom `nominal_deposit_berdasarkan_komentar_rupiah` pada daftar cek privat. Nominal potongan dan kaitannya dengan debit masih terbuka.
 
@@ -156,11 +156,15 @@ Daftar tanggal gabungan tetap tercatat. Total penerimaan sewa di hasil cleaning 
 
 Daftar cek privat di `data/interim/konfirmasi_pembayaran_gabungan.csv` masih memuat 10 kasus yang perlu ditindaklanjuti. Pertanyaan per kasus merujuk sel dan komponen yang belum bisa dialokasikan.
 
+### Refund Juli di luar 24 debit gabungan
+
+Kredit Rp200.000 di `Jul '24` baris 32 (`H32`) dicatat sebagai refund deposit penghuni A9 yang masuk 6 Mei. `J32` mencatat “Refound Deposit” untuk penghuni yang sama dengan tab Mei dan Juni. Nominalnya cocok dengan `V32` Mei, dan komentar `V32` Juli mengulang tanggal masuk tersebut. Tanggal refund belum tercatat di `T32`. Debit `G32` masih ditahan di hasil cleaning.
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
 - `data/processed/payments_clean.csv` berisi hasil cleaning. Nama, inisial, teks catatan, dan rincian modal dikeluarkan dari hasil. Bulan lembar tetap tersedia untuk menelusuri tanggal lintas bulan.
 - `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang.
-- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 10 kasus yang masih terbuka.
+- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus debit gabungan, dengan 10 kasus masih terbuka, serta satu entri refund Juli di luar kelompok itu.
 
 Ketiga CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.
