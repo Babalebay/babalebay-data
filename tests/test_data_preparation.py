@@ -59,6 +59,25 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
         self.assertIn("selisih_tagihan_perlu_verifikasi", {row["pemeriksaan"] for row in review})
 
+    def test_excel_deposit_is_removed_only_for_the_two_reviewed_rows(self):
+        for number, expected_amount, expected_status in (
+            (59, 500, "lunas"), (60, 500, "lunas"), (61, 200_500, "tidak_diketahui"),
+        ):
+            with self.subTest(number=number):
+                row = receipt(number, "3+5/12/2024", 200_500, sheet="SRC-001/37", period="2024-12")
+                row.update(deposit_date=date(2024, 12, 5), deposit_amount=200_000, air_amounts=(0, 0))
+                payments, _, _ = run_cleaning(row)
+                self.assertEqual(len(payments), 1)
+                self.assertEqual(payments[0]["nominal_pembayaran"], expected_amount)
+                self.assertEqual(payments[0]["status_pembayaran"], expected_status)
+                self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-12-03|2024-12-05")
+
+    def test_excel_deposit_requires_a_matching_payment_date(self):
+        row = receipt(59, "3+5/12/2024", 200_500, sheet="SRC-001/37", period="2024-12")
+        row.update(deposit_date=date(2024, 12, 6), deposit_amount=200_000, air_amounts=(0, 0))
+        with self.assertRaisesRegex(ValueError, "SRC-001/37 A59"):
+            run_cleaning(row)
+
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)
         row["note"] = "Jatuh tempo tanggal 12"

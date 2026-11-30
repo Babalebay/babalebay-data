@@ -47,14 +47,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Baris ditahan setelah pemilihan Juli | 337 | 295 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.446 |
 | Baris dengan jatuh tempo terisi | 0 | 1.420 |
-| Baris berstatus `lunas` | 0 | 1.197 |
+| Baris berstatus `lunas` | 0 | 1.199 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 338 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 336 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.535 |
 
-- Ada 42 baris tambahan dengan beberapa tanggal pembayaran yang bisa dibaca dan satu debit gabungan per baris. Simpan daftar tanggal di `tanggal_pembayaran_gabungan` dan hitung debitnya sekali. Untuk rekap harian, laporkan baris gabungan terpisah sampai rincian nominal per tanggal tersedia. Dari 42 baris itu, 14 debit sama dengan `Harga`, 24 lebih besar dan perlu dicek alokasinya, dan 4 belum punya pasangan tagihan yang pasti.
+- Ada 42 baris tambahan dengan beberapa tanggal pembayaran yang bisa dibaca dan satu debit gabungan per baris. Simpan daftar tanggal di `tanggal_pembayaran_gabungan` dan hitung debitnya sekali. Untuk rekap harian, laporkan baris gabungan terpisah sampai rincian nominal per tanggal tersedia. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, tiga sudah dipisahkan dan 21 masih terbuka.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 249 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 247 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Tindak lanjut 24 debit gabungan di atas Harga
 
@@ -64,25 +64,27 @@ Pencocokan memakai kamar dan rincian yang sama, dengan jendela dua bulan sebelum
 
 Kolom `KETERANGAN` ada di J untuk 20 baris dan di K untuk empat baris. Dari 24 baris, 18 punya catatan dan enam kosong. Sebelas catatan menyebut DP, refund, atau pindah kamar, dengan beberapa kategori tumpang tindih. Pada enam baris, angka dalam catatan cocok dengan salah satu komponen debit. Pada satu kasus, nominal yang tertulis sebagai DP sama persis dengan selisih antara debit dan `Harga`. Ini mempersempit pertanyaan menjadi bagaimana DP dicatat dan ke tagihan mana alokasinya.
 
-**Satu kasus dikonfirmasi, 23 masih terbuka.** Pemilik menjelaskan lewat WhatsApp bahwa debit di `SRC-001` tab `Dec '24`, baris 64, terdiri dari sewa sebesar `Harga` dan deposit sebesar DP di `J64`. Cleaning memasukkan bagian sewa saja dan menandai tagihan Desember sebagai `lunas`. Tanggal gabungan tetap dicatat sesuai isi sel sumber.
+Pemilik menjelaskan lewat WhatsApp bahwa debit di `SRC-001` tab `Dec '24`, baris 64, terdiri dari sewa sebesar `Harga` dan deposit sebesar DP di `J64`. Cleaning memasukkan bagian sewa saja dan menandai tagihan Desember sebagai `lunas`. Tanggal gabungan tetap dicatat sesuai isi sel sumber.
 
-Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli. Dua nominal DP tertulis berbeda dari selisih, tiga catatan hanya menyebut DP tanpa nominal, dan satu catatan mencampur keterangan DP serta refund sehingga nominal DP belum jelas. Kecocokan persis hanya ditemukan di `Dec '24` baris 64. Hasil per baris ditandai di daftar privat untuk penelusuran.
+Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli. Dua nominal DP tertulis berbeda dari selisih, tiga catatan hanya menyebut DP tanpa nominal, dan satu catatan mencampur keterangan DP serta refund sehingga nominal DP belum jelas. Untuk nominal yang tertulis sebagai DP, kecocokan persis hanya ditemukan di `Dec '24` baris 64. Hasil per baris ditandai di daftar privat untuk penelusuran.
 
 Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima pengembalian Rp200.000 saat berhenti kos. Aturan ini dipakai untuk membedakan deposit dari sewa saat meninjau pembukuan. Pemisahan pada tiap baris tetap perlu bukti yang mengaitkan nominal dengan deposit atau pengembaliannya.
 
 Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Baris 24 juga punya catatan refund dan nilai di `KREDIT DEPOSIT` yang berbeda dari Rp200.000. Deposit dan kredit itu sudah punya kolom sendiri. Alokasi `DEBET KAMAR` pada kedua baris masih perlu dicek sebelum nilai sewanya bisa dipastikan.
 
-Pengecekan 21 kasus lain mencakup bagian `AIR`, `DEPOSIT`, dan catatan di sebelah kanan. Di tab `Dec '24` baris 59 dan 60, rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Ini pola yang sama dengan baris 64 yang dikonfirmasi. Di `April '24` baris 55 dan `Feb '25` baris 63, tanggal masuk deposit juga cocok dengan tanggal bayar, tetapi alokasi keseluruhan masih perlu dicek.
+Pengecekan kolom `AIR`, `DEPOSIT`, dan catatan di sebelah kanan menemukan pola yang sama di `Dec '24` baris 59 dan 60. Rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Sesuai arahan Bagus, cleaning memisahkan deposit Rp200.000 per baris. Penerimaan sewa kedua baris turun dari Rp1.700.000 menjadi Rp1.500.000 per baris dan statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua baris tetap memiliki daftar tanggal gabungan. Total penerimaan sewa di hasil cleaning turun Rp400.000, sementara jumlah baris tetap 1.535.
+
+Di `April '24` baris 55 dan `Feb '25` baris 63, tanggal masuk deposit juga cocok dengan tanggal bayar, tetapi alokasi keseluruhan masih perlu dicek.
 
 Catatan refund di `Jan '25` baris 31 dan `Mar '25` baris 24 cocok dengan nominal `KREDIT`. Di `Sept '24` baris 57, `KREDIT` cocok dengan deposit dikurangi nilai `AIR` dan ada catatan pindah. Baris itu ditandai sebagai indikasi refund. Tiga baris menyebut potong deposit tanpa menjelaskan alokasi debit. Enam baris punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
 
-Status pembayaran pada 23 kasus masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
+Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
 - `data/processed/payments_clean.csv` berisi hasil cleaning. Nama, inisial, teks catatan, dan rincian modal dikeluarkan dari hasil. Bulan lembar tetap tersedia untuk menelusuri tanggal lintas bulan.
 - `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang.
-- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 23 kasus yang masih terbuka.
+- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 21 kasus yang masih terbuka.
 
 Ketiga CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.

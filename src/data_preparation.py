@@ -23,6 +23,7 @@ SOURCES = {"e440a4a6d30d": "SRC-001", "d685f96002b4": "SRC-002"}
 ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
+EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 CORE_FIELDS = ("no", "date", "detail", "price", "debit")
 CODE = re.compile(r"[a-z]+[0-9]+")
 LEGACY_ROOM = re.compile(r"^kamar kos\s*#\s*([a-z]?)([0-9]+)(?=-ac\b|[\s(]|$)")
@@ -199,11 +200,15 @@ def read_month(sheet, source, sheet_no, period, ledger):
             if not has_core and blank(note):
                 ledger.skipped[source]["slot hanya bernomor"] += 1
                 continue
-            ledger.records.append({
+            record = {
                 **location, "source": source, "period": period, "no": no, "date": tx_date,
                 "detail": detail, "price": price, "debit": debit, "note": note,
                 "room_block": room_blocks.get(anchor, ""), "dd": row[anchor + 2],
-            })
+            }
+            if (sheet_id, location["block"], row_no) in EXCEL_DEPOSIT_ROWS:
+                # Dec '24: AIR Plan/Act di M:N, tanggal masuk dan nominal deposit di R:S.
+                record.update(air_amounts=row[12:14], deposit_date=row[17], deposit_amount=row[18])
+            ledger.records.append(record)
         if all(started[anchor] == 2 for anchor in anchors):
             break
     if any(started[anchor] != 2 for anchor in anchors):
@@ -471,11 +476,14 @@ def clean_ledger(ledger):
         note = str(norm(row["note"]) or "")
         code = room_code(row, ledger.room_codes)
         period = bill_period(row, dates)
-        other = duplicate_rows.get((row["sheet"], row["block"], row["row"]))
+        location = row["sheet"], row["block"], row["row"]
+        other = duplicate_rows.get(location)
         stats["tanggal_teks_terbaca"] += int(bool(dates and isinstance(row["date"], str)))
 
-        confirmed_deposit = (row["sheet"], row["block"], row["row"]) == CONFIRMED_DEPOSIT_ROW
-        if price and debit and price > 0 and debit > 0 and price != debit and not confirmed_deposit:
+        confirmed_deposit = location == CONFIRMED_DEPOSIT_ROW
+        excel_deposit = location in EXCEL_DEPOSIT_ROWS
+        if (price and debit and price > 0 and debit > 0 and price != debit
+                and not (confirmed_deposit or excel_deposit)):
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
             review.append(review_item(row, "cek_jatuh_tempo"))
@@ -524,6 +532,14 @@ def clean_ledger(ledger):
                 raise ValueError("Rincian sewa dan deposit pada SRC-001/37 A64 perlu dicek ulang.")
             debit = price
             review.append(review_item(row, "deposit_dipisahkan_sesuai_konfirmasi_pemilik"))
+        elif excel_deposit:
+            deposit = amount(row.get("deposit_amount"))
+            if (deposit != 200_000 or price is None or price <= 0 or debit - price != deposit
+                    or excel_date(row.get("deposit_date")) not in dates or row.get("air_amounts") != (0, 0)):
+                sheet, block, number = location
+                raise ValueError(f"Rincian sewa dan deposit pada {sheet} {block}{number} perlu dicek ulang.")
+            debit = price
+            review.append(review_item(row, "deposit_dipisahkan_berdasarkan_bukti_excel"))
         payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
