@@ -62,7 +62,9 @@ Pada 23 baris, rumus `DEBIT` menunjukkan dua atau tiga komponen yang jumlahnya s
 
 Pencocokan memakai kamar dan rincian yang sama, dengan jendela dua bulan sebelum sampai dua bulan sesudah lembar asal. Ada 16 kasus dengan baris pembanding di bulan lain. Baris tersebut punya debit positif pada tanggal lain. Dalam jendela ini, penjumlahan `Harga` dari dua periode atau lebih belum menghasilkan kecocokan dengan debit gabungan. Rumus debit juga belum menunjukkan bulan tagihan untuk tiap komponen.
 
-**Semua 24 kasus perlu konfirmasi pemilik.** Dahulukan satu catatan yang menyebut dua bulan dan dua kasus dengan debit lebih dari dua kali `Harga`. Untuk tiap kasus, konfirmasi bulan tagihan dan bagian debit yang dialokasikan, termasuk apakah ada komponen di luar sewa. Daftar lokasi baris, periode pembanding, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`. Debit tetap dicatat sekali dan status pembayaran tetap `tidak_diketahui` sampai alokasinya jelas.
+Kolom `KETERANGAN` ada di J untuk 20 baris dan di K untuk empat baris. Dari 24 baris, 18 punya catatan dan enam kosong. Sebelas catatan menyebut DP, refund, atau pindah kamar, dengan beberapa kategori tumpang tindih. Pada enam baris, angka dalam catatan cocok dengan salah satu komponen debit. Pada satu kasus, nominal yang tertulis sebagai DP sama persis dengan selisih antara debit dan `Harga`. Ini mempersempit pertanyaan menjadi bagaimana DP dicatat dan ke tagihan mana alokasinya.
+
+**Semua 24 kasus masih perlu konfirmasi pemilik.** Catatan yang menyebut dua bulan juga menyebut DP dan refund, sehingga arti dua bulan itu perlu dipastikan. Untuk kasus dengan DP, refund, atau pindah kamar, konfirmasi apakah komponen tersebut masuk debit dan berapa yang dialokasikan ke masing-masing tagihan. Daftar sel `KETERANGAN`, petunjuk, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`. Debit tetap dicatat sekali dan status pembayaran tetap `tidak_diketahui` sampai alokasinya jelas.
 
 ## Berkas kerja internal
 
