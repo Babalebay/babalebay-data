@@ -151,6 +151,19 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertIn("refund_penghuni_lama_diasumsikan_sesuai_arahan_bagus", reasons)
         self.assertIn("rincian_potongan_refund_belum_teridentifikasi", reasons)
 
+    def test_april_room_change_matches_two_april_bills_with_their_own_due_dates(self):
+        row = receipt(55, "01,29/04/2024", 2_800_000, sheet="SRC-001/29", period="2024-04")
+        row.update(price=1_300_000, dd="1 + 29")
+        payments, review, _ = run_cleaning(row)
+        self.assertEqual([p["nominal_pembayaran"] for p in payments], [1_300_000, 1_300_000])
+        self.assertEqual([p["nominal_tagihan"] for p in payments], [1_300_000, 1_300_000])
+        self.assertEqual([p["periode_tagihan"] for p in payments], ["2024-04", "2024-04"])
+        self.assertEqual([p["tanggal_pembayaran"] for p in payments], ["2024-04-01", "2024-04-29"])
+        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2024-04-01", "2024-04-29"])
+        self.assertEqual([p["id_tagihan"] for p in payments], ["SRC-001/29:A55-lama", "SRC-001/29:A55"])
+        self.assertEqual([p["status_pembayaran"] for p in payments], ["lunas", "lunas"])
+        self.assertEqual([r["pemeriksaan"] for r in review], ["debit_dipisah_per_penghuni"])
+
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)
         row["note"] = "Jatuh tempo tanggal 12"
