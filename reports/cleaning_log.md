@@ -103,7 +103,7 @@ Enam kasus dengan selisih Rp200.000 dicek lagi lewat komentar sel dan tab bulan 
 
 Pengecekan lima baris terakhir menemukan satu deposit yang bisa dicatat terpisah dari sewa. Di `Sept '24` baris 53, komentar `W53` menyebut deposit Rp200.000 pada 29 September. Keterangan dan rumus debit memuat pembayaran Rp1.600.000, yang cocok dengan `Harga` Rp1.400.000 ditambah deposit. Komponen Rp1.300.000 senilai `Harga` di tab Agustus, tetapi alokasinya belum pasti. Kredit Rp150.000 juga belum bisa diidentifikasi sebagai refund.
 
-Di `Nov '24` baris 67, deposit Rp200.000 dari Februari 2024 tercatat di kamar asal pada Oktober dan kamar tujuan pada Desember. Tambahan debit Rp100.000 saat pindah kamar masih perlu dijelaskan.
+Catatan `J67` di `Nov '24` merujuk perpindahan dari A8 ke C18. `Oct '24` baris 31 mencatat sewa Rp1.200.000 di kamar asal. `Dec '24` baris 67 mencatat tagihan dan debit Rp1.500.000 di kamar tujuan. Deposit Rp200.000 bertanggal 28 Februari 2024 masih tercatat sepanjang perpindahan. Tambahan Rp100.000 di `F31` pada tab November punya catatan untuk penghuni lain yang pindah ke D2. Peruntukan Rp100.000 di `G67` masih belum jelas. Debit gabungan tetap Rp1.600.000 dan status pembayaran masih `tidak_diketahui`.
 
 ### Kode unik QRIS
 
