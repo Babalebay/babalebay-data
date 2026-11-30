@@ -46,6 +46,9 @@ OCCUPANT_CHANGES = {
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/37", "A", 79): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
+    ("SRC-001/39", "A", 63): (
+        200_000, "deposit_dipisahkan_berdasarkan_tanggal_masuk", "kredit_rujukan_kamar_lain_belum_teridentifikasi",
+    ),
     ("SRC-001/40", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
@@ -584,12 +587,12 @@ def clean_ledger(ledger):
             debit = price
             review.append(review_item(row, "deposit_dipisahkan_berdasarkan_bukti_excel"))
         elif adjustment is not None:
-            non_rent_amount, reason = adjustment
+            non_rent_amount, *reasons = adjustment
             if price is None or price <= 0 or debit - price != non_rent_amount:
                 sheet, block, number = location
                 raise ValueError(f"Penyesuaian debit pada {sheet} {block}{number} perlu dicek ulang.")
             debit -= non_rent_amount
-            review.append(review_item(row, reason))
+            review.extend(review_item(row, reason) for reason in reasons)
         payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
