@@ -101,6 +101,19 @@ class PaymentMappingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SRC-001/41 A86"):
             run_cleaning(row)
 
+    def test_assumed_water_payment_is_removed_only_for_the_reviewed_row(self):
+        row = receipt(67, "18+28/11/2024", 100_500, sheet="SRC-001/36", period="2024-11")
+        payments, review, _ = run_cleaning(row)
+        self.assertEqual(len(payments), 1)
+        self.assertEqual(payments[0]["nominal_pembayaran"], 500)
+        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-11-18|2024-11-28")
+        self.assertIn("air_dipisahkan_sesuai_asumsi_bagus", {r["pemeriksaan"] for r in review})
+
+        payments, _, _ = run_cleaning(dict(row, row=68))
+        self.assertEqual(payments[0]["nominal_pembayaran"], 100_500)
+        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)
         row["note"] = "Jatuh tempo tanggal 12"

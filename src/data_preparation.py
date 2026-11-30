@@ -24,10 +24,11 @@ ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
-CONFIRMED_QRIS_CODES = {
-    ("SRC-001/40", "A", 26): 31,
-    ("SRC-001/41", "A", 26): 31,
-    ("SRC-001/41", "A", 86): 2 * 94,
+RENT_DEBIT_ADJUSTMENTS = {
+    ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
+    ("SRC-001/40", "A", 26): (31, "kode_unik_qris_dipisahkan"),
+    ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
+    ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
 }
 CORE_FIELDS = ("no", "date", "detail", "price", "debit")
 CODE = re.compile(r"[a-z]+[0-9]+")
@@ -487,9 +488,9 @@ def clean_ledger(ledger):
 
         confirmed_deposit = location == CONFIRMED_DEPOSIT_ROW
         excel_deposit = location in EXCEL_DEPOSIT_ROWS
-        qris_code = CONFIRMED_QRIS_CODES.get(location)
+        adjustment = RENT_DEBIT_ADJUSTMENTS.get(location)
         if (price and debit and price > 0 and debit > 0 and price != debit
-                and not (confirmed_deposit or excel_deposit or qris_code)):
+                and not (confirmed_deposit or excel_deposit or adjustment)):
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
             review.append(review_item(row, "cek_jatuh_tempo"))
@@ -546,12 +547,13 @@ def clean_ledger(ledger):
                 raise ValueError(f"Rincian sewa dan deposit pada {sheet} {block}{number} perlu dicek ulang.")
             debit = price
             review.append(review_item(row, "deposit_dipisahkan_berdasarkan_bukti_excel"))
-        elif qris_code is not None:
-            if price is None or price <= 0 or debit - price != qris_code:
+        elif adjustment is not None:
+            non_rent_amount, reason = adjustment
+            if price is None or price <= 0 or debit - price != non_rent_amount:
                 sheet, block, number = location
-                raise ValueError(f"Selisih kode unik QRIS pada {sheet} {block}{number} perlu dicek ulang.")
-            debit -= qris_code
-            review.append(review_item(row, "kode_unik_qris_dipisahkan"))
+                raise ValueError(f"Penyesuaian debit pada {sheet} {block}{number} perlu dicek ulang.")
+            debit -= non_rent_amount
+            review.append(review_item(row, reason))
         payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
