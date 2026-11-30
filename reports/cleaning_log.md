@@ -105,14 +105,14 @@ Di `Dec '24`, catatan `J79` dan `J61` cocok dengan perpindahan penghuni sebelumn
 
 Penelusuran `K79` belum menemukan transaksi Rp700.000 yang cocok di bagian kas `Dec '24` dan `Jan '25` (baris 104–159). Baris 80 untuk D3 memuat dua komponen Rp700.000 pada 30 Desember, dengan pola yang sama pada 30 Januari. Catatan untuk D3 belum mengaitkan kedua komponen itu dengan `K79`. Di `Jan '25`, debit D2 dan C12 masing-masing sesuai `Harga`, Rp1.400.000 dan Rp1.500.000. Peruntukan Rp700.000 masih terbuka.
 
-Di `Sept '24` baris 53, `J53` mencatat penghuni lama keluar pada 28 September dan penghuni baru membayar Rp1.600.000 pada 29 September. Rincian penghuni lama cocok dengan tab Agustus, yang mencatat sewa Rp1.300.000 dengan pembayaran pada 31 Juli. Komentar `W53` mengaitkan deposit Rp200.000 pada 29 September dengan penghuni baru di tab Oktober.
+Di `Sept '24` baris 53, `J53` mencatat penghuni lama keluar pada 28 September dan penghuni baru membayar Rp1.600.000 pada 29 September. Rincian penghuni lama cocok dengan tab Juli dan Agustus, saat `Harga` masing-masing Rp1.300.000. Di September, `F53` berisi `Harga` Rp1.400.000 untuk penghuni baru. Kedua berkas Excel belum menunjukkan tagihan September tersendiri untuk penghuni lama. Komentar `W53` mengaitkan deposit Rp200.000 pada 29 September dengan penghuni baru di tab Oktober.
 
 | Tanggal | Alokasi hasil cleaning | Status pembayaran |
 | --- | --- | --- |
 | 2 September 2024 | Penerimaan sewa penghuni lama Rp1.300.000 | `tidak_diketahui` karena nominal tagihan September untuk penghuni lama belum tercatat tersendiri. |
 | 29 September 2024 | Penerimaan sewa penghuni baru Rp1.400.000. Deposit Rp200.000 dicatat terpisah. | `lunas` sesuai `Harga` di `F53`. |
 
-Debit gabungan Rp2.900.000 menjadi dua penerimaan sewa sebesar Rp2.700.000. Keduanya memakai rujukan baris sumber yang sama dengan tanggal pembayaran masing-masing. Kredit Rp150.000 di `H53` belum punya rujukan refund. Catatan kas untuk kamar yang sama pada 29 September mencatat pengeluaran Rp7.000 di `H100`. Peruntukan kredit Rp150.000 dan tagihan penghuni lama masih terbuka.
+Debit gabungan Rp2.900.000 menjadi dua penerimaan sewa sebesar Rp2.700.000. Keduanya memakai rujukan baris sumber yang sama dengan tanggal pembayaran masing-masing. Kredit Rp150.000 di `H53` belum punya rujukan refund di catatan sel maupun rekap kas September. Jika kredit itu merupakan refund dari deposit Rp200.000, potongannya Rp50.000. Air aktual Rp10.000 (`N53`) dan pengeluaran kas Rp7.000 (`H100`) belum menjelaskan potongan tersebut.
 
 Catatan `J67` di `Nov '24` merujuk perpindahan dari A8 ke C18. `Oct '24` baris 31 mencatat sewa Rp1.200.000 di kamar asal. `Dec '24` baris 67 mencatat tagihan dan debit Rp1.500.000 di kamar tujuan. Deposit Rp200.000 bertanggal 28 Februari 2024 masih tercatat sepanjang perpindahan. Tambahan Rp100.000 di `F31` pada tab November punya catatan untuk penghuni lain yang pindah ke D2.
 
