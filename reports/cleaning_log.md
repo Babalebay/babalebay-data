@@ -88,7 +88,18 @@ Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas 
 | `Jan '25` 41 | `AIR Plan` Rp7.500 disertai catatan potong deposit. `Act` dan `KREDIT` kosong. Catatan keluar deposit Rp200.000 di `T41–U41` bertanggal April 2024. Komentar `W41` bertanggal 6 Januari tanpa label deposit atau potongan. |
 | `Feb '25` 66 | Komentar `U66` menyebut deposit Rp200.000 pada 8 Februari. `AIR Plan` Rp19.000, `Act` nol, dan `KREDIT` kosong. Nominal potongan aktual belum bisa diketahui. |
 
-Enam baris lain punya selisih senilai deposit dengan bukti yang belum cukup, dan lima baris sisanya belum bisa dijelaskan dari rincian tersebut.
+Enam kasus dengan selisih Rp200.000 dicek lagi lewat komentar sel dan tab bulan sebelum dan sesudah. Empat komentar menyebut deposit Rp200.000. Nominalnya dicatat terpisah di daftar cek privat. Nominal debit dan status pembayaran pada keenam baris tetap seperti hasil sebelumnya karena alokasi sewanya belum jelas.
+
+| Baris | Hasil cek |
+| --- | --- |
+| `Jul '24` 52 | Komentar `W52` mencatat deposit pada 16 Juli, salah satu tanggal bayar. Tab Agustus mengulang catatan itu. Kredit umum pada Juli masih belum jelas. |
+| `Aug '24` 57 | Komentar `V57` mencatat deposit pada 21 Agustus, salah satu tanggal bayar. Tab September mengulang catatan itu. Catatan harian di `K57` belum merinci porsi sewa dalam debit. |
+| `Sept '24` 63 | Komentar `V63` mencatat deposit pada 15 September dan berulang di tab Oktober. Tanggal bayar di `B63` adalah 12 dan 16 September. |
+| `Dec '24` 79 | Komentar `Y79` mencatat deposit pada 29 Desember, salah satu tanggal bayar. `G79` memuat `Harga` dan Rp200.000. Catatan pindah dan catatan Rp700.000 masih perlu dicocokkan sebelum alokasi sewanya ditetapkan. |
+| `Feb '24` 64 | Catatan deposit eksplisit di tab Januari terkait penghuni lain. Deposit di Februari belum bisa dikaitkan dengan debit pada baris 64. |
+| `May '24` 32 | Tanggal masuk deposit 2 Maret berulang di tab April dan Juni. Komentar `V32` belum mengidentifikasi selisih debit atau kredit umum sebagai transaksi deposit Mei. |
+
+Lima baris lainnya belum bisa dijelaskan dari rincian yang tersedia.
 
 Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
