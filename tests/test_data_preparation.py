@@ -190,6 +190,24 @@ class PaymentMappingTest(unittest.TestCase):
             "refund_dicatat_terpisah_berdasarkan_catatan_excel",
         })
 
+    def test_july_a9_rent_is_released_after_separating_deposit_and_refund(self):
+        row = receipt(32, date(2024, 7, 4), 1_400_000, sheet="SRC-001/32", period="2024-07")
+        row.update(price=1_200_000, dd=4, note="Refound Deposit penghuni sebelumnya")
+        payments, review, _ = run_cleaning(row)
+        payment, = payments
+        self.assertEqual(payment["nominal_pembayaran"], 1_200_000)
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["tanggal_pembayaran"], "2024-07-04")
+        self.assertEqual({r["pemeriksaan"] for r in review}, {
+            "deposit_dipisahkan_berdasarkan_komentar_excel",
+            "refund_dicatat_terpisah_berdasarkan_catatan_excel",
+        })
+
+        for unreviewed in (dict(row, row=33), dict(row, note=row["note"] + " dan air")):
+            payments, review, _ = run_cleaning(unreviewed)
+            self.assertEqual(payments, [])
+            self.assertIn("cek_campuran_nonsewa_atau_modal", {r["pemeriksaan"] for r in review})
+
     def test_july_deposit_is_removed_and_repeated_refund_assumption_is_flagged(self):
         row = receipt(52, "05+16/07/2024", 1_500_000, sheet="SRC-001/32", period="2024-07")
         row.update(price=1_300_000, note="DP awal")

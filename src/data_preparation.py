@@ -23,6 +23,7 @@ SOURCES = {"e440a4a6d30d": "SRC-001", "d685f96002b4": "SRC-002"}
 ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
+JULY_2024_A9 = ("SRC-001/32", "A", 32)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 OCCUPANT_CHANGES = {
     # April E55 gives both due days, and R55–S55 record the new deposit.
@@ -47,6 +48,11 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/30", "A", 32): (
         200_000,
         "deposit_dipisahkan_berdasarkan_tanggal_masuk",
+        "refund_dicatat_terpisah_berdasarkan_catatan_excel",
+    ),
+    JULY_2024_A9: (
+        200_000,
+        "deposit_dipisahkan_berdasarkan_komentar_excel",
         "refund_dicatat_terpisah_berdasarkan_catatan_excel",
     ),
     ("SRC-001/32", "A", 52): (
@@ -549,7 +555,11 @@ def clean_ledger(ledger):
             blockers.append("debit_nol_negatif_atau_pecahan")
         if not detail or not (code or detail.startswith("kamar kos #")):
             blockers.append("konteks_sewa_belum_jelas")
-        if NON_RENT.search(f"{detail} {note}"):
+        non_rent_note = note
+        if location == JULY_2024_A9:
+            # J32 memakai frasa ini untuk kredit refund penghuni sebelumnya di H32.
+            non_rent_note = note.removeprefix("refound deposit ")
+        if NON_RENT.search(f"{detail} {non_rent_note}"):
             blockers.append("cek_campuran_nonsewa_atau_modal")
         if re.search(r"\b(?:pembayaran|transaksi)\s+ditolak\b", note):
             blockers.append("cek_pembayaran_ditolak")
