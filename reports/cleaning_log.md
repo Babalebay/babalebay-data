@@ -66,6 +66,8 @@ Kolom `KETERANGAN` ada di J untuk 20 baris dan di K untuk empat baris. Dari 24 b
 
 **Satu kasus dikonfirmasi, 23 masih terbuka.** Pemilik menjelaskan lewat WhatsApp bahwa debit di `SRC-001` tab `Dec '24`, baris 64, terdiri dari sewa sebesar `Harga` dan deposit sebesar DP di `J64`. Cleaning memasukkan bagian sewa saja dan menandai tagihan Desember sebagai `lunas`. Tanggal gabungan tetap dicatat sesuai isi sel sumber.
 
+Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli. Dua nominal DP tertulis berbeda dari selisih, tiga catatan hanya menyebut DP tanpa nominal, dan satu catatan mencampur keterangan DP serta refund sehingga nominal DP belum jelas. Kecocokan persis hanya ditemukan di `Dec '24` baris 64. Hasil per baris ditandai di daftar privat untuk penelusuran.
+
 Untuk 23 kasus lainnya, status pembayaran masih `tidak_diketahui`. Daftar sel `KETERANGAN`, hasil konfirmasi, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
 ## Berkas kerja internal
