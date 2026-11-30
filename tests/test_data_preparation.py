@@ -78,6 +78,29 @@ class PaymentMappingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SRC-001/37 A59"):
             run_cleaning(row)
 
+    def test_confirmed_qris_codes_reduce_only_the_reviewed_debits(self):
+        for sheet, period, number, extra, expected, status in (
+            ("SRC-001/40", "2025-03", 26, 31, 500, "lunas"),
+            ("SRC-001/41", "2025-04", 26, 31, 500, "lunas"),
+            ("SRC-001/41", "2025-04", 86, 188, 500, "lunas"),
+            ("SRC-001/41", "2025-04", 87, 188, 688, "tidak_diketahui"),
+        ):
+            with self.subTest(sheet=sheet, number=number):
+                year, month = period.split("-")
+                row = receipt(number, f"3+5/{month}/{year}", 500 + extra, sheet=sheet, period=period)
+                payments, review, _ = run_cleaning(row)
+                self.assertEqual(len(payments), 1)
+                self.assertEqual(payments[0]["nominal_pembayaran"], expected)
+                self.assertEqual(payments[0]["status_pembayaran"], status)
+                self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], f"{period}-03|{period}-05")
+                self.assertEqual(any(r["pemeriksaan"] == "kode_unik_qris_dipisahkan" for r in review),
+                                 status == "lunas")
+
+    def test_confirmed_qris_code_requires_exact_difference(self):
+        row = receipt(86, "3+5/04/2025", 594, sheet="SRC-001/41", period="2025-04")
+        with self.assertRaisesRegex(ValueError, "SRC-001/41 A86"):
+            run_cleaning(row)
+
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)
         row["note"] = "Jatuh tempo tanggal 12"
