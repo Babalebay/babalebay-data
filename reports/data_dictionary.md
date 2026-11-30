@@ -23,6 +23,7 @@ Kamus ini menjelaskan kolom di `data/processed/payments_clean.csv` setelah pemet
 
 ## Pencocokan dan keterbatasan sumber
 
+- Penghuni baru membayar deposit awal Rp200.000. Deposit Rp200.000 dikembalikan saat penghuni berhenti kos. Catat penerimaan dan pengembalian deposit terpisah dari penerimaan sewa. Untuk catatan lama berlabel `DP`, pastikan kaitan nominalnya dengan deposit sebelum memisahkannya dari debit.
 - Cocokkan lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Pakai `tanggal_pembayaran` untuk rekap kas harian. Lihat [penelusuran debit gabungan](cleaning_log.md#tindak-lanjut-24-debit-gabungan-di-atas-harga) untuk pemisahan deposit yang sudah dikonfirmasi dan kasus yang masih menunggu alokasi.
 - Pembukuan bulanan mulai Desember 2021. Catatan meter air 2021 ada di lembar pendukung `SRC-001` lembar 49 dan `SRC-002` lembar 20.
 - Cleaning Juli 2025 memakai `SRC-001` lembar 45. Untuk hasil pengolahan ulang dan data yang masih perlu ditinjau, lihat [catatan cleaning](cleaning_log.md#hasil-pengolahan-ulang).

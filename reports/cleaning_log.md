@@ -68,6 +68,8 @@ Kolom `KETERANGAN` ada di J untuk 20 baris dan di K untuk empat baris. Dari 24 b
 
 Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli. Dua nominal DP tertulis berbeda dari selisih, tiga catatan hanya menyebut DP tanpa nominal, dan satu catatan mencampur keterangan DP serta refund sehingga nominal DP belum jelas. Kecocokan persis hanya ditemukan di `Dec '24` baris 64. Hasil per baris ditandai di daftar privat untuk penelusuran.
 
+Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima pengembalian Rp200.000 saat berhenti kos. Aturan ini dipakai untuk membedakan deposit dari sewa saat meninjau pembukuan. Pemisahan pada tiap baris tetap perlu bukti yang mengaitkan nominal dengan deposit atau pengembaliannya.
+
 Untuk 23 kasus lainnya, status pembayaran masih `tidak_diketahui`. Daftar sel `KETERANGAN`, hasil konfirmasi, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
 ## Berkas kerja internal
