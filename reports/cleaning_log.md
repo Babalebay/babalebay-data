@@ -82,13 +82,13 @@ Debit gabungan Rp2.800.000 diproses menjadi dua penerimaan sewa April, masing-ma
 
 Di `Feb '25` baris 63, `G63` memuat `Harga` C14 Rp1.600.000 dan deposit Rp200.000. `R63–S63` mencatat deposit masuk 25 Februari, sesuai tanggal masuk C14 di riwayat kamar. Setelah diproses ulang, penerimaan sewa turun dari Rp1.800.000 menjadi Rp1.600.000 dan tagihan Februari berstatus `lunas`. Tanggal gabungan 22 dan 25 Februari tetap tercatat.
 
-Kredit Rp185.000 di `H63` masih terbuka. `J63` menyebut refund terkait C12, dan C12 punya catatan refund tersendiri di `J61` dengan `KREDIT` Rp200.000 di `H61`. Belum ada rujukan yang menjelaskan penerima atau rincian potongan untuk Rp185.000.
+Sesuai arahan Bagus, kredit Rp185.000 di `H63` dicatat sebagai asumsi refund deposit C12, terpisah dari sewa C14. `J63` menyebut refund terkait C12. Rincian potongan Rp15.000 masih terbuka. Kredit Rp200.000 di `H61` punya catatan refund tersendiri di `J61` dan belum dikaitkan dengan refund `H63`.
 
 Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25` baris 24 (`H24`, `J24`) dicatat terpisah di kolom `nominal_refund_rupiah` pada daftar cek privat. Nominal di `KREDIT` (H) cocok dengan catatan di `KETERANGAN` (J).
 
 Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Tanggal keluar deposit di `T57` kosong. Komentar `W57` juga menyebut deposit Rp100.000 pada 27 September. Nominal deposit dan refund dicatat terpisah. Kaitan deposit itu dengan debit masih terbuka.
 
-Empat refund yang didukung catatan Excel atau konfirmasi berjumlah Rp716.000. Total refund tercatat menjadi Rp866.000 setelah memasukkan Rp150.000 berdasarkan asumsi pada `Sept '24` baris 53.
+Empat refund yang didukung catatan Excel atau konfirmasi berjumlah Rp716.000. Dua refund berdasarkan asumsi berjumlah Rp335.000, yaitu Rp150.000 di `Sept '24` baris 53 dan Rp185.000 di `Feb '25` baris 63. Total refund tercatat Rp1.051.000.
 
 Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas dari komentar Excel. Keduanya dicatat di kolom `nominal_deposit_berdasarkan_komentar_rupiah` pada daftar cek privat. Nominal potongan dan kaitannya dengan debit masih terbuka.
 

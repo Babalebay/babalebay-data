@@ -164,7 +164,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["status_pembayaran"] for p in payments], ["lunas", "lunas"])
         self.assertEqual([r["pemeriksaan"] for r in review], ["debit_dipisah_per_penghuni"])
 
-    def test_february_deposit_is_removed_with_credit_still_flagged(self):
+    def test_february_deposit_is_removed_with_refund_assumed_and_deduction_flagged(self):
         row = receipt(63, "22+25/02/2025", 1_800_000, sheet="SRC-001/39", period="2025-02")
         row.update(price=1_600_000, note="22 Feb Refund C12")
         payments, review, _ = run_cleaning(row)
@@ -174,7 +174,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-02-22|2025-02-25")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_tanggal_masuk",
-            "kredit_rujukan_kamar_lain_belum_teridentifikasi",
+            "refund_c12_diasumsikan_sesuai_arahan_bagus", "rincian_potongan_refund_belum_teridentifikasi",
         })
 
     def test_disagreement_between_dd_and_note_holds_due_date(self):
