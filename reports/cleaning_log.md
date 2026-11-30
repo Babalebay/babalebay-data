@@ -99,7 +99,15 @@ Enam kasus dengan selisih Rp200.000 dicek lagi lewat komentar sel dan tab bulan 
 | `Feb '24` 64 | Catatan deposit eksplisit di tab Januari terkait penghuni lain. Deposit di Februari belum bisa dikaitkan dengan debit pada baris 64. |
 | `May '24` 32 | Tanggal masuk deposit 2 Maret berulang di tab April dan Juni. Komentar `V32` belum mengidentifikasi selisih debit atau kredit umum sebagai transaksi deposit Mei. |
 
-Lima baris lainnya belum bisa dijelaskan dari rincian yang tersedia.
+Pengecekan lima baris terakhir menemukan satu deposit yang bisa dicatat terpisah dari sewa. Di `Sept '24` baris 53, komentar `W53` menyebut deposit Rp200.000 pada 29 September. Keterangan dan rumus debit memuat pembayaran Rp1.600.000, yang cocok dengan `Harga` Rp1.400.000 ditambah deposit. Komponen Rp1.300.000 senilai `Harga` di tab Agustus, tetapi alokasinya belum pasti. Kredit Rp150.000 juga belum bisa diidentifikasi sebagai refund.
+
+| Baris | Bukti yang masih perlu dicocokkan |
+| --- | --- |
+| `Nov '24` 67 | Catatan menyebut pindah kamar. Deposit Rp200.000 dari Februari 2024 tercatat di kamar asal pada Oktober dan kamar tujuan pada Desember. Tambahan debit Rp100.000 pada November belum terjelaskan. |
+| `Mar '25` 26 dan `Apr '25` 26 | Selisih Rp31 berulang hingga tab Mei. Catatan April dan Mei menyebut QRIS dan tunai, sementara nominal `AIR` berbeda dan deposit Rp100.000 berasal dari Februari 2024. Jenis selisihnya belum tercatat. |
+| `Apr '25` 86 | Dua komponen debit masing-masing berakhiran Rp94. Di tab Mei baris 119, satu debit QRIS punya selisih Rp94. Belum ada catatan yang menetapkan jenis selisih Rp188 pada April. |
+
+Nominal debit dan status pembayaran kelima baris tetap seperti hasil sebelumnya.
 
 Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
 
