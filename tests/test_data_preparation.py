@@ -1,0 +1,75 @@
+from datetime import date
+import unittest
+
+from src.data_preparation import JULY_TAB, Ledger, clean_ledger, payment_dates
+
+
+def receipt(number, paid_on, debit, *, sheet="SRC-001/46", period="2025-08"):
+    return {
+        "sheet": sheet, "block": "A", "row": number, "period": period, "no": "A1",
+        "date": paid_on, "detail": "Kamar Kos #A1", "price": 500, "debit": debit,
+        "note": "", "room_block": "a", "dd": 10,
+    }
+
+
+def run_cleaning(*rows):
+    ledger = Ledger(list(rows), [], {}, {}, [JULY_TAB], {"a1"})
+    return clean_ledger(ledger)
+
+
+class PaymentMappingTest(unittest.TestCase):
+    def test_grouped_dates_keep_one_debit_and_no_daily_allocation(self):
+        payments, _, _ = run_cleaning(receipt(63, "3+5/08/2025", 200))
+        self.assertEqual(len(payments), 1)
+        payment = payments[0]
+        self.assertEqual(payment["nominal_pembayaran"], 200)
+        self.assertEqual(payment["tanggal_pembayaran"], "")
+        self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-08-03|2025-08-05")
+        self.assertEqual(payment["status_pembayaran"], "parsial")
+        self.assertEqual(payment["tanggal_jatuh_tempo"], "2025-08-10")
+
+    def test_two_receipts_for_one_bill_export_price_once(self):
+        payments, _, _ = run_cleaning(
+            receipt(63, date(2025, 8, 3), 200),
+            receipt(64, date(2025, 8, 5), 300),
+        )
+        self.assertEqual(len(payments), 2)
+        self.assertEqual(sum(p["nominal_pembayaran"] for p in payments), 500)
+        self.assertEqual([p["nominal_tagihan"] for p in payments], [500, ""])
+        self.assertEqual(len({p["id_tagihan"] for p in payments}), 1)
+        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+
+    def test_overlap_of_combined_and_single_debit_held_for_review(self):
+        payments, review, stats = run_cleaning(
+            receipt(63, "3+5/08/2025", 200),
+            receipt(68, date(2025, 8, 5), 200, sheet="SRC-001/47", period="2025-09"),
+        )
+        self.assertEqual(payments, [])
+        self.assertEqual(stats["kandidat_duplikat"], 2)
+        self.assertEqual(sum(r["pemeriksaan"] == "kandidat_duplikat" for r in review), 2)
+
+    def test_cross_month_receipt_keeps_approval_without_inventing_bill(self):
+        payments, _, _ = run_cleaning(receipt(63, date(2025, 7, 31), 500))
+        self.assertEqual(payments[0]["periode_tagihan"], "")
+        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+        self.assertEqual(payments[0]["status_persetujuan"], "disetujui")
+
+    def test_grouped_debit_above_price_does_not_become_partial(self):
+        payments, review, _ = run_cleaning(receipt(63, "3+5/08/2025", 600))
+        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+        self.assertIn("selisih_tagihan_perlu_verifikasi", {row["pemeriksaan"] for row in review})
+
+    def test_disagreement_between_dd_and_note_holds_due_date(self):
+        row = receipt(63, date(2025, 8, 5), 500)
+        row["note"] = "Jatuh tempo tanggal 12"
+        payments, review, _ = run_cleaning(row)
+        self.assertEqual(payments[0]["tanggal_jatuh_tempo"], "")
+        self.assertIn("dd_perlu_verifikasi", {entry["pemeriksaan"] for entry in review})
+
+    def test_invalid_combination_is_not_partially_parsed(self):
+        self.assertEqual(payment_dates("27+31/02/2025"), ())
+        self.assertEqual(payment_dates("10 & 12 Agustus"), ())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -33,7 +33,24 @@ Angka temuan bisa tumpang tindih karena satu baris dapat punya beberapa masalah.
 
 Di contoh `SRC-002` lembar 12, judul pembukuan di `B56` menunjukkan periode tagihan, `Harga` (F) nominal tagihan, dan `DD` (E) hari jatuh tempo. Untuk tagihan yang sama, cocokkan semua tanggal dan debit pembayaran sebelum menentukan lunas atau parsial. Transaksi pembayaran yang sudah tercatat di Excel dianggap `disetujui`. Rincian dan pengecualian ada di [kamus data](data_dictionary.md#pemetaan-kolom).
 
-Angka sebelum–sesudah di atas berasal dari proses cleaning sebelum klarifikasi ini. Pengolahan ulang 2021–2025 perlu mengecek posisi judul periode, validitas `DD`, dan baris cicilan yang merujuk ke tagihan yang sama.
+## Hasil pengolahan ulang
+
+Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar (53 blok). Judul `PEMBUKUAN` cocok dengan periode inventaris di 52 blok. Pada `SRC-001` lembar 24, judul di `B19` masih tertulis Oktober 2023. Periode November 2023 dipakai berdasarkan rekap pendapatan dan pengeluaran di `F5` dan `F6`. Versi Juli yang dipakai tetap lembar 45. Satu perbedaan `DD` antarversi Juli juga ditandai di daftar cek.
+
+| Pemeriksaan | Sebelum | Sesudah |
+| --- | ---: | ---: |
+| Baris penerimaan yang lolos | 1.493 | 1.535 |
+| Baris ditahan setelah pemilihan Juli | 337 | 295 |
+| Baris dengan periode dan nominal tagihan terisi | 0 | 1.446 |
+| Baris dengan jatuh tempo terisi | 0 | 1.420 |
+| Baris berstatus `lunas` | 0 | 1.196 |
+| Baris berstatus `parsial` | 0 | 0 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 339 |
+| Baris dengan pembayaran `disetujui` | 0 | 1.535 |
+
+- Ada 42 baris tambahan dengan beberapa tanggal pembayaran yang bisa dibaca dan satu debit gabungan per baris. Simpan daftar tanggal di `tanggal_pembayaran_gabungan` dan hitung debitnya sekali. Untuk rekap harian, laporkan baris gabungan terpisah sampai rincian nominal per tanggal tersedia. Dari 42 baris itu, 14 debit sama dengan `Harga`, 24 lebih besar dan perlu dicek alokasinya, dan 4 belum punya pasangan tagihan yang pasti.
+- Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
+- Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 250 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Berkas kerja internal
 

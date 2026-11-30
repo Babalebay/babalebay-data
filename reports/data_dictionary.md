@@ -1,6 +1,6 @@
 # Kamus Data Pembayaran Kos Babalebay
 
-Kamus ini menjelaskan kolom di `data/processed/payments_clean.csv` dan aturan pengisian yang diklarifikasi lewat contoh Juni 2026. CSV hasil cleaning mencakup pembukuan 2021–2025. Nomor lembar mengikuti urutan tab, mulai dari 1. Rincian berkas ada di [inventaris sumber](source_inventory.md).
+Kamus ini menjelaskan kolom di `data/processed/payments_clean.csv` setelah pemetaan dari contoh Juni 2026 diterapkan ke pembukuan 2021–2025. Nomor lembar mengikuti urutan tab, mulai dari 1. Rincian berkas ada di [inventaris sumber](source_inventory.md).
 
 ## Pemetaan kolom
 
@@ -11,19 +11,21 @@ Kamus ini menjelaskan kolom di `data/processed/payments_clean.csv` dan aturan pe
 | `baris` | Bilangan bulat | Nomor baris di lembar sumber. | Mengikuti nomor baris Excel. |
 | `periode_lembar` | Bulan (`YYYY-MM`) | Bulan pembukuan dari lembar sumber. | Dipakai untuk penelusuran. Untuk rekap kas berdasarkan waktu pembayaran, pakai `tanggal_pembayaran`. |
 | `kode_kamar` | Teks | `NO` (A atau N) dan `PERINCIAN` (C atau P). Daftar kamar di kolom A tersedia di `SRC-001` lembar 51–52 dan `SRC-002` lembar 22–23. | Pakai `NO` jika cocok dengan daftar kamar. Jika belum cocok, cek kode di teks seperti `Kamar Kos #...` pada `PERINCIAN`, dengan judul blok sebagai petunjuk jika kode hanya berupa angka. Simpan kode yang cocok sebagai teks. Kosongkan jika belum pasti. |
-| `tanggal_pembayaran` | Tanggal (`YYYY-MM-DD`) | `DATE` (B) di blok utama atau O di blok kedua `SRC-001` lembar 13–14. | Simpan tanggal penerimaan yang bisa dipastikan. Baris bertanggal kosong, ambigu, atau di luar 2021–2025 ditahan untuk cek ulang. |
+| `tanggal_pembayaran` | Tanggal (`YYYY-MM-DD`), boleh kosong | `DATE` (B) di blok utama atau O di blok kedua `SRC-001` lembar 13–14. | Isi jika debit punya satu tanggal pasti. Jika satu debit punya beberapa tanggal yang jelas, lihat `tanggal_pembayaran_gabungan`. Baris tanpa tanggal yang dapat dipastikan atau di luar 2021–2025 ditahan untuk cek ulang. |
 | `nominal_pembayaran` | Bilangan bulat (rupiah) | `DEBIT` di G pada contoh Juni 2026. Di lembar lain header bisa berupa `DEBET` atau `DEBET KAMAR`, termasuk di T untuk blok kedua `SRC-001` lembar 13–14. | Simpan debit positif yang bisa dikaitkan dengan penerimaan sewa. Pisahkan deposit, penerimaan lain, dan pengeluaran. Lewati subtotal, saldo, dan rekap. |
 | `periode_tagihan` | Bulan (`YYYY-MM`) | Judul pembukuan untuk periode tagihan, misalnya `B56` berisi `PEMBUKUAN Juni 2026` di `SRC-002` lembar 12. | Untuk tagihan yang tercakup judul itu, ambil bulan dan tahunnya, misalnya `2026-06`. Jika catatan mengaitkan pembayaran ke tagihan bulan lain, pakai periode tagihan yang dapat dipastikan. Biarkan kosong kalau kaitannya belum jelas. |
 | `nominal_tagihan` | Desimal (rupiah) | `Harga` di F pada contoh Juni 2026. Di blok kedua `SRC-001` lembar 13–14, `Harga` ada di S, `PERINCIAN` di P, dan `KETERANGAN` di W. | Ambil `Harga` yang merujuk ke tagihan kamar dan periode terkait. Jika beberapa baris berisi cicilan untuk satu tagihan, hitung nominal tagihan itu sekali. |
 | `tanggal_jatuh_tempo` | Tanggal (`YYYY-MM-DD`), boleh kosong | `DD` di E pada blok utama dan R pada blok kedua `SRC-001` lembar 13–14. Cek juga `KETERANGAN` jika ada catatan jatuh tempo. | Gabungkan angka hari dari `DD` dengan bulan dan tahun tagihan, lalu cek apakah tanggalnya valid. Jika `DD` kosong, tidak valid, atau bertentangan dengan catatan, tahan untuk cek ulang. Tampilkan sel kosong sebagai **Tidak diketahui**. |
 | `status_pembayaran` | Kategori `lunas`, `parsial`, `tidak_diketahui` | `Harga`, `DATE`, dan debit yang sudah dicocokkan ke tagihan yang sama. | Pakai `lunas` jika total debit sama dengan nominal tagihan. Pakai `parsial` jika ada catatan cicilan, misalnya beberapa tanggal pembayaran untuk tagihan yang sama, dan total debit positifnya masih di bawah nominal tagihan. Tinjau selisih tanpa bukti cicilan dan kelebihan bayar sebelum menetapkan status. |
-| `status_persetujuan` | Kategori `disetujui`, `ditolak`, `tidak_diketahui` | Transaksi pembayaran yang tercatat di pembukuan Excel. | Isi `disetujui` otomatis setelah baris teridentifikasi sebagai transaksi pembayaran yang tercatat. Isi `ditolak` jika ada bukti penolakan, atau `tidak_diketahui` jika status transaksi belum dapat dipastikan. Catat terpisah dari status lunas atau parsial. |
+| `status_persetujuan` | Kategori `disetujui`, `ditolak`, `tidak_diketahui` | Transaksi pembayaran yang tercatat di pembukuan Excel. | Isi `disetujui` otomatis pada transaksi pembayaran yang lolos cek. Tahan baris dengan catatan penolakan untuk verifikasi. Catat persetujuan terpisah dari status lunas atau parsial. |
+| `id_tagihan` | Teks, boleh kosong | Rujukan ke lembar, blok, dan baris pertama dari tagihan yang sudah dicocokkan. | Seluruh pembayaran yang cocok dengan satu tagihan mendapat ID yang sama. Nominal tagihan ditulis sekali pada baris pertama kelompok. |
+| `tanggal_pembayaran_gabungan` | Daftar tanggal ISO, boleh kosong | Satu sel `DATE` yang memuat beberapa tanggal untuk satu nominal debit. | Simpan daftar tanggal dengan pemisah pipa. Nominal gabungan tetap di satu baris. |
 
 ## Pencocokan dan keterbatasan sumber
 
-- Cocokkan lewat rujukan transaksi atau lewat kamar, periode sewa, dan `id_penghuni` internal yang sudah dicek. Jika satu baris memuat beberapa tanggal dengan satu debit gabungan, gunakan debit itu sekali. Jika cicilan tercatat di beberapa baris, jumlahkan hanya debit dari transaksi yang berbeda dan sudah cocok ke tagihan yang sama.
+- Cocokkan lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Jika satu baris memuat beberapa tanggal dengan satu debit gabungan, gunakan debit itu sekali. Untuk rekap per tanggal, laporkan nominal gabungan terpisah sampai ada alokasi per tanggal.
 - Pembukuan bulanan mulai Desember 2021. Catatan meter air 2021 ada di lembar pendukung `SRC-001` lembar 49 dan `SRC-002` lembar 20.
-- Cleaning Juli 2025 memakai `SRC-001` lembar 45. CSV dengan 1.493 baris penerimaan dibuat sebelum klarifikasi ini, termasuk 406 baris dengan kode kamar kosong. Kolom periode tagihan, nominal tagihan, dan jatuh tempo pada CSV itu masih kosong. Status pembayaran dan persetujuannya masih `tidak_diketahui`. Lihat [catatan cleaning](cleaning_log.md#klarifikasi-setelah-cleaning).
+- Cleaning Juli 2025 memakai `SRC-001` lembar 45. Untuk hasil pengolahan ulang dan data yang masih perlu ditinjau, lihat [catatan cleaning](cleaning_log.md#hasil-pengolahan-ulang).
 - Saat menyiapkan data kerja dan materi untuk dibagikan, ikuti [aturan anonimisasi](anonymization_rules.md). Keluarkan informasi modal dan pengenal penghuni asli dari materi yang dibagikan.
 
 ## Cek pemetaan dari lembar Juni 2026

@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
 from hashlib import sha256
@@ -32,6 +32,23 @@ STATUS_MARKERS = {
     "parsial": re.compile(r"\b(?:parsial|cicil\w*|sebagian|kurang bayar|sisa tagihan)\b"),
     "persetujuan": re.compile(r"\b(?:disetujui|ditolak|terverifikasi|belum diverifikasi)\b"),
 }
+MONTHS = {
+    name: f"{number:02d}"
+    for number, names in enumerate((
+        "jan januari january", "feb februari february", "mar maret march",
+        "apr april", "mei may", "jun juni june", "jul juli july",
+        "agu agustus aug august", "sep sept september", "okt oktober oct october",
+        "nov november", "des desember dec december",
+    ), 1)
+    for name in names.split()
+}
+MONTH_PATTERN = "|".join(MONTHS)
+PERIOD_PATTERN = re.compile(rf"\b({MONTH_PATTERN})[\s,./'-]+(20\d{{2}})\b")
+SPLIT_DATES = r"\s*[+&,]\s*"
+COMBINED_DATES = re.compile(
+    rf"(?P<days>\d{{1,2}}(?:{SPLIT_DATES}\d{{1,2}})+)"
+    rf"(?:/(?P<month>\d{{1,2}})/|\s+(?P<name>{MONTH_PATTERN})\s+)(?P<year>20\d{{2}})"
+)
 
 
 @dataclass
@@ -42,6 +59,7 @@ class Ledger:
     coverage: Counter
     july_ids: list
     room_codes: set
+    period_corrections: list = field(default_factory=list)
 
 
 def read_book(path, raw):
@@ -106,6 +124,21 @@ def is_header(row, anchor):
             and norm(row[anchor + 4]) in {"debet", "debit", "debet kamar"})
 
 
+def stated_periods(text):
+    return {f"{year}-{MONTHS[month]}" for month, year in PERIOD_PATTERN.findall(str(norm(text)))}
+
+
+def verify_period(heading, summaries, period, location, ledger):
+    if stated_periods(heading) == {period}:
+        return
+    if (location["sheet"] == "SRC-001/24" and stated_periods(heading) == {"2023-10"}
+            and all(stated_periods(summaries.get(key)) == {period}
+                    for key in ("pendapatan", "pengeluaran"))):
+        ledger.period_corrections.append(location)
+        return
+    raise ValueError(f"Cek judul pembukuan di {location['sheet']} blok {location['block']}.")
+
+
 def read_month(sheet, source, sheet_no, period, ledger):
     sheet_id = f"{source}/{sheet_no}"
     if period == "2025-07":
@@ -114,6 +147,8 @@ def read_month(sheet, source, sheet_no, period, ledger):
     ledger.coverage[source, "lembar"] += 1
     note_columns = {}
     room_blocks = {}
+    headings = {}
+    summaries = defaultdict(dict)
     started = Counter()
     for row_no, row in enumerate(sheet.iter_rows(max_col=24, values_only=True), 1):
         for anchor in anchors:
@@ -122,12 +157,25 @@ def read_month(sheet, source, sheet_no, period, ledger):
             if is_header(row, anchor):
                 started[anchor] += 1
                 if started[anchor] == 1:
+                    block = get_column_letter(anchor - 1)
+                    if norm(row[anchor + 2]) != "dd":
+                        raise ValueError(f"Cek header DD di {sheet_id} blok {block}.")
+                    heading_row, heading = headings.get(anchor, (row_no, None))
+                    verify_period(heading, summaries[anchor], period,
+                                  {"sheet": sheet_id, "block": block, "row": heading_row}, ledger)
                     note_columns[anchor] = next(
                         (i for i in range(anchor + 5, anchor + 9)
                          if norm(row[i]) == "keterangan"), None)
                     ledger.coverage[source, "blok"] += 1
                 continue
             if started[anchor] != 1:
+                title = norm(row[anchor - 1])
+                if isinstance(title, str) and title.startswith("pembukuan"):
+                    headings[anchor] = (row_no, title)
+                summary = str(norm(row[anchor + 3]))
+                for label in ("pendapatan", "pengeluaran"):
+                    if summary.startswith(label):
+                        summaries[anchor][label] = summary
                 continue
 
             no, tx_date, detail = row[anchor - 2:anchor + 1]
@@ -153,7 +201,7 @@ def read_month(sheet, source, sheet_no, period, ledger):
             ledger.records.append({
                 **location, "source": source, "period": period, "no": no, "date": tx_date,
                 "detail": detail, "price": price, "debit": debit, "note": note,
-                "room_block": room_blocks.get(anchor, ""),
+                "room_block": room_blocks.get(anchor, ""), "dd": row[anchor + 2],
             })
         if all(started[anchor] == 2 for anchor in anchors):
             break
@@ -218,8 +266,11 @@ def reconcile_july(ledger):
                 raise ValueError("Ada perubahan baris Juli yang perlu ditinjau sebelum cleaning.")
             if core_value(row, "note") != core_value(matched, "note"):
                 changes.append("note")
+            if core_value(row, "dd") != core_value(matched, "dd"):
+                changes.append("dd")
             for field in changes:
-                reason = "juli_harga_berbeda" if field == "price" else "juli_keterangan_berbeda"
+                reason = {"price": "juli_harga_berbeda", "note": "juli_keterangan_berbeda",
+                          "dd": "juli_dd_berbeda"}[field]
                 review.append(review_item(row, reason, matched))
     retained = [row for row in ledger.records if row["period"] != "2025-07" or row["sheet"] == JULY_TAB]
     return retained, review
@@ -243,6 +294,30 @@ def normalized_date(value):
     return None
 
 
+def payment_dates(value):
+    single = normalized_date(value)
+    if single:
+        return (single,)
+    if not isinstance(value, str):
+        return ()
+    text = norm(value)
+    combined = COMBINED_DATES.fullmatch(text)
+    if combined:
+        month = combined["month"] or MONTHS[combined["name"]]
+        try:
+            days = (date(int(combined["year"]), int(month), int(day))
+                    for day in re.split(SPLIT_DATES, combined["days"]))
+            return tuple(sorted(set(days)))
+        except ValueError:
+            return ()
+    parts = re.split(SPLIT_DATES, text)
+    if len(parts) > 1:
+        dates = [normalized_date(part) for part in parts]
+        if all(dates):
+            return tuple(sorted(set(dates)))
+    return ()
+
+
 def room_code(row, room_codes):
     no = norm(row["no"])
     if no in room_codes:
@@ -257,10 +332,10 @@ def room_code(row, room_codes):
 
 
 def transaction_key(row):
-    paid_on = normalized_date(row["date"])
+    dates = payment_dates(row["date"])
     debit = amount(row["debit"])
-    if paid_on and debit is not None and debit > 0 and not blank(row["detail"]):
-        return norm(row["no"]), paid_on, norm(row["detail"]), debit
+    if dates and debit is not None and debit > 0 and not blank(row["detail"]):
+        return norm(row["no"]), dates, norm(row["detail"]), debit
     return None
 
 
@@ -277,14 +352,95 @@ PAYMENT_FIELDS = (
     "sumber_lembar", "kolom_awal_blok", "baris", "periode_lembar", "kode_kamar",
     "tanggal_pembayaran", "nominal_pembayaran", "periode_tagihan", "nominal_tagihan",
     "tanggal_jatuh_tempo", "status_pembayaran", "status_persetujuan",
+    "id_tagihan", "tanggal_pembayaran_gabungan",
 )
 REVIEW_FIELDS = (
     "pemeriksaan", "sumber_lembar", "kolom_awal_blok", "baris", "pasangan_lembar", "pasangan_baris",
 )
 
 
+def bill_period(row, dates):
+    note = str(norm(row["note"]) or "")
+    tagged = re.search(rf"\b(?:sewa|tagihan|periode)\s+(?:bulan\s+)?(?:{MONTH_PATTERN})\s+20\d{{2}}\b", note)
+    mentions = {MONTHS[name] for name in re.findall(rf"\b({MONTH_PATTERN})\b", note)}
+    if tagged:
+        explicit = next(iter(stated_periods(tagged[0])))
+        if (stated_periods(note) == {explicit} and mentions == {explicit[5:]}
+                and "2021-01" <= explicit <= "2025-12"):
+            return explicit
+    period = row["period"]
+    if (dates and all(day.isoformat()[:7] == period for day in dates)
+            and mentions <= {period[5:]} and stated_periods(note) <= {period}
+            and not re.search(r"\bbulan\s+(?:lalu|depan|kemarin|berikut(?:nya)?)\b", note)):
+        return period
+    return ""
+
+
+def bill_due_date(period, row):
+    dd = row["dd"]
+    numeric = amount(dd)
+    if isinstance(dd, str) and re.fullmatch(r"\d{1,2}", dd.strip()):
+        numeric = Decimal(dd.strip())
+    if numeric is None or numeric != numeric.to_integral_value():
+        return None
+    year, month = map(int, period.split("-"))
+    try:
+        due = date(year, month, int(numeric))
+    except ValueError:
+        return None
+    note = str(norm(row["note"]) or "")
+    if "jatuh tempo" in note:
+        numbers = re.findall(r"\d+", note.split("jatuh tempo", 1)[1])
+        if numbers and {int(item) for item in numbers} != {due.day}:
+            return None
+    return due
+
+
+def bill_key(row, code, period):
+    if code:
+        return period, code
+    return period, row["sheet"], row["block"], norm(row["no"])
+
+
+def assign_bills(groups, unresolved, review):
+    for key, entries in groups.items():
+        rows = [entry[0] for entry in entries]
+        prices = {amount(row["price"]) for row in rows}
+        dates = [day for _, _, payment_days in entries for day in payment_days]
+        if (key in unresolved or len(prices) != 1
+                or None in prices or next(iter(prices)) <= 0
+                or len({norm(row["detail"]) for row in rows}) != 1
+                or len(dates) != len(set(dates))):
+            review.extend(review_item(row, "tagihan_belum_bisa_dicocokkan") for row in rows)
+            continue
+        price = next(iter(prices))
+        total = sum(payment["nominal_pembayaran"] for _, payment, _ in entries)
+        status = "tidak_diketahui"
+        if total == price:
+            status = "lunas"
+        elif total < price and (len(dates) > 1 or any(
+            STATUS_MARKERS["parsial"].search(str(norm(row["note"]) or "")) for row in rows
+        )):
+            status = "parsial"
+        else:
+            review.extend(review_item(row, "selisih_tagihan_perlu_verifikasi") for row in rows)
+        due_dates = {bill_due_date(key[0], row) for row in rows}
+        due = next(iter(due_dates)) if len(due_dates) == 1 else None
+        if due is None:
+            review.extend(review_item(row, "dd_perlu_verifikasi") for row in rows)
+        first, primary, _ = entries[0]
+        bill_id = f"{first['sheet']}:{first['block']}{first['row']}"
+        for _, payment, _ in entries:
+            payment.update(id_tagihan=bill_id, periode_tagihan=key[0],
+                           tanggal_jatuh_tempo=due.isoformat() if due else "",
+                           status_pembayaran=status)
+        primary["nominal_tagihan"] = price
+
+
 def clean_ledger(ledger):
     retained, review = reconcile_july(ledger)
+    review.extend(review_item(row, "judul_periode_dikoreksi_dari_rekap")
+                  for row in ledger.period_corrections)
     retained_tabs = {row["sheet"] for row in retained}
     review.extend(review_item(row, "debit_tanpa_nomor_kode") for row in ledger.uncoded
                   if row["sheet"] in retained_tabs)
@@ -292,7 +448,9 @@ def clean_ledger(ledger):
     for row in retained:
         key = transaction_key(row)
         if key:
-            groups[key].append(row)
+            no, dates, detail, debit = key
+            for day in dates:
+                groups[no, day, detail, debit].append(row)
     duplicate_rows = {}
     for matches in groups.values():
         if len(matches) > 1:
@@ -301,19 +459,20 @@ def clean_ledger(ledger):
                 duplicate_rows[row["sheet"], row["block"], row["row"]] = second if row is first else first
 
     payments = []
+    bill_groups = defaultdict(list)
+    unresolved_bills = set()
     stats = Counter(baris_awal=len(ledger.records), setelah_pilih_juli=len(retained))
     for row in retained:
-        paid_on = normalized_date(row["date"])
+        dates = payment_dates(row["date"])
         debit = amount(row["debit"])
         price = amount(row["price"])
         detail = str(norm(row["detail"]) or "")
         note = str(norm(row["note"]) or "")
         code = room_code(row, ledger.room_codes)
+        period = bill_period(row, dates)
         other = duplicate_rows.get((row["sheet"], row["block"], row["row"]))
-        stats["tanggal_teks_terbaca"] += int(bool(paid_on and isinstance(row["date"], str)))
+        stats["tanggal_teks_terbaca"] += int(bool(dates and isinstance(row["date"], str)))
 
-        # Harga dan catatan status membantu review, sedangkan bukti tagihan
-        # dan persetujuan tetap diperlukan untuk mengisi status.
         if price and debit and price > 0 and debit > 0 and price != debit:
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
@@ -322,9 +481,9 @@ def clean_ledger(ledger):
             review.append(review_item(row, "cek_status_dari_catatan"))
 
         blockers = []
-        if paid_on is None:
+        if not dates:
             blockers.append("tanggal_kosong" if blank(row["date"]) else "tanggal_ambigu")
-        elif not 2021 <= paid_on.year <= 2025:
+        elif any(not 2021 <= day.year <= 2025 for day in dates):
             blockers.append("tanggal_di_luar_cakupan")
         if debit is None:
             blockers.append("debit_kosong" if blank(row["debit"]) else "debit_bukan_angka")
@@ -334,28 +493,45 @@ def clean_ledger(ledger):
             blockers.append("konteks_sewa_belum_jelas")
         if NON_RENT.search(f"{detail} {note}"):
             blockers.append("cek_campuran_nonsewa_atau_modal")
+        if re.search(r"\b(?:pembayaran|transaksi)\s+ditolak\b", note):
+            blockers.append("cek_pembayaran_ditolak")
         if other:
             blockers.append("kandidat_duplikat")
         for reason in blockers:
             stats[reason] += 1
             review.append(review_item(row, reason, other if reason == "kandidat_duplikat" else None))
         if blockers:
+            if debit and debit > 0:
+                unresolved_bills.add(bill_key(row, code, period or row["period"]))
             stats["baris_ditahan"] += 1
             continue
 
         if not code:
             stats["kode_kamar_kosong"] += 1
             review.append(review_item(row, "kode_kamar_belum_dipastikan"))
-        if paid_on.isoformat()[:7] != row["period"]:
+        if any(day.isoformat()[:7] != row["period"] for day in dates):
             stats["tanggal_lintas_bulan"] += 1
             review.append(review_item(row, "cek_periode_tagihan_lintas_bulan"))
-        payments.append({
+        if len(dates) > 1:
+            stats["pembayaran_gabungan"] += 1
+            review.append(review_item(row, "tanggal_gabungan_satu_debit"))
+        payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
-            "tanggal_pembayaran": paid_on.isoformat(), "nominal_pembayaran": int(debit),
+            "tanggal_pembayaran": dates[0].isoformat() if len(dates) == 1 else "",
+            "nominal_pembayaran": int(debit),
             "periode_tagihan": "", "nominal_tagihan": "", "tanggal_jatuh_tempo": "",
-            "status_pembayaran": "tidak_diketahui", "status_persetujuan": "tidak_diketahui",
-        })
+            "status_pembayaran": "tidak_diketahui", "status_persetujuan": "disetujui",
+            "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
+            if len(dates) > 1 else "",
+        }
+        payments.append(payment)
+        if period:
+            bill_groups[bill_key(row, code, period)].append((row, payment, dates))
+        else:
+            unresolved_bills.add(bill_key(row, code, row["period"]))
+            review.append(review_item(row, "periode_tagihan_belum_pasti"))
+    assign_bills(bill_groups, unresolved_bills, review)
     return payments, review, stats
 
 
