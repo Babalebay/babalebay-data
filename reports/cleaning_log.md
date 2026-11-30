@@ -47,14 +47,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Baris ditahan setelah pemilihan Juli | 337 | 295 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.448 |
 | Baris dengan jatuh tempo terisi | 0 | 1.422 |
-| Baris berstatus `lunas` | 0 | 1.212 |
+| Baris berstatus `lunas` | 0 | 1.213 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 325 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 324 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.537 |
 
-- Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, 12 kasus sudah dituntaskan dan 12 masih terbuka, termasuk rincian potongan refund di baris September tersebut.
+- Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, 13 kasus sudah dituntaskan dan 11 masih terbuka, termasuk rincian potongan refund di `Sept '24` baris 53.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 89 penerimaan masih perlu pencocokan tagihan. Ada 26 tagihan yang perlu cek `DD` dan 236 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 89 penerimaan masih perlu pencocokan tagihan. Ada 26 tagihan yang perlu cek `DD` dan 235 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Tindak lanjut 24 debit gabungan di atas Harga
 
@@ -100,13 +100,13 @@ Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas 
 | `Jan '25` 41 | `AIR Plan` Rp7.500 disertai catatan potong deposit. `Act` dan `KREDIT` kosong. Catatan keluar deposit Rp200.000 di `T41–U41` bertanggal April 2024. Komentar `W41` bertanggal 6 Januari tanpa label deposit atau potongan. |
 | `Feb '25` 66 | Komentar `U66` menyebut deposit Rp200.000 pada 8 Februari. `AIR Plan` Rp19.000, `Act` nol, dan `KREDIT` kosong. Nominal potongan aktual belum bisa diketahui. |
 
-Enam kasus dengan selisih Rp200.000 dicek lagi lewat komentar sel dan tab bulan sebelum dan sesudah. Empat komentar menyebut deposit Rp200.000. Nominalnya dicatat terpisah di daftar cek privat. Alokasi sewa bisa ditetapkan untuk `Jul '24` baris 52, `Aug '24` baris 57, dan `Dec '24` baris 79.
+Enam kasus dengan selisih Rp200.000 dicek lagi lewat komentar sel dan tab bulan sebelum dan sesudah. Empat komentar menyebut deposit Rp200.000. Nominalnya dicatat terpisah di daftar cek privat. Alokasi sewa bisa ditetapkan untuk `Jul '24` baris 52, `Aug '24` baris 57, `Sept '24` baris 63, dan `Dec '24` baris 79.
 
 | Baris | Hasil cek |
 | --- | --- |
 | `Jul '24` 52 | Komentar `W52` mencatat deposit Rp200.000 pada 16 Juli dan terulang di tab Agustus untuk penghuni yang sama. Rp200.000 cocok dengan selisih `G52` dan `Harga`. |
 | `Aug '24` 57 | Komentar `V57` mencatat deposit Rp200.000 pada 21 Agustus, sesuai tanggal masuk D7 di riwayat kamar. Tab September mengulang komentar itu. |
-| `Sept '24` 63 | Komentar `V63` mencatat deposit pada 15 September dan berulang di tab Oktober. Tanggal bayar di `B63` adalah 12 dan 16 September. |
+| `Sept '24` 63 | Komentar `V63` mencatat deposit Rp200.000 pada 15 September, sesuai tanggal masuk D13 di riwayat kamar. Tab Oktober mengulang komentar itu, dengan debit dan `Harga` sama-sama Rp1.400.000. |
 | `Dec '24` 79 | Komentar `Y79` mencatat deposit Rp200.000 pada 29 Desember untuk penghuni di baris 79. `G79` memuat deposit dan `Harga` Rp1.400.000. |
 | `Feb '24` 64 | Catatan deposit eksplisit di tab Januari terkait penghuni lain. Deposit di Februari belum bisa dikaitkan dengan debit pada baris 64. |
 | `May '24` 32 | Tanggal masuk deposit 2 Maret berulang di tab April dan Juni. Komentar `V32` belum mengidentifikasi selisih debit atau kredit umum sebagai transaksi deposit Mei. |
@@ -116,6 +116,8 @@ Di `Jul '24` baris 52, debit Rp1.500.000 diproses menjadi sewa Rp1.300.000 dan d
 Sesuai arahan Bagus, kredit Rp200.000 di `H52` Juli diasumsikan sebagai pengulangan refund di `Jun '24` baris 52 (`H52` dan `J52`). `T52–U52` menampilkan tanggal keluar deposit 12 Juni dan nominal yang sama di tab Juni, Juli, dan Agustus. Catatan kas Juli belum menunjukkan refund baru yang bisa dikaitkan dengan `H52`. Kolom nominal refund untuk baris Juli dibiarkan kosong agar jumlah itu tidak dihitung dua kali. Total refund pada daftar cek tetap Rp1.051.000.
 
 Di `Aug '24` baris 57, `K57` mengulang catatan harian Rp150.000 dari tab Juli yang mencatat penghuni lain. `G57` memuat dua komponen Rp500.000 dan Rp1.100.000, yang totalnya cocok dengan `Harga` Rp1.400.000 dan deposit Rp200.000 di `V57`. Setelah deposit dipisahkan, sewa tercatat Rp1.400.000 dan tagihan Agustus berstatus `lunas`. Tanggal bayar 13 dan 21 Agustus tetap tercatat sebagai tanggal gabungan.
+
+Di `Sept '24` baris 63, `J63` mencatat DP tanggal 12 dan `G63` menjumlahkan Rp500.000 dan Rp1.100.000. Total Rp1.600.000 cocok dengan sewa Rp1.400.000 di `F63` dan deposit Rp200.000 di `V63`. Setelah deposit dipisahkan, penerimaan sewa turun menjadi Rp1.400.000 dan status berubah dari `tidak_diketahui` menjadi `lunas`. Tanggal bayar 12 dan 16 September tetap gabungan karena porsi sewa per tanggal belum dirinci. Tanggal 15 September berasal dari komentar deposit dan riwayat kamar.
 
 Di `Dec '24`, catatan `J79` dan `J61` cocok dengan perpindahan penghuni sebelumnya dari D2 ke C12 pada 3 Desember. `K79` mencatat Rp700.000 tanggal 30 dengan peruntukan yang belum jelas. Debit `G79` terdiri dari Rp200.000 dan Rp1.400.000 dengan tanggal bayar 25 dan 29 Desember. Cleaning memisahkan deposit Rp200.000 dari debit tersebut. Penerimaan sewa turun dari Rp1.600.000 menjadi Rp1.400.000 dan statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua tanggal gabungan tetap tercatat.
 
@@ -148,13 +150,13 @@ Bagus mengonfirmasi bahwa Rp31 dan Rp94 per transaksi adalah kode unik QRIS. Set
 
 Daftar tanggal gabungan tetap tercatat. Total penerimaan sewa di hasil cleaning turun Rp250 dengan jumlah baris tetap 1.535. Kode unik per baris dicatat di kolom `nominal_kode_unik_qris_rupiah` pada daftar cek privat.
 
-Daftar cek privat di `data/interim/konfirmasi_pembayaran_gabungan.csv` masih memuat 12 kasus yang perlu ditindaklanjuti. Pertanyaan per kasus merujuk sel dan komponen yang belum bisa dialokasikan.
+Daftar cek privat di `data/interim/konfirmasi_pembayaran_gabungan.csv` masih memuat 11 kasus yang perlu ditindaklanjuti. Pertanyaan per kasus merujuk sel dan komponen yang belum bisa dialokasikan.
 
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
 - `data/processed/payments_clean.csv` berisi hasil cleaning. Nama, inisial, teks catatan, dan rincian modal dikeluarkan dari hasil. Bulan lembar tetap tersedia untuk menelusuri tanggal lintas bulan.
 - `data/interim/cleaning_review.csv` berisi alasan dan lokasi baris untuk cek ulang.
-- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 12 kasus yang masih terbuka.
+- `data/interim/konfirmasi_pembayaran_gabungan.csv` mencatat 24 kasus yang ditelusuri, termasuk 11 kasus yang masih terbuka.
 
 Ketiga CSV tetap privat dan diabaikan Git. Untuk dibagikan ke AE/FS, ikuti [aturan anonimisasi](anonymization_rules.md) dan gunakan ringkasan atau data sintetis.

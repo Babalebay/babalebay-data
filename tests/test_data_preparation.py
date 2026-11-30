@@ -202,6 +202,19 @@ class PaymentMappingTest(unittest.TestCase):
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_komentar_excel",
         })
 
+    def test_september_deposit_is_removed_without_assigning_rent_to_one_day(self):
+        row = receipt(63, "12 + 16/09/2024", 1_600_000, sheet="SRC-001/34", period="2024-09")
+        row.update(price=1_400_000, dd=16, note="DP tgl 12")
+        payments, review, _ = run_cleaning(row)
+        payment, = payments
+        self.assertEqual(payment["nominal_pembayaran"], 1_400_000)
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["tanggal_pembayaran"], "")
+        self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-09-12|2024-09-16")
+        self.assertEqual({r["pemeriksaan"] for r in review}, {
+            "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_komentar_excel",
+        })
+
     def test_february_deposit_is_removed_with_refund_assumed_and_deduction_flagged(self):
         row = receipt(63, "22+25/02/2025", 1_800_000, sheet="SRC-001/39", period="2025-02")
         row.update(price=1_600_000, note="22 Feb Refund C12")
