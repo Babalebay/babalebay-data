@@ -24,6 +24,7 @@ ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
+SEPTEMBER_ROOM_CHANGE_ROW = ("SRC-001/34", "A", 53)
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/37", "A", 79): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
@@ -489,9 +490,10 @@ def clean_ledger(ledger):
 
         confirmed_deposit = location == CONFIRMED_DEPOSIT_ROW
         excel_deposit = location in EXCEL_DEPOSIT_ROWS
+        split_room_change = location == SEPTEMBER_ROOM_CHANGE_ROW
         adjustment = RENT_DEBIT_ADJUSTMENTS.get(location)
         if (price and debit and price > 0 and debit > 0 and price != debit
-                and not (confirmed_deposit or excel_deposit or adjustment)):
+                and not (confirmed_deposit or excel_deposit or split_room_change or adjustment)):
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
             review.append(review_item(row, "cek_jatuh_tempo"))
@@ -530,10 +532,21 @@ def clean_ledger(ledger):
         if any(day.isoformat()[:7] != row["period"] for day in dates):
             stats["tanggal_lintas_bulan"] += 1
             review.append(review_item(row, "cek_periode_tagihan_lintas_bulan"))
-        if len(dates) > 1:
+        if len(dates) > 1 and not split_room_change:
             stats["pembayaran_gabungan"] += 1
             review.append(review_item(row, "tanggal_gabungan_satu_debit"))
-        if confirmed_deposit:
+        if split_room_change:
+            # J53 mencatat pergantian penghuni. W53 mencatat deposit penghuni baru.
+            previous_rent = 1_300_000
+            deposit = 200_000
+            if (dates != (date(2024, 9, 2), date(2024, 9, 29)) or period != "2024-09"
+                    or price != 1_400_000 or debit != previous_rent + price + deposit):
+                raise ValueError("Rincian pergantian penghuni pada SRC-001/34 A53 perlu dicek ulang.")
+            debit -= previous_rent + deposit
+            review.append(review_item(row, "debit_dipisah_per_penghuni"))
+            review.append(review_item(row, "tagihan_penghuni_lama_belum_bisa_dicocokkan"))
+            review.append(review_item(row, "kredit_belum_teridentifikasi"))
+        elif confirmed_deposit:
             # Pemilik mengonfirmasi DP di J64 sebagai deposit. Cek ke angka Excel.
             dp = re.search(r"\bdp\s*(\d+)\s*(?:rb|ribu|k)\b", note)
             if not dp or price is None or price <= 0 or debit - price != int(dp[1]) * 1000:
@@ -565,6 +578,11 @@ def clean_ledger(ledger):
             "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
             if len(dates) > 1 else "",
         }
+        if split_room_change:
+            payments.append(dict(payment, tanggal_pembayaran=dates[0].isoformat(),
+                                 nominal_pembayaran=previous_rent, tanggal_pembayaran_gabungan=""))
+            dates = dates[1:]
+            payment.update(tanggal_pembayaran=dates[0].isoformat(), tanggal_pembayaran_gabungan="")
         payments.append(payment)
         if period:
             bill_groups[bill_key(row, code, period)].append((row, payment, dates))

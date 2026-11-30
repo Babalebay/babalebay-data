@@ -127,6 +127,22 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["nominal_pembayaran"], 100_500)
         self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
 
+    def test_september_room_change_separates_two_receipts_and_matches_only_the_new_bill(self):
+        row = receipt(53, "2+29/09/2024", 2_900_000, sheet="SRC-001/34", period="2024-09")
+        row.update(price=1_400_000, dd=29)
+        payments, review, _ = run_cleaning(row)
+        previous, current = payments
+        self.assertEqual(previous["nominal_pembayaran"], 1_300_000)
+        self.assertEqual(previous["tanggal_pembayaran"], "2024-09-02")
+        self.assertEqual(previous["nominal_tagihan"], "")
+        self.assertEqual(previous["status_pembayaran"], "tidak_diketahui")
+        self.assertEqual(current["nominal_pembayaran"], 1_400_000)
+        self.assertEqual(current["tanggal_pembayaran"], "2024-09-29")
+        self.assertEqual(current["nominal_tagihan"], 1_400_000)
+        self.assertEqual(current["status_pembayaran"], "lunas")
+        self.assertEqual([p["tanggal_pembayaran_gabungan"] for p in payments], ["", ""])
+        self.assertIn("kredit_belum_teridentifikasi", {r["pemeriksaan"] for r in review})
+
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)
         row["note"] = "Jatuh tempo tanggal 12"

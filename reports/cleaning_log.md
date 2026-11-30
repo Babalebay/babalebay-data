@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.535 baris penerimaan**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) untuk perbandingan dengan cleaning awal dan [tindak lanjut 24 debit gabungan](#tindak-lanjut-24-debit-gabungan-di-atas-harga) untuk kasus yang menunggu konfirmasi.
+CSV terbaru memuat **1.536 penerimaan dari 1.535 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) untuk perbandingan dengan cleaning awal dan [tindak lanjut 24 debit gabungan](#tindak-lanjut-24-debit-gabungan-di-atas-harga) untuk kasus yang menunggu konfirmasi.
 
 ## Versi Juli 2025
 
@@ -43,18 +43,18 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 
 | Pemeriksaan | Sebelum | Sesudah |
 | --- | ---: | ---: |
-| Baris penerimaan yang lolos | 1.493 | 1.535 |
+| Baris penerimaan yang lolos | 1.493 | 1.536 |
 | Baris ditahan setelah pemilihan Juli | 337 | 295 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.446 |
 | Baris dengan jatuh tempo terisi | 0 | 1.420 |
-| Baris berstatus `lunas` | 0 | 1.204 |
+| Baris berstatus `lunas` | 0 | 1.205 |
 | Baris berstatus `parsial` | 0 | 0 |
 | Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 331 |
-| Baris dengan pembayaran `disetujui` | 0 | 1.535 |
+| Baris dengan pembayaran `disetujui` | 0 | 1.536 |
 
-- Ada 42 baris tambahan dengan beberapa tanggal pembayaran yang bisa dibaca dan satu debit gabungan per baris. Simpan daftar tanggal di `tanggal_pembayaran_gabungan` dan hitung debitnya sekali. Untuk rekap harian, laporkan baris gabungan terpisah sampai rincian nominal per tanggal tersedia. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, delapan sudah dipisahkan dan 16 masih terbuka.
+- Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 41 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Untuk `Sept '24` baris 53, masing-masing pembayaran punya nominal dan tanggal yang bisa dicocokkan sehingga masuk sebagai dua penerimaan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, delapan kasus sudah dituntaskan dan 16 masih terbuka, termasuk kredit di baris September tersebut.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 89 penerimaan masih perlu pencocokan periode tagihan, 26 tagihan perlu cek `DD`, dan 242 pasangan tagihan–pembayaran punya selisih yang belum cukup kuat untuk menetapkan status. Angka ini berangkat dari baris penerimaan yang bisa diproses. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 90 penerimaan masih perlu pencocokan tagihan, termasuk pembayaran penghuni lama di `Sept '24` baris 53. Ada 26 tagihan yang perlu cek `DD` dan 241 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Tindak lanjut 24 debit gabungan di atas Harga
 
@@ -105,7 +105,14 @@ Di `Dec '24`, catatan `J79` dan `J61` cocok dengan perpindahan penghuni sebelumn
 
 Penelusuran `K79` belum menemukan transaksi Rp700.000 yang cocok di bagian kas `Dec '24` dan `Jan '25` (baris 104–159). Baris 80 untuk D3 memuat dua komponen Rp700.000 pada 30 Desember, dengan pola yang sama pada 30 Januari. Catatan untuk D3 belum mengaitkan kedua komponen itu dengan `K79`. Di `Jan '25`, debit D2 dan C12 masing-masing sesuai `Harga`, Rp1.400.000 dan Rp1.500.000. Peruntukan Rp700.000 masih terbuka.
 
-Pengecekan lima baris terakhir menemukan satu deposit yang bisa dicatat terpisah dari sewa. Di `Sept '24` baris 53, komentar `W53` menyebut deposit Rp200.000 pada 29 September. Keterangan dan rumus debit memuat pembayaran Rp1.600.000, yang cocok dengan `Harga` Rp1.400.000 ditambah deposit. Komponen Rp1.300.000 senilai `Harga` di tab Agustus, tetapi alokasinya belum pasti. Kredit Rp150.000 juga belum bisa diidentifikasi sebagai refund.
+Di `Sept '24` baris 53, `J53` mencatat penghuni lama keluar pada 28 September dan penghuni baru membayar Rp1.600.000 pada 29 September. Rincian penghuni lama cocok dengan tab Agustus, yang mencatat sewa Rp1.300.000 dengan pembayaran pada 31 Juli. Komentar `W53` mengaitkan deposit Rp200.000 pada 29 September dengan penghuni baru di tab Oktober.
+
+| Tanggal | Alokasi hasil cleaning | Status pembayaran |
+| --- | --- | --- |
+| 2 September 2024 | Penerimaan sewa penghuni lama Rp1.300.000 | `tidak_diketahui` karena nominal tagihan September untuk penghuni lama belum tercatat tersendiri. |
+| 29 September 2024 | Penerimaan sewa penghuni baru Rp1.400.000. Deposit Rp200.000 dicatat terpisah. | `lunas` sesuai `Harga` di `F53`. |
+
+Debit gabungan Rp2.900.000 menjadi dua penerimaan sewa sebesar Rp2.700.000. Keduanya memakai rujukan baris sumber yang sama dengan tanggal pembayaran masing-masing. Kredit Rp150.000 di `H53` belum punya rujukan refund. Catatan kas untuk kamar yang sama pada 29 September mencatat pengeluaran Rp7.000 di `H100`. Peruntukan kredit Rp150.000 dan tagihan penghuni lama masih terbuka.
 
 Catatan `J67` di `Nov '24` merujuk perpindahan dari A8 ke C18. `Oct '24` baris 31 mencatat sewa Rp1.200.000 di kamar asal. `Dec '24` baris 67 mencatat tagihan dan debit Rp1.500.000 di kamar tujuan. Deposit Rp200.000 bertanggal 28 Februari 2024 masih tercatat sepanjang perpindahan. Tambahan Rp100.000 di `F31` pada tab November punya catatan untuk penghuni lain yang pindah ke D2.
 
@@ -123,7 +130,7 @@ Bagus mengonfirmasi bahwa Rp31 dan Rp94 per transaksi adalah kode unik QRIS. Set
 
 Daftar tanggal gabungan tetap tercatat. Total penerimaan sewa di hasil cleaning turun Rp250 dengan jumlah baris tetap 1.535. Kode unik per baris dicatat di kolom `nominal_kode_unik_qris_rupiah` pada daftar cek privat.
 
-Status pembayaran pada 16 kasus lain masih `tidak_diketahui`. Pertanyaan lanjutan di `data/interim/konfirmasi_pembayaran_gabungan.csv` merujuk sel dan komponen yang belum bisa dialokasikan.
+Daftar cek privat di `data/interim/konfirmasi_pembayaran_gabungan.csv` masih memuat 16 kasus yang perlu ditindaklanjuti. Pertanyaan per kasus merujuk sel dan komponen yang belum bisa dialokasikan.
 
 ## Berkas kerja internal
 
