@@ -146,8 +146,10 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(current["id_tagihan"], "SRC-001/34:A53")
         self.assertEqual(current["status_pembayaran"], "lunas")
         self.assertEqual([p["tanggal_pembayaran_gabungan"] for p in payments], ["", ""])
-        self.assertIn("tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus", {r["pemeriksaan"] for r in review})
-        self.assertIn("kredit_belum_teridentifikasi", {r["pemeriksaan"] for r in review})
+        reasons = {r["pemeriksaan"] for r in review}
+        self.assertIn("tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus", reasons)
+        self.assertIn("refund_penghuni_lama_diasumsikan_sesuai_arahan_bagus", reasons)
+        self.assertIn("rincian_potongan_refund_belum_teridentifikasi", reasons)
 
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)

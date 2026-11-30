@@ -547,7 +547,8 @@ def clean_ledger(ledger):
             debit -= previous_rent + deposit
             review.append(review_item(row, "debit_dipisah_per_penghuni"))
             review.append(review_item(row, "tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus"))
-            review.append(review_item(row, "kredit_belum_teridentifikasi"))
+            review.append(review_item(row, "refund_penghuni_lama_diasumsikan_sesuai_arahan_bagus"))
+            review.append(review_item(row, "rincian_potongan_refund_belum_teridentifikasi"))
         elif confirmed_deposit:
             # Pemilik mengonfirmasi DP di J64 sebagai deposit. Cek ke angka Excel.
             dp = re.search(r"\bdp\s*(\d+)\s*(?:rb|ribu|k)\b", note)
