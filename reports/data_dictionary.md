@@ -25,3 +25,10 @@ Kamus ini menjelaskan kolom di `data/processed/payments_clean.csv`, hasil cleani
 - Pembukuan bulanan mulai Desember 2021. Catatan meter air 2021 ada di lembar pendukung `SRC-001` lembar 49 dan `SRC-002` lembar 20.
 - Cleaning Juli 2025 memakai `SRC-001` lembar 45. Hasil saat ini memuat 1.493 baris penerimaan, termasuk 406 dengan kode kamar kosong. Kolom periode tagihan, nominal tagihan, dan jatuh tempo masih kosong. Status pembayaran dan persetujuan masih `tidak_diketahui`. Lihat [catatan cleaning](cleaning_log.md) untuk rincian sebelum–sesudah.
 - Saat menyiapkan data kerja dan materi untuk dibagikan, ikuti [aturan anonimisasi](anonymization_rules.md). Keluarkan informasi modal dan pengenal penghuni asli dari materi yang dibagikan.
+
+## Cek pemetaan dari lembar Juni 2026
+
+- Di `SRC-002` lembar 12, kolom A berjudul `NO`, B `DATE`, E `DD`, dan F `Harga`. Sel `B56` berisi judul pembukuan Juni 2026. Pakai judul sebagai bulan lembar. Cek kaitan ke bulan sewa sebelum mengisi periode tagihan, terutama untuk cicilan dan pembayaran lintas bulan.
+- Rumus rekap pendapatan di `J42` mengambil nilai dari kolom G (`DEBIT`). Rumus rekap pengeluaran di `J43` mengambil dari kolom H (`KREDIT`). Pada baris penerimaan berkode dan bertanggal Excel yang diperiksa, 64 baris memiliki nilai positif di G dan tidak ada yang memiliki nilai positif di H. Pola rekap G untuk pendapatan dan H untuk pengeluaran juga terlihat di `SRC-001` pada Desember 2021 dan versi Juli 2025 yang dipakai.
+- Kolom `DD` bisa dipakai sebagai petunjuk angka hari. Pada empat catatan jatuh tempo yang ditemukan di periode 2021–2025, angka `DD` cocok dengan hari yang disebut di tiga catatan. Cek bulan dan tahun tagihan serta selesaikan perbedaan antara `DD` dan catatan sebelum membentuk tanggal lengkap.
+- Cocokkan pembayaran ke tagihan sebelum menjumlahkannya. Jumlah yang sama dengan nominal tagihan berarti lunas. Jumlah positif yang lebih kecil berarti parsial. Kelebihan bayar perlu dicek. Aturan untuk mengisi `disetujui` dari pembayaran yang tercatat perlu dipastikan cakupannya untuk data historis.
