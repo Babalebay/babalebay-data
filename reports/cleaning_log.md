@@ -70,15 +70,17 @@ Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli
 
 Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima pengembalian Rp200.000 saat berhenti kos. Aturan ini dipakai untuk membedakan deposit dari sewa saat meninjau pembukuan. Pemisahan pada tiap baris tetap perlu bukti yang mengaitkan nominal dengan deposit atau pengembaliannya.
 
-Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Baris 24 juga punya catatan refund dan nilai di `KREDIT DEPOSIT` yang berbeda dari Rp200.000. Deposit dan kredit itu sudah punya kolom sendiri. Alokasi `DEBET KAMAR` pada kedua baris masih perlu dicek sebelum nilai sewanya bisa dipastikan.
+Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Pada baris 24, `KREDIT DEPOSIT` Rp190.000 (`I24`) sesuai dengan catatan refund di `K24` dan `R24`, serta cocok dengan deposit Rp200.000 dikurangi `AIR Plan` Rp10.000. Refund ini dicatat terpisah dari sewa. Alokasi `DEBET KAMAR` pada kedua baris masih perlu dicek.
 
 Pengecekan kolom `AIR`, `DEPOSIT`, dan catatan di sebelah kanan menemukan pola yang sama di `Dec '24` baris 59 dan 60. Rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Sesuai arahan Bagus, cleaning memisahkan deposit Rp200.000 per baris. Penerimaan sewa kedua baris turun dari Rp1.700.000 menjadi Rp1.500.000 per baris dan statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua baris tetap memiliki daftar tanggal gabungan. Total penerimaan sewa di hasil cleaning turun Rp400.000, sementara jumlah baris tetap 1.535.
 
-Di `April '24` baris 55 dan `Feb '25` baris 63, tanggal masuk deposit juga cocok dengan tanggal bayar, tetapi alokasi keseluruhan masih perlu dicek.
+Deposit Rp200.000 per baris dicatat dari pasangan `DATE IN` dan `PRICE` di `April '24` baris 55, `Jan '25` baris 31, dan `Feb '25` baris 63. Ketiga tanggal masuk juga tercatat di tab berikutnya. Pada baris Januari, tanggal deposit 26 Januari berbeda dari tanggal bayar 25 dan 28 Januari. Alokasi debit ketiga baris masih terbuka.
 
 Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25` baris 24 (`H24`, `J24`) dicatat terpisah di kolom `nominal_refund_rupiah` pada daftar cek privat. Nominal di `KREDIT` (H) cocok dengan catatan di `KETERANGAN` (J).
 
-Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Refund ini dicatat terpisah dari sewa. Tanggal keluar deposit di `T57` kosong. Total tiga refund yang tercatat Rp526.000. Nominal `DEBIT` ketiga baris tetap seperti sumber dan status pembayaran masih `tidak_diketahui` karena alokasi sewanya belum jelas.
+Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Tanggal keluar deposit di `T57` kosong. Komentar `W57` juga menyebut deposit Rp100.000 pada 27 September. Nominal deposit dan refund dicatat terpisah. Kaitan deposit itu dengan debit masih terbuka.
+
+Total empat refund yang tercatat secara terpisah adalah Rp716.000. Nominal debit dan status pembayaran pada baris refund mengikuti hasil cleaning sebelumnya karena alokasi sewanya masih perlu dicek.
 
 Pengecekan tiga catatan potong deposit menemukan dua nominal deposit yang jelas dari komentar Excel. Keduanya dicatat di kolom `nominal_deposit_berdasarkan_komentar_rupiah` pada daftar cek privat. Nominal potongan dan kaitannya dengan debit masih terbuka.
 
@@ -109,7 +111,7 @@ Pengecekan lima baris terakhir menemukan satu deposit yang bisa dicatat terpisah
 
 Nominal debit dan status pembayaran kelima baris tetap seperti hasil sebelumnya.
 
-Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Hasil cek deposit dan refund, rujukan sel, dan pertanyaan per kasus ada di `data/interim/konfirmasi_pembayaran_gabungan.csv`.
+Status pembayaran pada 21 kasus lain masih `tidak_diketahui`. Pertanyaan lanjutan di `data/interim/konfirmasi_pembayaran_gabungan.csv` merujuk sel dan komponen yang belum bisa dialokasikan. Untuk selisih kecil, tiga baris menunggu kejelasan apakah Rp31 dan Rp94 per transaksi merupakan kode unik QRIS. Untuk `Nov '24` baris 67, yang masih perlu dijelaskan adalah tambahan Rp100.000 ketika pindah kamar.
 
 ## Berkas kerja internal
 
