@@ -25,6 +25,7 @@ JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 SEPTEMBER_ROOM_CHANGE_ROW = ("SRC-001/34", "A", 53)
+SEPTEMBER_PREVIOUS_TENANT_ASSUMED_PRICE = 1_300_000
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/37", "A", 79): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
@@ -443,7 +444,8 @@ def assign_bills(groups, unresolved, review):
         if due is None:
             review.extend(review_item(row, "dd_perlu_verifikasi") for row in rows)
         first, primary, _ = entries[0]
-        bill_id = f"{first['sheet']}:{first['block']}{first['row']}"
+        suffix = first.get("bill_id_suffix", "")
+        bill_id = f"{first['sheet']}:{first['block']}{first['row']}{suffix}"
         for _, payment, _ in entries:
             payment.update(id_tagihan=bill_id, periode_tagihan=key[0],
                            tanggal_jatuh_tempo=due.isoformat() if due else "",
@@ -544,7 +546,7 @@ def clean_ledger(ledger):
                 raise ValueError("Rincian pergantian penghuni pada SRC-001/34 A53 perlu dicek ulang.")
             debit -= previous_rent + deposit
             review.append(review_item(row, "debit_dipisah_per_penghuni"))
-            review.append(review_item(row, "tagihan_penghuni_lama_belum_bisa_dicocokkan"))
+            review.append(review_item(row, "tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus"))
             review.append(review_item(row, "kredit_belum_teridentifikasi"))
         elif confirmed_deposit:
             # Pemilik mengonfirmasi DP di J64 sebagai deposit. Cek ke angka Excel.
@@ -579,8 +581,13 @@ def clean_ledger(ledger):
             if len(dates) > 1 else "",
         }
         if split_room_change:
-            payments.append(dict(payment, tanggal_pembayaran=dates[0].isoformat(),
-                                 nominal_pembayaran=previous_rent, tanggal_pembayaran_gabungan=""))
+            previous_payment = dict(payment, tanggal_pembayaran=dates[0].isoformat(),
+                                    nominal_pembayaran=previous_rent, tanggal_pembayaran_gabungan="")
+            previous_bill = dict(row, price=SEPTEMBER_PREVIOUS_TENANT_ASSUMED_PRICE,
+                                 dd=None, bill_id_suffix="-lama")
+            previous_key = (*bill_key(row, code, period), "penghuni_lama")
+            bill_groups[previous_key].append((previous_bill, previous_payment, dates[:1]))
+            payments.append(previous_payment)
             dates = dates[1:]
             payment.update(tanggal_pembayaran=dates[0].isoformat(), tanggal_pembayaran_gabungan="")
         payments.append(payment)

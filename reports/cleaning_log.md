@@ -45,16 +45,16 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | --- | ---: | ---: |
 | Baris penerimaan yang lolos | 1.493 | 1.536 |
 | Baris ditahan setelah pemilihan Juli | 337 | 295 |
-| Baris dengan periode dan nominal tagihan terisi | 0 | 1.446 |
+| Baris dengan periode dan nominal tagihan terisi | 0 | 1.447 |
 | Baris dengan jatuh tempo terisi | 0 | 1.420 |
-| Baris berstatus `lunas` | 0 | 1.205 |
+| Baris berstatus `lunas` | 0 | 1.206 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 331 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 330 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.536 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 41 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Untuk `Sept '24` baris 53, masing-masing pembayaran punya nominal dan tanggal yang bisa dicocokkan sehingga masuk sebagai dua penerimaan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Dari 24 debit di atas `Harga`, delapan kasus sudah dituntaskan dan 16 masih terbuka, termasuk kredit di baris September tersebut.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 90 penerimaan masih perlu pencocokan tagihan, termasuk pembayaran penghuni lama di `Sept '24` baris 53. Ada 26 tagihan yang perlu cek `DD` dan 241 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 89 penerimaan masih perlu pencocokan tagihan. Ada 27 tagihan yang perlu cek `DD` dan 241 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Tindak lanjut 24 debit gabungan di atas Harga
 
@@ -109,10 +109,12 @@ Di `Sept '24` baris 53, `J53` mencatat penghuni lama keluar pada 28 September da
 
 | Tanggal | Alokasi hasil cleaning | Status pembayaran |
 | --- | --- | --- |
-| 2 September 2024 | Penerimaan sewa penghuni lama Rp1.300.000 | `tidak_diketahui` karena nominal tagihan September untuk penghuni lama belum tercatat tersendiri. |
+| 2 September 2024 | Penerimaan sewa penghuni lama Rp1.300.000 | `lunas` berdasarkan asumsi tagihan September Rp1.300.000 sesuai arahan Bagus. |
 | 29 September 2024 | Penerimaan sewa penghuni baru Rp1.400.000. Deposit Rp200.000 dicatat terpisah. | `lunas` sesuai `Harga` di `F53`. |
 
-Debit gabungan Rp2.900.000 menjadi dua penerimaan sewa sebesar Rp2.700.000. Keduanya memakai rujukan baris sumber yang sama dengan tanggal pembayaran masing-masing. Kredit Rp150.000 di `H53` belum punya rujukan refund di catatan sel maupun rekap kas September. Jika kredit itu merupakan refund dari deposit Rp200.000, potongannya Rp50.000. Air aktual Rp10.000 (`N53`) dan pengeluaran kas Rp7.000 (`H100`) belum menjelaskan potongan tersebut.
+Debit gabungan Rp2.900.000 menjadi dua penerimaan sewa sebesar Rp2.700.000. Keduanya memakai rujukan baris sumber yang sama dengan tanggal pembayaran dan ID tagihan masing-masing. Setelah asumsi tagihan penghuni lama diterapkan, status penerimaan 2 September berubah dari `tidak_diketahui` menjadi `lunas`. Tanggal jatuh temponya masih kosong.
+
+Kredit Rp150.000 di `H53` masih terbuka. Catatan sel dan rekap kas September belum memberi rujukan refund. Jika kredit itu merupakan refund dari deposit Rp200.000, potongannya Rp50.000. Air aktual Rp10.000 (`N53`) dan pengeluaran kas Rp7.000 (`H100`) belum menjelaskan potongan tersebut.
 
 Catatan `J67` di `Nov '24` merujuk perpindahan dari A8 ke C18. `Oct '24` baris 31 mencatat sewa Rp1.200.000 di kamar asal. `Dec '24` baris 67 mencatat tagihan dan debit Rp1.500.000 di kamar tujuan. Deposit Rp200.000 bertanggal 28 Februari 2024 masih tercatat sepanjang perpindahan. Tambahan Rp100.000 di `F31` pada tab November punya catatan untuk penghuni lain yang pindah ke D2.
 
