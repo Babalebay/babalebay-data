@@ -48,14 +48,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Penerimaan tanpa kode kamar | 406 | 0 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.453 |
 | Baris dengan jatuh tempo terisi | 0 | 1.430 |
-| Baris berstatus `lunas` | 0 | 1.346 |
+| Baris berstatus `lunas` | 0 | 1.354 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 193 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 185 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.539 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 88 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 26 tagihan yang perlu cek `DD`, 110 baris penerimaan dengan selisih yang perlu diverifikasi, dan 83 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 88 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 26 tagihan yang perlu cek `DD`, 102 baris penerimaan dengan selisih yang perlu diverifikasi, dan 83 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -204,7 +204,33 @@ Pada C17, `Dec '24` dan `Jan '25` baris 66 mencatat pembayaran Rp1.300.000 pada 
 
 Pada D6, `J83` di `Dec '24` dan `Jan '25` mengaitkan saldo lebih Desember dengan tagihan Januari. Pembayaran Rp1.350.000 pada 22 Desember menjadi dua alokasi pada tanggal bayar yang sama, Rp1.300.000 untuk Desember dan Rp50.000 untuk Januari. Rp50.000 tersebut melengkapi pembayaran Rp1.250.000 pada 22 Januari. Nominal tagihan ditulis sekali per `id_tagihan`.
 
-Total penerimaan sewa turun Rp4.009.180. Sebanyak 122 baris sumber yang semula `tidak_diketahui` menghasilkan 123 alokasi berstatus `lunas`. Jumlah alokasi naik dari 1.538 menjadi 1.539 karena satu pembayaran D6 dibagi ke dua tagihan. Masih ada 193 baris `tidak_diketahui`, terdiri dari 75 kandidat yang perlu dicek dan 118 yang butuh bukti tambahan.
+Total penerimaan sewa turun Rp4.009.180. Sebanyak 122 baris sumber yang semula `tidak_diketahui` menghasilkan 123 alokasi berstatus `lunas`. Jumlah alokasi naik dari 1.538 menjadi 1.539 karena satu pembayaran D6 dibagi ke dua tagihan. Pada tahap ini tersisa 193 baris `tidak_diketahui`, terdiri dari 75 kandidat yang perlu dicek dan 118 yang butuh bukti tambahan.
+
+## Cek 19 kandidat kode unik QRIS
+
+Semua sel debit di kolom `G` pada 19 baris berisi angka tetap. Saya hitung selisih `G − F` dan cek metode sewa, catatan air, dan deposit di baris sumber serta tab pembanding. Untuk delapan baris di `Mar '25`, tab pembanding mencatat QRIS untuk sewa penghuni yang sama dengan `Harga` dan debit yang sama. Saya pisahkan selisih kecilnya sebagai kode unik berdasarkan pola tersebut.
+
+| Baris `Mar '25` | Kamar | Kode unik | Pembanding di `SRC-001` |
+| ---: | --- | ---: | --- |
+| 30 | A7 | Rp71 | `Apr '25` baris 30 dan `May '25` baris 63 |
+| 35 | A12 | Rp121 | `Apr '25` baris 35 dan `May '25` baris 68 |
+| 44 | A21 | Rp211 | `Jun '25` baris 77. Metode QRIS juga tercatat pada April dan Mei. |
+| 57 | C7 | Rp73 | `Apr '25` baris 57 dan `May '25` baris 90 |
+| 59 | C10 | Rp103 | `Apr '25` baris 59 dan `May '25` baris 92 |
+| 67 | C18 | Rp183 | `Apr '25` baris 67, dengan tanggal bayar sama-sama tanggal 28. |
+| 79 | D2 | Rp24 | `Apr '25` baris 79 dan `May '25` baris 112 |
+| 83 | D6 | Rp64 | `May '25` dan `Jun '25` baris 116 |
+
+Sebelas baris tetap `tidak_diketahui`. Lokasi sel dan alasan per baris ada di daftar cek privat.
+
+| Kamar | Baris yang masih terbuka | Temuan |
+| --- | --- | --- |
+| A2 | Mar 25, May 58, Jun 58, Jul (2) 66, Aug 66 | Selisih Rp21 muncul pada sewa dengan metode BCA maupun QRIS. Di Juni dan Juli, metode QRIS pada baris sumber tercatat di bagian air. |
+| A10 | Mar 33 | Pembanding QRIS Rp101 punya rincian penghuni dan siklus tanggal bayar yang berbeda. |
+| D12 | Mar 89 dan Apr 89 | Sewa April tercatat BCA. Sewa Mei tercatat QRIS dengan selisih Rp124 yang sama. |
+| D5 | May 115, Aug 123, Sept 123 | Ketiga baris mencatat BCA untuk sewa. Sewa Juli tercatat QRIS dengan selisih Rp54 yang sama. |
+
+Porsi sewa pada delapan baris turun total Rp850 dan semuanya menjadi `lunas`. Jumlah penerimaan tetap 1.539 baris. Kini ada 1.354 baris `lunas` dan 185 baris `tidak_diketahui`. Dari 185 baris itu, 67 masih kandidat tinjauan dan 118 masih butuh bukti tambahan.
 
 ## Berkas kerja internal
 

@@ -104,6 +104,7 @@ class PaymentMappingTest(unittest.TestCase):
 
     def test_reviewed_qris_and_deposit_amounts_only_apply_to_listed_rows(self):
         for sheet, number, unreviewed, period, extra, reason in (
+            ("SRC-001/40", 30, 25, "2025-03", 71, "kode_unik_qris_dipisahkan"),
             ("SRC-001/42", 87, 88, "2025-05", 86, "kode_unik_qris_dipisahkan"),
             ("SRC-001/39", 53, 55, "2025-02", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
         ):

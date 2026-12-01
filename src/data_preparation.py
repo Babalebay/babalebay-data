@@ -44,8 +44,13 @@ OCCUPANT_CHANGES = {
         ),
     },
 }
-# Baris yang bukti QRIS atau depositnya lengkap di daftar cek 315 penerimaan.
+# Baris dengan alokasi yang didukung bukti Excel di daftar cek 315 penerimaan.
 REVIEWED_QRIS_AMOUNTS = {
+    # Metode sewa tercatat pada tab pembanding untuk penghuni dan nominal yang sama.
+    "SRC-001/40": (
+        (30, 71), (35, 121), (44, 211), (57, 73), (59, 103), (67, 183),
+        (79, 24), (83, 64),
+    ),
     "SRC-001/41": (
         (27, 41), (30, 71), (32, 91), (33, 101), (35, 121), (37, 141),
         (40, 171), (41, 181), (57, 73), (59, 103), (60, 113), (61, 123),
