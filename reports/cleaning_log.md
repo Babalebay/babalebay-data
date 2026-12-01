@@ -72,7 +72,7 @@ Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima p
 
 Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Pada baris 24, `KREDIT DEPOSIT` Rp190.000 (`I24`) sesuai dengan catatan refund di `K24` dan `R24`, serta cocok dengan deposit Rp200.000 dikurangi `AIR Plan` Rp10.000. Refund ini dicatat terpisah dari sewa. Asumsi untuk `DEBET KAMAR` ada di tabel keputusan di bawah.
 
-Pengecekan kolom `AIR`, `DEPOSIT`, dan catatan di sebelah kanan menemukan pola yang sama di `Dec '24` baris 59 dan 60. Rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Sesuai arahan Bagus, cleaning memisahkan deposit Rp200.000 per baris. Penerimaan sewa kedua baris turun dari Rp1.700.000 menjadi Rp1.500.000 per baris dan statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua baris tetap memiliki daftar tanggal gabungan. Total penerimaan sewa di hasil cleaning turun Rp400.000, sementara jumlah baris tetap 1.535.
+Pengecekan kolom `AIR`, `DEPOSIT`, dan catatan di sebelah kanan menemukan pola yang sama di `Dec '24` baris 59 dan 60. Rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Sesuai arahan Bagus, cleaning memisahkan deposit Rp200.000 per baris. Penerimaan sewa turun dari Rp1.700.000 menjadi Rp1.500.000 per baris, dengan penurunan total Rp400.000. Statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua baris tetap memiliki daftar tanggal gabungan.
 
 Deposit Rp200.000 per baris dicatat dari pasangan `DATE IN` dan `PRICE` di `April '24` baris 55, `Jan '25` baris 31, dan `Feb '25` baris 63. Ketiga tanggal masuk juga tercatat di tab berikutnya.
 
@@ -152,7 +152,7 @@ Bagus mengonfirmasi bahwa Rp31 dan Rp94 per transaksi adalah kode unik QRIS. Set
 | `Apr '25` 26 | Rp1.200.031 | Rp31 | Rp1.200.000 |
 | `Apr '25` 86 | Rp1.400.188 | Rp188 (2 × Rp94) | Rp1.400.000 |
 
-Daftar tanggal gabungan tetap tercatat. Total penerimaan sewa di hasil cleaning turun Rp250 dengan jumlah baris tetap 1.535. Kode unik per baris dicatat di kolom `nominal_kode_unik_qris_rupiah` pada daftar cek privat.
+Daftar tanggal gabungan tetap tercatat. Pemisahan kode unik mengurangi total penerimaan sewa Rp250. Nominal per baris dicatat di kolom `nominal_kode_unik_qris_rupiah` pada daftar cek privat.
 
 ### Asumsi untuk 10 kasus terakhir
 

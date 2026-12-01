@@ -70,4 +70,6 @@ INT-0010,Bisa bantu saya ubah jadwal piket dapur untuk penghuni?,out_of_scope,GR
 3. Saat review, cek apakah kalimat terdengar seperti pertanyaan pemilik atau pengelola kos dan labelnya sesuai. Kirim `id` baris serta usulan perbaikan jika ada. Jika satu pertanyaan direvisi, cek juga parafrasanya dalam `group_id` yang sama dan pertahankan split kelompoknya.
 4. Dengan ketiga CSV di `data/intent/`, jalankan `python src/intent_dataset.py` dari repo untuk cek format, distribusi, duplikat, dan kemiripan lintas split.
 
-Ketiga CSV tetap di luar Git dan dibagikan lewat kanal privat. Review distribusi dan penyerahan ke AE masih terbuka.
+Validasi lokal lulus pada 1 Desember 2026 untuk 300 pertanyaan dalam 105 kelompok. Set uji berisi 100 pertanyaan, 20 per label.
+
+Penyerahan ketiga CSV lewat kanal privat dan review isi serta distribusi oleh AE masih menunggu konfirmasi. Format CSV dan nama label sudah disetujui pada Minggu 1.

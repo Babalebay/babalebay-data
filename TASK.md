@@ -80,6 +80,8 @@ babalebay-data/
 - [x] Petakan kolom kamar, tagihan, pembayaran, jatuh tempo, status/persetujuan pembayaran; susun **data dictionary awal**. Lihat [kamus data](reports/data_dictionary.md).
 - [x] Bersama AE, sepakati format pertanyaan, label, dan contoh untuk lima intent: `check_payment_status`, `check_due_date`, `check_outstanding_payment`, `payment_summary`, `out_of_scope`. Lihat [skema intent yang disepakati](integrations/intent_schema.md).
 
+AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan dengan sudut pandang pemilik dan pengelola kos. Review isi dataset tetap tercatat di Minggu 2.
+
 **Gontom — Business & KPI Planning**
 
 - [ ] Siapkan notebook EDA, rancangan `src/payment_metrics.py`, dan format output KPI untuk integrasi FS.
@@ -100,7 +102,9 @@ babalebay-data/
 - [x] Lakukan **cleaning** sesuai temuan; dokumentasikan sebelum–sesudah dan alasan perubahan tanpa menghapus/mengubah data demi mengarahkan kesimpulan. Lihat [catatan cleaning](reports/cleaning_log.md).
 - [x] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM. Lihat [contoh dan hasil uji yang diharapkan](data/synthetic/README.md).
 - [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
-- [ ] Periksa distribusi kelas dengan AE, dan pastikan set uji dapat mendukung rencana AE: **100 pertanyaan (20 per kelas)**; serahkan file dan petunjuk pemakaian dataset.
+- [ ] Serahkan `train.csv`, `validation.csv`, `test.csv`, dan [panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae) lewat kanal privat. Tunggu review AE atas isi, label, dan distribusi kelas. Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label).
+
+Hasil cleaning 2021–2025 memuat 1.538 penerimaan. Sepuluh kasus terakhir dari 24 debit gabungan sudah ditangani untuk analisis internal. Rincian keputusan dan asumsi ada di [cleaning log](reports/cleaning_log.md#asumsi-untuk-10-kasus-terakhir). Saat menyiapkan EDA dan KPI, cek [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber), terutama tagihan tanpa pembayaran dan cakupan Januari–November 2021.
 
 **Gontom — EDA & Validasi Definisi Metrik**
 

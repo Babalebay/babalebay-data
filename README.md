@@ -26,11 +26,11 @@ Di PowerShell Windows, buat lingkungan dengan `py -3.12 -m venv .venv`, lalu akt
 3. Jalankan `python src/data_preparation.py` untuk membuat ulang `data/processed/payments_clean.csv` dan `data/interim/cleaning_review.csv`. Lihat [kamus data](reports/data_dictionary.md) untuk arti kolom dan [catatan cleaning](reports/cleaning_log.md) untuk baris yang ditahan serta batas pemakaian hasil.
 4. Setelah menerima `train.csv`, `validation.csv`, dan `test.csv` lewat kanal privat, simpan di `data/intent/` dan jalankan `python src/intent_dataset.py` untuk validasi. Lihat [panduan AE](integrations/intent_schema.md#panduan-pemakaian-untuk-ae) untuk penggunaan tiap split.
 
-Untuk rekap kas harian, pakai `tanggal_pembayaran` dan laporkan debit dengan beberapa tanggal secara terpisah sampai nominal per tanggal diketahui. Cek [hasil pengolahan ulang](reports/cleaning_log.md#hasil-pengolahan-ulang) dan [penelusuran debit gabungan](reports/cleaning_log.md#tindak-lanjut-24-debit-gabungan-di-atas-harga). Daftar per kasus di `data/interim/konfirmasi_pembayaran_gabungan.csv` berasal dari penelusuran lanjutan.
+Untuk rekap sewa harian, pakai `tanggal_pembayaran`. Laporkan penerimaan dengan beberapa tanggal secara terpisah sampai nominal per tanggal diketahui. Pakai [catatan asumsi](reports/cleaning_log.md#asumsi-untuk-10-kasus-terakhir) saat menafsirkan hasil cleaning. Daftar per kasus di `data/interim/konfirmasi_pembayaran_gabungan.csv` adalah catatan cek manual yang melengkapi hasil script. Untuk rekap tunggakan lengkap, perlu sumber tagihan yang mencakup tagihan tanpa pembayaran dan periode yang belum tersedia.
 
 ## Uji cleaning
 
-Jalankan tujuh tes dari folder utama repo setelah mengaktifkan `.venv`. Tes memakai contoh sintetis untuk memeriksa pencocokan cicilan, duplikasi, dan jatuh tempo.
+Jalankan tes dari folder utama repo setelah mengaktifkan `.venv`. Tes memakai contoh sintetis untuk memeriksa pencocokan cicilan, pemisahan deposit dan refund, duplikasi, dan jatuh tempo.
 
 ```bash
 python -m unittest discover -s tests -p 'test_data_preparation.py'
