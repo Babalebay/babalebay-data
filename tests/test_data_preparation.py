@@ -1,7 +1,7 @@
 from datetime import date
 import unittest
 
-from src.data_preparation import JULY_TAB, Ledger, clean_ledger, payment_dates
+from src.data_preparation import JULY_TAB, Ledger, clean_ledger, payment_dates, room_code
 
 
 def receipt(number, paid_on, debit, *, sheet="SRC-001/46", period="2025-08"):
@@ -18,6 +18,25 @@ def run_cleaning(*rows):
 
 
 class PaymentMappingTest(unittest.TestCase):
+    def test_historical_room_numbers_map_only_with_matching_source_and_block(self):
+        row = receipt(24, date(2021, 12, 4), 500, sheet="SRC-001/1", period="2021-12")
+        row["room_block"] = ""
+        codes = {f"a{number}" for number in range(1, 21)} | {"d1"}
+        for number in range(1, 20):
+            with self.subTest(number=number):
+                legacy = dict(row, no=number, detail=f"Kamar Kos #{number}-AC")
+                self.assertEqual(room_code(legacy, codes), f"A{number}")
+
+        legacy = dict(row, no=1, detail="Kamar Kos #1")
+        self.assertEqual(room_code(dict(legacy, detail="Kamar Kos #D1"), codes), "D1")
+        self.assertEqual(room_code(dict(legacy, room_block="d"), codes), "D1")
+        for change in (
+            {"sheet": "SRC-002/1"}, {"block": "N"}, {"period": "2023-12"},
+            {"no": 2}, {"no": 20, "detail": "Kamar Kos #20"},
+        ):
+            with self.subTest(change=change):
+                self.assertEqual(room_code(dict(legacy, **change), codes), "")
+
     def test_grouped_dates_keep_one_debit_and_no_daily_allocation(self):
         payments, _, _ = run_cleaning(receipt(63, "3+5/08/2025", 200))
         self.assertEqual(len(payments), 1)

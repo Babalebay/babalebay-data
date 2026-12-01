@@ -410,6 +410,11 @@ def room_code(row, room_codes):
     match = LEGACY_ROOM.match(str(norm(row["detail"])))
     if match:
         prefix = match[1] or row["room_block"]
+        if (not prefix and row["sheet"].startswith("SRC-001/") and row["block"] == "A"
+                and "2021-12" <= row["period"] <= "2023-11"
+                and str(no) == match[2] and 1 <= int(match[2]) <= 19):
+            # Kolom NO dan Q pada Feb '24 memasangkan nomor 1–19 dengan A1–A19.
+            prefix = "a"
         candidate = f"{prefix}{match[2]}"
         if candidate in room_codes:
             return candidate.upper()

@@ -29,7 +29,7 @@ Angka di bagian ini berasal dari cleaning sebelum aturan pemetaan Juni 2026 dite
 | 89 baris memuat petunjuk deposit, biaya lain, atau modal. Tiga baris perlu verifikasi konteks sewa. | Tahan baris yang unsur sewanya belum bisa dipastikan. Jangan masukkan jumlah campuran ke penerimaan sewa. |
 | 197 baris punya debit tanpa nomor atau kode pada lembar yang dipakai | Catat lokasi baris di daftar cek. Baris ini sudah berada di luar hitungan assessment utama. Banyak di antaranya berupa rekap atau hasil rumus. |
 | 378 baris punya `Harga` dan debit positif yang berbeda. Empat catatan menyebut jatuh tempo. Satu baris tercatat sudah dibayar dengan debit berbeda dari `Harga`. | Pada proses ini, perbedaan ditandai untuk dicek. Periode tagihan, nominal tagihan, dan jatuh tempo masih kosong. Status pembayaran dan persetujuan diisi `tidak_diketahui` sesuai pemetaan yang dipakai saat itu. |
-| 406 penerimaan lolos cek dengan kode kamar yang belum pasti | Biarkan kode kosong. Isikan kode hanya jika bisa dicocokkan ke daftar kamar. Gunakan baris ini untuk rekap penerimaan per tanggal. Cek kode sebelum menghitung rekap per kamar. |
+| 406 penerimaan lolos cek dengan nomor kamar tanpa huruf blok | Kode masih kosong pada cleaning awal. Semua nomor sudah dicocokkan pada [pemetaan kode kamar historis](#pemetaan-kode-kamar-historis). |
 
 Angka temuan bisa tumpang tindih karena satu baris dapat punya beberapa masalah. Januari–November 2021 masih hanya punya lembar pendukung. Gunakan hasil ini sebagai bagian penerimaan yang lolos cek. Baris yang ditahan perlu ditinjau sebelum menghitung total final.
 
@@ -45,6 +45,7 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | --- | ---: | ---: |
 | Baris penerimaan yang lolos | 1.493 | 1.538 |
 | Baris ditahan setelah pemilihan Juli | 337 | 294 |
+| Penerimaan tanpa kode kamar | 406 | 0 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.449 |
 | Baris dengan jatuh tempo terisi | 0 | 1.423 |
 | Baris berstatus `lunas` | 0 | 1.223 |
@@ -55,6 +56,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
 - Sebanyak 88 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 26 tagihan yang perlu cek `DD` dan 226 pasangan tagihan–pembayaran dengan selisih yang belum cukup kuat untuk menetapkan status. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+
+## Pemetaan kode kamar historis
+
+Di `SRC-001` tab `Feb '24`, kolom `NO` (`A24:A42`) dan kolom kode di bagian deposit (`Q24:Q42`) memasangkan nomor `1`–`19` dengan `A1`–`A19`. Tab `Mar '24` memakai kode tersebut di `NO` pada baris yang sama.
+
+Saya pakai pemetaan ini untuk blok utama `SRC-001` dari Desember 2021 hingga November 2023 saat nomor di `NO` sama dengan nomor dalam `PERINCIAN` dan belum ada huruf blok. Hasilnya 406 kode terisi, terdiri dari 19 baris di 2021, 213 di 2022, dan 174 di 2023.
+
+Perbandingan sebelum dan sesudah menunjukkan perubahan hanya pada `kode_kamar`. Nominal pembayaran, nominal tagihan, dan status pembayaran sama pada setiap baris. Hasilnya tetap 1.223 penerimaan berstatus `lunas` dan 315 berstatus `tidak_diketahui`. Daftar cek cleaning berkurang dari 1.917 menjadi 1.511 entri setelah 406 tanda kode kamar diselesaikan.
 
 ## Tindak lanjut 24 debit gabungan di atas Harga
 
