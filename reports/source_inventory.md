@@ -27,4 +27,4 @@ Lembar 12 di `SRC-002` (Juni 2026) dipakai sebagai contoh untuk memperjelas peme
 
 ## Izin pemilik
 
-Kedua berkas boleh dipakai untuk proyek ini dengan dua syarat. Sembunyikan informasi modal dan tulis nama penghuni sebagai inisial. Saya Bagus Uswanto menerima konfirmasi lewat WhatsApp pada 13 November 2026 (`IZIN-001`). Izin berbagi data ke AE/FS belum dirinci. Simpan berkas asli dan bukti izin di tempat privat.
+Kedua berkas boleh dipakai untuk proyek ini dengan dua syarat. Sembunyikan informasi modal dan tulis nama penghuni sebagai inisial. Saya menerima konfirmasi pemilik lewat WhatsApp pada 13 November 2026 (`IZIN-001`). Izin berbagi data ke AE/FS belum dirinci. Simpan berkas asli dan bukti izin di tempat privat.

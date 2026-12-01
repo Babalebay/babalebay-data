@@ -68,11 +68,11 @@ Pemilik menjelaskan lewat WhatsApp bahwa debit di `SRC-001` tab `Dec '24`, baris
 
 Enam catatan DP lainnya dicek terhadap selisih `DEBIT` dan `Harga` di Excel asli. Dua nominal DP tertulis berbeda dari selisih, tiga catatan hanya menyebut DP tanpa nominal, dan satu catatan mencampur keterangan DP serta refund sehingga nominal DP belum jelas. Untuk nominal yang tertulis sebagai DP, kecocokan persis hanya ditemukan di `Dec '24` baris 64. Hasil per baris ditandai di daftar privat untuk penelusuran.
 
-Sesuai penjelasan Bagus, penghuni baru membayar deposit Rp200.000 dan menerima pengembalian Rp200.000 saat berhenti kos. Pencocokan memakai catatan per baris. Jika catatan belum cukup untuk mengaitkan nominal dengan deposit atau pengembaliannya, keputusan ditandai sebagai asumsi.
+Penghuni baru membayar deposit Rp200.000 dan menerima pengembalian Rp200.000 saat berhenti kos. Saya mencocokkan nominalnya dengan catatan per baris. Jika catatan belum cukup untuk mengaitkan nominal dengan deposit atau pengembaliannya, keputusan ditandai sebagai asumsi.
 
 Di tab `Apr '25`, baris 24 dan 56 masing-masing mencatat Rp200.000 di `DEBET DEPOSIT`. Pada baris 24, `KREDIT DEPOSIT` Rp190.000 (`I24`) sesuai dengan catatan refund di `K24` dan `R24`, serta cocok dengan deposit Rp200.000 dikurangi `AIR Plan` Rp10.000. Refund ini dicatat terpisah dari sewa. Asumsi untuk `DEBET KAMAR` ada di tabel keputusan di bawah.
 
-Pengecekan kolom `AIR`, `DEPOSIT`, dan catatan di sebelah kanan menemukan pola yang sama di `Dec '24` baris 59 dan 60. Rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Sesuai arahan Bagus, cleaning memisahkan deposit Rp200.000 per baris. Penerimaan sewa turun dari Rp1.700.000 menjadi Rp1.500.000 per baris, dengan penurunan total Rp400.000. Statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua baris tetap memiliki daftar tanggal gabungan.
+Pengecekan kolom `AIR`, `DEPOSIT`, dan catatan di sebelah kanan menemukan pola yang sama di `Dec '24` baris 59 dan 60. Rumus debit memuat `Harga` dan Rp200.000, `AIR` nol, dan tanggal masuk deposit cocok dengan salah satu tanggal bayar. Saya memisahkan deposit Rp200.000 per baris. Penerimaan sewa turun dari Rp1.700.000 menjadi Rp1.500.000 per baris, dengan penurunan total Rp400.000. Statusnya berubah dari `tidak_diketahui` menjadi `lunas`. Kedua baris tetap memiliki daftar tanggal gabungan.
 
 Deposit Rp200.000 per baris dicatat dari pasangan `DATE IN` dan `PRICE` di `April '24` baris 55, `Jan '25` baris 31, dan `Feb '25` baris 63. Ketiga tanggal masuk juga tercatat di tab berikutnya.
 
@@ -84,11 +84,11 @@ Di `Jan '25` baris 31, catatan kas di `J31` menyebut Rp1.300.000, sesuai `Harga`
 
 Di `Feb '25` baris 63, `G63` memuat `Harga` C14 Rp1.600.000 dan deposit Rp200.000. `R63–S63` mencatat deposit masuk 25 Februari, sesuai tanggal masuk C14 di riwayat kamar. Setelah diproses ulang, penerimaan sewa turun dari Rp1.800.000 menjadi Rp1.600.000 dan tagihan Februari berstatus `lunas`. Tanggal gabungan 22 dan 25 Februari tetap tercatat.
 
-Sesuai arahan Bagus, kredit Rp185.000 di `H63` dicatat sebagai asumsi refund deposit C12, terpisah dari sewa C14. `J63` menyebut refund terkait C12. Selisih Rp15.000 dicatat sebagai potongan tanpa rincian. Kredit Rp200.000 di `H61` punya catatan refund tersendiri di `J61`.
+Saya mencatat kredit Rp185.000 di `H63` sebagai asumsi refund deposit C12, terpisah dari sewa C14. `J63` menyebut refund terkait C12. Selisih Rp15.000 dicatat sebagai potongan tanpa rincian. Kredit Rp200.000 di `H61` punya catatan refund tersendiri di `J61`.
 
 Refund Rp150.000 di `Jan '25` baris 31 (`H31`, `J31`) dan Rp180.000 di `Mar '25` baris 24 (`H24`, `J24`) dicatat terpisah di kolom `nominal_refund_rupiah` pada daftar cek privat. Nominal di `KREDIT` (H) cocok dengan catatan di `KETERANGAN` (J).
 
-Bagus mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Tanggal keluar deposit di `T57` kosong. Komentar `W57` juga menyebut deposit Rp100.000 pada 27 September. Deposit Rp100.000 diasumsikan termasuk dalam `G57` dan dipisahkan dari sewa.
+Saya mengonfirmasi bahwa kredit Rp196.000 di `Sept '24` baris 57 (`H57`) adalah pengembalian deposit Rp200.000 (`S57`) setelah potongan air Rp4.000 (`N57`). Tanggal keluar deposit di `T57` kosong. Komentar `W57` juga menyebut deposit Rp100.000 pada 27 September. Deposit Rp100.000 diasumsikan termasuk dalam `G57` dan dipisahkan dari sewa.
 
 Enam refund yang didukung catatan Excel atau konfirmasi berjumlah Rp1.116.000, termasuk refund `Jul '24` baris 32 di luar 24 debit gabungan. Tiga refund berdasarkan asumsi berjumlah Rp521.000, terdiri dari Rp150.000 di `Sept '24` baris 53, Rp186.000 di `Dec '24` baris 85, dan Rp185.000 di `Feb '25` baris 63. Total refund tercatat Rp1.637.000.
 
@@ -117,7 +117,7 @@ Kredit Rp200.000 di `H32` dicatat sebagai refund terpisah dari sewa. Catatan “
 
 Di `Jul '24` baris 52, debit Rp1.500.000 diproses menjadi sewa Rp1.300.000 dan deposit Rp200.000. Tagihan Juli berstatus `lunas`. Tanggal bayar 5 dan 16 Juli tetap tercatat sebagai tanggal gabungan karena nominal sewa per tanggal belum dirinci.
 
-Sesuai arahan Bagus, kredit Rp200.000 di `H52` Juli diasumsikan sebagai pengulangan refund di `Jun '24` baris 52 (`H52` dan `J52`). `T52–U52` menampilkan tanggal keluar deposit 12 Juni dan nominal yang sama di tab Juni, Juli, dan Agustus. Catatan kas Juli belum menunjukkan refund baru yang bisa dikaitkan dengan `H52`. Kolom nominal refund untuk baris Juli dibiarkan kosong agar jumlah itu tidak dihitung dua kali.
+Saya mengasumsikan kredit Rp200.000 di `H52` Juli sebagai pengulangan refund di `Jun '24` baris 52 (`H52` dan `J52`). `T52–U52` menampilkan tanggal keluar deposit 12 Juni dan nominal yang sama di tab Juni, Juli, dan Agustus. Catatan kas Juli belum menunjukkan refund baru yang bisa dikaitkan dengan `H52`. Kolom nominal refund untuk baris Juli dibiarkan kosong agar jumlah itu tidak dihitung dua kali.
 
 Di `Aug '24` baris 57, `K57` mengulang catatan harian Rp150.000 dari tab Juli yang mencatat penghuni lain. `G57` memuat dua komponen Rp500.000 dan Rp1.100.000, yang totalnya cocok dengan `Harga` Rp1.400.000 dan deposit Rp200.000 di `V57`. Setelah deposit dipisahkan, sewa tercatat Rp1.400.000 dan tagihan Agustus berstatus `lunas`. Tanggal bayar 13 dan 21 Agustus tetap tercatat sebagai tanggal gabungan.
 
@@ -131,20 +131,20 @@ Di `Sept '24` baris 53, `J53` mencatat penghuni lama keluar pada 28 September da
 
 | Tanggal | Alokasi hasil cleaning | Status pembayaran |
 | --- | --- | --- |
-| 2 September 2024 | Penerimaan sewa penghuni lama Rp1.300.000 | `lunas` berdasarkan asumsi tagihan September Rp1.300.000 sesuai arahan Bagus. |
+| 2 September 2024 | Penerimaan sewa penghuni lama Rp1.300.000 | `lunas` berdasarkan asumsi tagihan September Rp1.300.000. |
 | 29 September 2024 | Penerimaan sewa penghuni baru Rp1.400.000. Deposit Rp200.000 dicatat terpisah. | `lunas` sesuai `Harga` di `F53`. |
 
 Debit gabungan Rp2.900.000 menjadi dua penerimaan sewa sebesar Rp2.700.000. Keduanya memakai rujukan baris sumber yang sama dengan tanggal pembayaran dan ID tagihan masing-masing. Setelah asumsi tagihan penghuni lama diterapkan, status penerimaan 2 September berubah dari `tidak_diketahui` menjadi `lunas`. Tanggal jatuh temponya masih kosong.
 
-Sesuai arahan Bagus, kredit Rp150.000 di `H53` diasumsikan sebagai refund deposit Rp200.000 milik penghuni lama. Refund dicatat terpisah dari sewa di daftar cek privat. Dari selisih Rp50.000, Rp10.000 diasumsikan sebagai potongan air sesuai `N53` dan Rp40.000 dicatat sebagai potongan tanpa rincian. Pengeluaran kas Rp7.000 di `H100` belum punya rujukan ke refund ini.
+Saya mencatat kredit Rp150.000 di `H53` sebagai asumsi refund deposit Rp200.000 milik penghuni lama, terpisah dari sewa di daftar cek privat. Dari selisih Rp50.000, Rp10.000 diasumsikan sebagai potongan air sesuai `N53` dan Rp40.000 dicatat sebagai potongan tanpa rincian. Pengeluaran kas Rp7.000 di `H100` belum punya rujukan ke refund ini.
 
 Catatan `J67` di `Nov '24` merujuk perpindahan dari A8 ke C18. `Oct '24` baris 31 mencatat sewa Rp1.200.000 di kamar asal. `Dec '24` baris 67 mencatat tagihan dan debit Rp1.500.000 di kamar tujuan. Deposit Rp200.000 bertanggal 28 Februari 2024 masih tercatat sepanjang perpindahan. Tambahan Rp100.000 di `F31` pada tab November punya catatan untuk penghuni lain yang pindah ke D2.
 
-Sesuai arahan Bagus, komponen Rp100.000 di `G67` diasumsikan sebagai pembayaran air. Kolom `AIR Plan` dan `Act` di Excel bernilai nol. Asumsi dicatat di kolom `nominal_air_asumsi_rupiah` pada daftar cek privat. Setelah diproses ulang, sewa di `Nov '24` baris 67 turun dari Rp1.600.000 menjadi Rp1.500.000 dan status berubah dari `tidak_diketahui` menjadi `lunas` berdasarkan asumsi ini. Kedua tanggal pembayaran tetap tercatat.
+Saya mengasumsikan komponen Rp100.000 di `G67` sebagai pembayaran air. Kolom `AIR Plan` dan `Act` di Excel bernilai nol. Asumsi dicatat di kolom `nominal_air_asumsi_rupiah` pada daftar cek privat. Setelah diproses ulang, sewa di `Nov '24` baris 67 turun dari Rp1.600.000 menjadi Rp1.500.000 dan status berubah dari `tidak_diketahui` menjadi `lunas` berdasarkan asumsi ini. Kedua tanggal pembayaran tetap tercatat.
 
 ### Kode unik QRIS
 
-Bagus mengonfirmasi bahwa Rp31 dan Rp94 per transaksi adalah kode unik QRIS. Setelah ketiga debit diproses ulang, nominal sewanya cocok dengan `Harga` dan status berubah dari `tidak_diketahui` menjadi `lunas`.
+Saya mengonfirmasi bahwa Rp31 dan Rp94 per transaksi adalah kode unik QRIS. Setelah ketiga debit diproses ulang, nominal sewanya cocok dengan `Harga` dan status berubah dari `tidak_diketahui` menjadi `lunas`.
 
 | Baris | Debit di Excel | Kode unik dipisahkan | Sewa hasil cleaning |
 | --- | ---: | ---: | ---: |
@@ -156,7 +156,7 @@ Daftar tanggal gabungan tetap tercatat. Pemisahan kode unik mengurangi total pen
 
 ### Asumsi untuk 10 kasus terakhir
 
-Sesuai arahan Bagus, pakai `KETERANGAN`, `AIR`, dan `DEPOSIT` sebagai rujukan. Asumsi di bawah dipakai untuk cleaning internal dan ditandai di daftar cek privat. Tanggal bayar tetap mengikuti hasil pembacaan Excel. Nominal yang belum bisa dipasangkan ke kas atau tagihan disimpan di daftar cek.
+Saya memakai `KETERANGAN`, `AIR`, dan `DEPOSIT` sebagai rujukan. Asumsi di bawah dipakai untuk cleaning internal dan ditandai di daftar cek privat. Tanggal bayar tetap mengikuti hasil pembacaan Excel. Nominal yang belum bisa dipasangkan ke kas atau tagihan disimpan di daftar cek.
 
 | Tab dan baris | Keputusan |
 | --- | --- |

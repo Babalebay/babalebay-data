@@ -1,6 +1,6 @@
 # Skema Dataset Intent Kos Babalebay
 
-Tim AE menyetujui format CSV dan penamaan label. Bagus mencatat konfirmasinya pada 29 November 2026. Sesuai masukan AE, pertanyaan memakai sudut pandang pemilik dan pengelola kos. Satu baris berisi satu pertanyaan berbahasa Indonesia dan satu label intent.
+Tim AE menyetujui format CSV dan penamaan label. Saya mencatat konfirmasinya pada 29 November 2026. Sesuai masukan AE, pertanyaan memakai sudut pandang pemilik dan pengelola kos. Satu baris berisi satu pertanyaan berbahasa Indonesia dan satu label intent.
 
 ## Format CSV
 

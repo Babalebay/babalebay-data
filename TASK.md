@@ -32,23 +32,23 @@ babalebay-data/
 │   ├── synthetic/                  # Data contoh sintetis, diberi label jelas
 │   └── intent/                     # Dataset train/val/test; privat secara default
 ├── notebooks/
-│   ├── 01_data_assessment.ipynb    # Bagus: inspeksi dan kualitas data
+│   ├── 01_data_assessment.ipynb    # Inspeksi dan kualitas data
 │   ├── 02_eda_payments.ipynb       # Gontom: EDA dan pertanyaan bisnis
 │   └── 03_kpi_validation.ipynb     # Gontom: uji hitungan KPI
 ├── src/
-│   ├── data_preparation.py         # Bagus: cleaning dan anonimisasi
-│   ├── intent_dataset.py           # Bagus: label, validasi, split anti-leakage
+│   ├── data_preparation.py         # Cleaning dan anonimisasi
+│   ├── intent_dataset.py           # Label, validasi, dan split tanpa kebocoran data
 │   └── payment_metrics.py          # Gontom: rumus 4 KPI dan filter
 ├── dashboard/
 │   └── streamlit_app.py            # Gontom: prototipe dashboard interaktif
 ├── integrations/
-│   ├── intent_schema.md            # Bagus -> AE: label dan format dataset
+│   ├── intent_schema.md            # Label dan format dataset untuk AE
 │   ├── dashboard_contract.md       # Gontom -> FS: definisi output metrik/filter
 │   └── sample_kpi_response.json    # Contoh respons dengan data sintetis
 ├── reports/
-│   ├── source_inventory.md         # Bagus: asal, izin, periode dataset
-│   ├── data_dictionary.md          # Bagus: definisi kolom
-│   ├── cleaning_log.md             # Bagus: temuan dan tindakan cleaning
+│   ├── source_inventory.md         # Asal, izin, dan periode dataset
+│   ├── data_dictionary.md          # Definisi kolom
+│   ├── cleaning_log.md             # Temuan dan tindakan cleaning
 │   ├── kpi_definitions.md          # Gontom: rumus dan edge case
 │   ├── validation_20_invoices.md   # Bersama: hasil uji manual, tanpa data pribadi
 │   └── insights_recommendations.md # Gontom: >=3 temuan dan rekomendasi
@@ -57,9 +57,9 @@ babalebay-data/
     └── test_payment_metrics.py     # Cek akurasi KPI dan filter
 ```
 
-**Pembagian:** Bagus memimpin `data/`, `src/data_preparation.py`, `src/intent_dataset.py`, notebook `01`, dan dokumentasi sumber/dataset. Gontom memimpin `src/payment_metrics.py`, notebook `02–03`, `dashboard/`, serta kontrak KPI dan laporan insight. Folder `tests/` dan validasi akhir direview bersama.
+Saya memimpin pekerjaan di `data/`, `src/data_preparation.py`, `src/intent_dataset.py`, notebook `01`, dan dokumentasi sumber serta dataset. Gontom memimpin `src/payment_metrics.py`, notebook `02–03`, `dashboard/`, serta kontrak KPI dan laporan insight. Kami meninjau folder `tests/` dan validasi akhir bersama.
 
-**Alur handoff:** Data owner (privat) → gathering/assessing/cleaning Bagus → dataset bersih → EDA, metrik, dan dashboard Gontom → spesifikasi/output teruji untuk FS. Dataset pertanyaan berlabel Bagus diserahkan ke AE melalui kanal privat yang disepakati, dengan label, skema, dan split yang jelas. Tidak perlu membuat API DS terpisah jika perhitungan dapat diintegrasikan langsung oleh Back-End FS.
+Saya mengumpulkan, memeriksa, dan membersihkan data privat dari pemilik kos. Gontom memakai dataset bersih untuk EDA, metrik, dan dashboard, lalu menyiapkan spesifikasi dan output teruji untuk FS. Saya menyiapkan dataset pertanyaan berlabel untuk diserahkan ke AE lewat kanal privat yang disepakati, lengkap dengan skema dan split. Tidak perlu membuat API DS terpisah jika perhitungan dapat diintegrasikan langsung oleh Back-End FS.
 
 **Aturan repository:**
 
@@ -72,7 +72,7 @@ babalebay-data/
 
 **Target:** Sumber data, kebutuhan bisnis, kamus data awal, aturan privasi, dan format dataset intent disepakati.
 
-**Bagus — Data Preparation & Intent Dataset**
+**Tugas saya — Data Preparation & Intent Dataset**
 
 - [x] Siapkan kerangka repository DS dan `.gitignore`; pastikan data asli tidak terunggah ke Git.
 - [x] Kumpulkan/inventarisasi pembukuan Kos Babalebay **2021–2025** (Excel/PDF) yang diizinkan owner; catat sumber, periode, kelengkapan, dan batas penggunaan.
@@ -96,7 +96,7 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 
 **Target:** Dataset pembayaran bersih dan dataset intent siap dipakai AE; analisis awal dapat direproduksi.
 
-**Bagus — Wrangling & Data Handoff**
+**Tugas saya — Wrangling & Data Handoff**
 
 - [x] Lakukan **assessing data**: tipe/format kolom, nilai kosong, duplikasi, tanggal dan nominal tidak konsisten, serta ketidaksesuaian status pembayaran. Lihat [notebook assessment](notebooks/01_data_assessment.ipynb).
 - [x] Lakukan **cleaning** sesuai temuan; dokumentasikan sebelum–sesudah dan alasan perubahan tanpa menghapus/mengubah data demi mengarahkan kesimpulan. Lihat [catatan cleaning](reports/cleaning_log.md).
@@ -118,7 +118,7 @@ Hasil cleaning 2021–2025 memuat 1.538 penerimaan. Sepuluh kasus terakhir dari 
 
 **Target:** Keempat KPI dan grafik dashboard terhubung ke data aplikasi serta dapat difilter.
 
-**Bagus — Quality Check & Dukungan Integrasi**
+**Tugas saya — Quality Check & Dukungan Integrasi**
 
 - [ ] Verifikasi ulang asal, anonimisasi, konsistensi skema, dan kualitas dataset yang diserahkan kepada AE/FS.
 - [ ] Bantu AE menindaklanjuti masalah label, kualitas, atau ketidakseimbangan data intent **tanpa mencampur set uji ke data latih**.
@@ -138,7 +138,7 @@ Hasil cleaning 2021–2025 memuat 1.538 penerimaan. Sepuluh kasus terakhir dari 
 
 **Target:** Akurasi dashboard terbukti, rekomendasi tersedia, dan dokumen DS siap dikumpulkan.
 
-**Bagus — Audit Data & Dokumentasi**
+**Tugas saya — Audit Data & Dokumentasi**
 
 - [ ] Finalisasi data dictionary, catatan sumber/izin, aturan anonimisasi, dan log pengolahan data.
 - [ ] Finalisasi dokumentasi dataset intent: lima label, distribusi kelas, cara pembuatan data sintetis (jika ada), skema, split train/validation/test, dan cara pemakaian oleh AE.
