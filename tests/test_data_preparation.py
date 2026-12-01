@@ -73,6 +73,52 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
         self.assertEqual(payments[0]["status_persetujuan"], "disetujui")
 
+    def test_reviewed_cross_month_receipts_are_applied_to_the_documented_bills(self):
+        cases = (
+            ("SRC-001/36", 62, "C13", date(2024, 11, 26), 700_000, 1_500_000, 5),
+            ("SRC-001/37", 62, "C13", date(2024, 12, 7), 1_000_000, 1_500_000, 7),
+            ("SRC-001/37", 66, "C17", date(2024, 12, 29), 1_300_000, 1_500_000, 29),
+            ("SRC-001/37", 83, "D6", date(2024, 12, 22), 1_350_000, 1_300_000, 19),
+            ("SRC-001/38", 66, "C17", date(2025, 1, 2), 200_000, 1_500_000, 29),
+            ("SRC-001/38", 83, "D6", date(2025, 1, 22), 1_250_000, 1_300_000, 19),
+        )
+        rows = []
+        for sheet, number, room, paid_on, debit, price, dd in cases:
+            row = receipt(number, paid_on, debit, sheet=sheet, period=paid_on.isoformat()[:7])
+            rows.append(dict(row, no=room, detail=f"Kamar Kos #{room}", price=price, dd=dd))
+        ledger = Ledger(rows, [], {}, {}, [JULY_TAB], {"c13", "c17", "d6"})
+        payments, review, _ = clean_ledger(ledger)
+
+        self.assertEqual([(p["kode_kamar"], p["periode_tagihan"], p["nominal_pembayaran"]) for p in payments], [
+            ("C13", "2024-12", 700_000), ("C13", "2024-12", 800_000),
+            ("C17", "2024-12", 1_300_000), ("D6", "2024-12", 1_300_000),
+            ("D6", "2025-01", 50_000), ("C17", "2024-12", 200_000), ("D6", "2025-01", 1_250_000),
+        ])
+        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertEqual(len({p["id_tagihan"] for p in payments}), 4)
+        self.assertEqual(sum(p["nominal_tagihan"] != "" for p in payments), 4)
+        self.assertEqual(payments[4]["tanggal_pembayaran"], "2024-12-22")
+        self.assertEqual(payments[4]["id_tagihan"], payments[6]["id_tagihan"])
+        self.assertEqual(payments[5]["tanggal_jatuh_tempo"], "2024-12-29")
+        self.assertIn("deposit_dipisahkan_berdasarkan_bukti_excel", {r["pemeriksaan"] for r in review})
+
+    def test_reviewed_qris_and_deposit_amounts_only_apply_to_listed_rows(self):
+        for sheet, number, unreviewed, period, extra, reason in (
+            ("SRC-001/42", 87, 88, "2025-05", 86, "kode_unik_qris_dipisahkan"),
+            ("SRC-001/39", 53, 55, "2025-02", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+        ):
+            with self.subTest(sheet=sheet, number=number):
+                row = receipt(number, f"15+20/{period[5:]}/{period[:4]}", 1_500_000 + extra, sheet=sheet, period=period)
+                row["price"] = 1_500_000
+                payments, review, _ = run_cleaning(row)
+                self.assertEqual(payments[0]["nominal_pembayaran"], 1_500_000)
+                self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+                self.assertIn(reason, {r["pemeriksaan"] for r in review})
+
+                payments, _, _ = run_cleaning(dict(row, row=unreviewed))
+                self.assertEqual(payments[0]["nominal_pembayaran"], 1_500_000 + extra)
+                self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+
     def test_grouped_debit_above_price_does_not_become_partial(self):
         payments, review, _ = run_cleaning(receipt(63, "3+5/08/2025", 600))
         self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")

@@ -104,7 +104,7 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
 - [ ] Serahkan `train.csv`, `validation.csv`, `test.csv`, dan [panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae) lewat kanal privat. Tunggu review AE atas isi, label, dan distribusi kelas. Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label).
 
-Hasil cleaning 2021–2025 memuat 1.538 penerimaan. Sepuluh kasus terakhir dari 24 debit gabungan sudah ditangani untuk analisis internal. Rincian keputusan dan asumsi ada di [cleaning log](reports/cleaning_log.md#asumsi-untuk-10-kasus-terakhir). Saat menyiapkan EDA dan KPI, cek [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber), terutama tagihan tanpa pembayaran dan cakupan Januari–November 2021.
+Lihat [hasil cleaning terbaru](reports/cleaning_log.md#hasil-pengolahan-ulang) untuk angka penerimaan 2021–2025. Sepuluh kasus terakhir dari 24 debit gabungan sudah ditangani untuk analisis internal. Rincian keputusan dan asumsi ada di [cleaning log](reports/cleaning_log.md#asumsi-untuk-10-kasus-terakhir). Saat menyiapkan EDA dan KPI, cek [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber), terutama tagihan tanpa pembayaran dan cakupan Januari–November 2021.
 
 **Gontom — EDA & Validasi Definisi Metrik**
 

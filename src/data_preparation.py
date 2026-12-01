@@ -44,6 +44,57 @@ OCCUPANT_CHANGES = {
         ),
     },
 }
+# Baris yang bukti QRIS atau depositnya lengkap di daftar cek 315 penerimaan.
+REVIEWED_QRIS_AMOUNTS = {
+    "SRC-001/41": (
+        (27, 41), (30, 71), (32, 91), (33, 101), (35, 121), (37, 141),
+        (40, 171), (41, 181), (57, 73), (59, 103), (60, 113), (61, 123),
+        (65, 163), (66, 173), (67, 183), (79, 24), (84, 74), (91, 144),
+    ),
+    "SRC-001/42": (
+        (57, 11), (59, 31), (60, 41), (63, 71), (66, 101), (68, 121),
+        (70, 141), (73, 171), (74, 181), (85, 23), (87, 86), (90, 73),
+        (92, 103), (93, 113), (94, 123), (96, 143), (98, 163), (99, 173),
+        (112, 24), (116, 64), (117, 74), (119, 94), (122, 124), (126, 164),
+    ),
+    "SRC-001/43": (
+        (57, 11), (60, 41), (63, 71), (66, 101), (68, 121), (70, 141),
+        (73, 171), (77, 211), (87, 86), (89, 63), (90, 73), (92, 103),
+        (116, 64), (126, 164),
+    ),
+    "SRC-001/45": (
+        (65, 11), (71, 71), (76, 121), (78, 141), (81, 171), (85, 211),
+        (95, 86), (97, 63), (123, 54), (127, 94), (134, 164),
+    ),
+    "SRC-002/2": (
+        (65, 11), (68, 41), (71, 71), (74, 101), (76, 121), (81, 171),
+        (95, 43), (97, 63),
+    ),
+    "SRC-002/3": (
+        (65, 11), (68, 41), (71, 71), (74, 101), (76, 121),
+    ),
+    "SRC-002/4": (
+        (65, 11), (66, 21), (67, 31), (68, 41), (71, 71), (76, 121),
+        (81, 171),
+    ),
+    "SRC-002/5": (
+        (67, 31), (71, 71), (76, 121), (81, 171), (95, 43),
+    ),
+    "SRC-002/6": (
+        (65, 11), (67, 31), (68, 41), (71, 71), (95, 43),
+    ),
+}
+REVIEWED_DEPOSIT_ROWS = {
+    "SRC-001/21": (65,),
+    "SRC-001/22": (34, 37, 52, 57),
+    "SRC-001/23": (34, 52),
+    "SRC-001/24": (35,),
+    "SRC-001/27": (39,),
+    "SRC-001/34": (51, 61),
+    "SRC-001/37": (37, 65),
+    "SRC-001/38": (63,),
+    "SRC-001/39": (52, 53, 54, 56, 57),
+}
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/27", "A", 64): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/30", "A", 32): (
@@ -102,6 +153,45 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 56): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
+    **{
+        (sheet, "A", row): (code_amount, "kode_unik_qris_dipisahkan")
+        for sheet, entries in REVIEWED_QRIS_AMOUNTS.items()
+        for row, code_amount in entries
+    },
+    **{
+        (sheet, "A", row): (200_000, "deposit_dipisahkan_berdasarkan_bukti_excel")
+        for sheet, rows in REVIEWED_DEPOSIT_ROWS.items()
+        for row in rows
+    },
+}
+CROSS_MONTH_RENT_ALLOCATIONS = {
+    # C13. J62 Desember merujuk DP November. R62–S62 mencatat deposit.
+    ("SRC-001/36", "A", 62): {
+        "room": "C13", "date": date(2024, 11, 26), "price": 1_500_000,
+        "parts": (("2024-12", 700_000, 7),),
+    },
+    ("SRC-001/37", "A", 62): {
+        "room": "C13", "date": date(2024, 12, 7), "price": 1_500_000, "deposit": 200_000,
+        "parts": (("2024-12", 800_000, 7),),
+    },
+    # C17. Kekurangan Desember di J66 dilunasi pada 2 Januari.
+    ("SRC-001/37", "A", 66): {
+        "room": "C17", "date": date(2024, 12, 29), "price": 1_500_000,
+        "parts": (("2024-12", 1_300_000, 29),),
+    },
+    ("SRC-001/38", "A", 66): {
+        "room": "C17", "date": date(2025, 1, 2), "price": 1_500_000,
+        "parts": (("2024-12", 200_000, 29),),
+    },
+    # D6. J83 membawa saldo lebih Rp50.000 dari penerimaan Desember ke tagihan Januari.
+    ("SRC-001/37", "A", 83): {
+        "room": "D6", "date": date(2024, 12, 22), "price": 1_300_000,
+        "parts": (("2024-12", 1_300_000, 19), ("2025-01", 50_000, 19)),
+    },
+    ("SRC-001/38", "A", 83): {
+        "room": "D6", "date": date(2025, 1, 22), "price": 1_300_000,
+        "parts": (("2025-01", 1_250_000, 19),),
+    },
 }
 CORE_FIELDS = ("no", "date", "detail", "price", "debit")
 CODE = re.compile(r"[a-z]+[0-9]+")
@@ -569,8 +659,9 @@ def clean_ledger(ledger):
         excel_deposit = location in EXCEL_DEPOSIT_ROWS
         occupant_change = OCCUPANT_CHANGES.get(location)
         adjustment = RENT_DEBIT_ADJUSTMENTS.get(location)
+        cross_month = CROSS_MONTH_RENT_ALLOCATIONS.get(location)
         if (price and debit and price > 0 and debit > 0 and price != debit
-                and not (confirmed_deposit or excel_deposit or occupant_change or adjustment)):
+                and not (confirmed_deposit or excel_deposit or occupant_change or adjustment or cross_month)):
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
             review.append(review_item(row, "cek_jatuh_tempo"))
@@ -662,6 +753,24 @@ def clean_ledger(ledger):
             "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
             if len(dates) > 1 else "",
         }
+        if cross_month:
+            parts = cross_month["parts"]
+            deposit = cross_month.get("deposit", 0)
+            if (code != cross_month["room"] or dates != (cross_month["date"],)
+                    or price != cross_month["price"] or debit != deposit + sum(rent for _, rent, _ in parts)):
+                sheet, block, number = location
+                raise ValueError(f"Alokasi sewa lintas bulan pada {sheet} {block}{number} perlu dicek ulang.")
+            review.append(review_item(row, "sewa_lintas_bulan_dialokasikan_berdasarkan_keterangan"))
+            if deposit:
+                review.append(review_item(row, "deposit_dipisahkan_berdasarkan_bukti_excel"))
+            for index, (billing_period, rent, due_day) in enumerate(parts):
+                allocated = dict(payment, nominal_pembayaran=rent)
+                bill_row = dict(row, dd=due_day)
+                if index:
+                    bill_row["bill_id_suffix"] = f"-{billing_period}"
+                payments.append(allocated)
+                bill_groups[bill_key(row, code, billing_period)].append((bill_row, allocated, dates))
+            continue
         if occupant_change:
             previous_payment = dict(payment, tanggal_pembayaran=dates[0].isoformat(),
                                     nominal_pembayaran=previous_rent, tanggal_pembayaran_gabungan="")
