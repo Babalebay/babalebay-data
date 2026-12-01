@@ -40,11 +40,12 @@ OCCUPANT_CHANGES = {
         "review_reasons": (
             "tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus",
             "refund_penghuni_lama_diasumsikan_sesuai_arahan_bagus",
-            "rincian_potongan_refund_belum_teridentifikasi",
+            "potongan_refund_dicatat_sesuai_asumsi_bagus",
         ),
     },
 }
 RENT_DEBIT_ADJUSTMENTS = {
+    ("SRC-001/27", "A", 64): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/30", "A", 32): (
         200_000,
         "deposit_dipisahkan_berdasarkan_tanggal_masuk",
@@ -61,18 +62,45 @@ RENT_DEBIT_ADJUSTMENTS = {
         "kredit_diasumsikan_pengulangan_refund_juni",
     ),
     ("SRC-001/33", "A", 57): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
+    ("SRC-001/34", "A", 57): (100_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/34", "A", 63): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
-    ("SRC-001/37", "A", 79): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
+    ("SRC-001/37", "A", 79): (
+        200_000,
+        "deposit_dipisahkan_berdasarkan_komentar_excel",
+        "catatan_k79_dicatat_di_luar_sewa_sesuai_asumsi_bagus",
+    ),
+    ("SRC-001/37", "A", 85): (
+        200_000,
+        "deposit_dipisahkan_sesuai_asumsi_bagus",
+        "refund_dan_potongan_diasumsikan_sesuai_arahan_bagus",
+    ),
     ("SRC-001/38", "A", 31): (200_000, "deposit_dipisahkan_berdasarkan_catatan_kas"),
+    ("SRC-001/38", "A", 41): (
+        200_000,
+        "deposit_dipisahkan_sesuai_asumsi_bagus",
+        "potongan_air_diperkirakan_dari_plan",
+    ),
     ("SRC-001/39", "A", 63): (
         200_000,
         "deposit_dipisahkan_berdasarkan_tanggal_masuk",
         "refund_c12_diasumsikan_sesuai_arahan_bagus",
-        "rincian_potongan_refund_belum_teridentifikasi",
+        "potongan_refund_dicatat_sesuai_asumsi_bagus",
+    ),
+    ("SRC-001/39", "A", 66): (
+        200_000,
+        "deposit_dipisahkan_sesuai_asumsi_bagus",
+        "potongan_air_aktual_tidak_tercatat",
+    ),
+    ("SRC-001/40", "A", 24): (
+        850_011,
+        "dp_dan_sisa_debit_dipisahkan_sesuai_asumsi_bagus",
+        "refund_dicatat_terpisah_berdasarkan_catatan_excel",
     ),
     ("SRC-001/40", "A", 26): (31, "kode_unik_qris_dipisahkan"),
+    ("SRC-001/41", "A", 24): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
+    ("SRC-001/41", "A", 56): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
 }
 CORE_FIELDS = ("no", "date", "detail", "price", "debit")

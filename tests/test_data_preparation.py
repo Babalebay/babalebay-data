@@ -86,6 +86,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["status_pembayaran"], "lunas")
         self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-12-25|2024-12-29")
         self.assertIn("deposit_dipisahkan_berdasarkan_komentar_excel", {r["pemeriksaan"] for r in review})
+        self.assertIn("catatan_k79_dicatat_di_luar_sewa_sesuai_asumsi_bagus", {r["pemeriksaan"] for r in review})
 
         payments, _, _ = run_cleaning(dict(row, row=80))
         self.assertEqual(payments[0]["nominal_pembayaran"], 200_500)
@@ -149,7 +150,7 @@ class PaymentMappingTest(unittest.TestCase):
         reasons = {r["pemeriksaan"] for r in review}
         self.assertIn("tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus", reasons)
         self.assertIn("refund_penghuni_lama_diasumsikan_sesuai_arahan_bagus", reasons)
-        self.assertIn("rincian_potongan_refund_belum_teridentifikasi", reasons)
+        self.assertIn("potongan_refund_dicatat_sesuai_asumsi_bagus", reasons)
 
     def test_april_room_change_matches_two_april_bills_with_their_own_due_dates(self):
         row = receipt(55, "01,29/04/2024", 2_800_000, sheet="SRC-001/29", period="2024-04")
@@ -256,8 +257,32 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-02-22|2025-02-25")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_tanggal_masuk",
-            "refund_c12_diasumsikan_sesuai_arahan_bagus", "rincian_potongan_refund_belum_teridentifikasi",
+            "refund_c12_diasumsikan_sesuai_arahan_bagus", "potongan_refund_dicatat_sesuai_asumsi_bagus",
         })
+
+    def test_reviewed_deposits_and_advances_are_excluded_from_rent(self):
+        cases = (
+            ("SRC-001/27", 64, "2024-02", 1_500_000, 1_300_000),
+            ("SRC-001/34", 57, "2024-09", 1_500_000, 1_400_000),
+            ("SRC-001/37", 85, "2024-12", 1_600_000, 1_400_000),
+            ("SRC-001/38", 41, "2025-01", 1_500_000, 1_300_000),
+            ("SRC-001/39", 66, "2025-02", 1_700_000, 1_500_000),
+            ("SRC-001/40", 24, "2025-03", 2_150_011, 1_300_000),
+            ("SRC-001/41", 24, "2025-04", 1_500_000, 1_300_000),
+            ("SRC-001/41", 56, "2025-04", 1_700_000, 1_500_000),
+        )
+        for sheet, number, period, debit, rent in cases:
+            with self.subTest(sheet=sheet, row=number):
+                paid_on = f"01+15/{period[5:]}/{period[:4]}"
+                row = receipt(number, paid_on, debit, sheet=sheet, period=period)
+                row["price"] = rent
+                payments, review, _ = run_cleaning(row)
+                payment, = payments
+                self.assertEqual(payment["nominal_pembayaran"], rent)
+                self.assertEqual(payment["nominal_tagihan"], rent)
+                self.assertEqual(payment["status_pembayaran"], "lunas")
+                self.assertEqual(payment["tanggal_pembayaran_gabungan"], f"{period}-01|{period}-15")
+                self.assertTrue(any("sesuai_asumsi_bagus" in item["pemeriksaan"] for item in review))
 
     def test_disagreement_between_dd_and_note_holds_due_date(self):
         row = receipt(63, date(2025, 8, 5), 500)
