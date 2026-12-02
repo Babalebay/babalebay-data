@@ -46,16 +46,16 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Baris penerimaan yang lolos | 1.493 | 1.539 |
 | Baris ditahan setelah pemilihan Juli | 337 | 294 |
 | Penerimaan tanpa kode kamar | 406 | 0 |
-| Baris dengan periode dan nominal tagihan terisi | 0 | 1.497 |
-| Baris dengan jatuh tempo terisi | 0 | 1.474 |
-| Baris berstatus `lunas` | 0 | 1.400 |
+| Baris dengan periode dan nominal tagihan terisi | 0 | 1.499 |
+| Baris dengan jatuh tempo terisi | 0 | 1.476 |
+| Baris berstatus `lunas` | 0 | 1.402 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 139 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 137 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.539 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 40 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. `April '24` baris 55 dan `Sept '24` baris 53 masing-masing masuk sebagai dua penerimaan karena nominal dan tanggal pembayarannya bisa dicocokkan. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 88 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 26 tagihan yang perlu cek `DD`, 100 baris penerimaan dengan selisih yang perlu diverifikasi, dan 39 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 88 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 26 tagihan yang perlu cek `DD`, 100 baris penerimaan dengan selisih yang perlu diverifikasi, dan 37 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -236,7 +236,7 @@ Porsi sewa pada delapan baris turun total Rp850 dan semuanya menjadi `lunas`. Ju
 
 Saya cocokkan kamar, rincian penghuni, `DD`, `Harga`, tanggal bayar, dan catatan di tab sekitar. Pada 44 baris, bukti mendukung tagihan bulan lembar dan tidak ada pencatatan pembayaran sewa yang sama di tab pembanding. Dari 44 baris itu, 40 dibayar sebelum bulan tagihan dan empat dibayar pada awal bulan berikutnya. Misalnya, A2 di `Aug'22` baris 25 dibayar pada 31 Juli untuk tagihan Agustus dengan `DD` tanggal 1. Tab Juli sudah mencatat pembayaran Juli pada tanggal 1.
 
-| Baris yang masih terbuka | Temuan |
+| Baris yang tertunda pada cek awal | Temuan |
 | --- | --- |
 | `Dec'21` A25 | Pembayaran 30 November. Tab bulanan November 2021 belum tersedia untuk membandingkan tagihan kamar. |
 | `Jan'22` A39 | Rincian penghuni berbeda di Desember, Januari, dan Februari. Tagihan Desember juga punya debit yang berbeda dari `Harga`. |
@@ -257,6 +257,19 @@ Setelah Rp200.000 dipisahkan sebagai deposit, penerimaan sewa D8 pada baris ini 
 Di `Mar '25` baris 45, debit A22 sebesar Rp1.300.221 melebihi `Harga` Rp1.300.000 sebesar Rp221. Metode bayar Maret tidak tercatat. Catatan `K33` di `Apr '25` menyebut penghuni pindah dari A22 ke A10. Sewa penghuni yang sama di A10 tercatat dibayar via QRIS pada April, Mei, dan Juni, masing-masing dengan selisih Rp101 dari harga yang sama. Saya pisahkan Rp221 karena selisihnya mengikuti kode kamar sebelum dan sesudah pindah. Sewa Maret menjadi Rp1.300.000 dengan status `lunas`.
 
 Sebanyak 15 kandidat tetap terbuka. Delapan baris mencatat BCA untuk sewa tanpa keterangan fungsi selisihnya. Tujuh baris lain belum punya metode bayar sewa yang bisa dipastikan. Di beberapa baris, QRIS hanya tercatat untuk air, atau selisihnya cocok dengan pembanding dari penghuni berbeda. Sel debit pada seluruh kandidat berisi angka tetap. Rujukan sel dan keputusan per baris ada di daftar cek privat.
+
+## Cek ulang enam periode tagihan
+
+Di `Feb'23`, pembayaran D3 Rp900.000 pada 28 Januari (baris 53) dan D10 Rp1.300.000 pada 31 Januari (baris 60) masing-masing sama dengan `Harga`. Keduanya punya `DD` tanggal 1, dengan penghuni dan nominal yang sama di tab Januari–April. D3 kembali tercatat membayar tanggal 1 pada April–Agustus. D10 juga beberapa kali tercatat membayar menjelang awal bulan. Saya masukkan kedua pembayaran ke tagihan Februari 2023, jatuh tempo 1 Februari.
+
+Tidak ditemukan pembayaran lain dengan tanggal dan nominal yang sama untuk kedua kamar. Tab Maret tidak mencatat tanggal bayar pada seluruh 34 baris kamar yang punya debit, termasuk D3 dan D10. Tanggal 31 Desember 2023 di `O26` dan `O33` pada tab Januari tetap perlu diperiksa tersendiri. Kedua tagihan Februari menjadi `lunas` dengan tanggal dan nominal pembayaran asli.
+
+| Baris yang masih terbuka | Temuan |
+| --- | --- |
+| `Dec'21` A25 | A2 punya pola bayar menjelang awal bulan di tab 2022, tetapi lembar pendukung November 2021 tidak memuat register sewa untuk mengecek pembayaran 30 November. |
+| `Jan'22` A39 | A15 berganti rincian penghuni di tab sekitar. Catatan Desember belum mengaitkan pembayaran 29 Desember dengan salah satu tagihan. |
+| `Nov'22` A29 | Desember mencatat perubahan jatuh tempo ke tanggal 1 dan Januari punya pembayaran pada 1 Januari. Pembayaran 1 Desember masih bisa merujuk November atau Desember. |
+| `Apr'23` A59 | D9 punya debit Rp1.400.000 pada 2 dan 31 Mei. Catatan pada tab Mei menyebut pembayaran April dan potongan di bulan Mei, sehingga kedua pencatatan belum bisa dipastikan terpisah. |
 
 ## Berkas kerja internal
 

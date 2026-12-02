@@ -76,6 +76,8 @@ class PaymentMappingTest(unittest.TestCase):
     def test_reviewed_sheet_period_preserves_the_original_payment_date(self):
         for sheet, period, number, paid_on, due in (
             ("SRC-001/9", "2022-08", 25, date(2022, 7, 31), date(2022, 8, 1)),
+            ("SRC-001/15", "2023-02", 53, date(2023, 1, 28), date(2023, 2, 1)),
+            ("SRC-001/15", "2023-02", 60, date(2023, 1, 31), date(2023, 2, 1)),
             ("SRC-002/2", "2025-08", 121, date(2025, 9, 1), date(2025, 8, 30)),
         ):
             with self.subTest(sheet=sheet, number=number):
