@@ -151,6 +151,23 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
         self.assertEqual(sum(r["pemeriksaan"] == "sewa_dibagi_berdasarkan_perpanjangan" for r in review), 2)
 
+    def test_october_a1_receipt_covers_extension_and_november_rent(self):
+        october = receipt(24, date(2022, 10, 30), 1_000_000, sheet="SRC-001/11", period="2022-10")
+        november = receipt(24, "closed - 30oct", 0, sheet="SRC-001/12", period="2022-11")
+        october.update(price=800_000, dd=30, note="extend 25 ~ 30")
+        november.update(price=800_000, dd=5, note="advance pembayaran di bulan october")
+
+        payments, _, _ = run_cleaning(october, november)
+
+        self.assertEqual([(p["periode_tagihan"], p["nominal_pembayaran"], p["nominal_tagihan"],
+                           p["tanggal_jatuh_tempo"], p["status_pembayaran"]) for p in payments], [
+            ("2022-11", 800_000, 800_000, "2022-11-05", "lunas"),
+            ("2022-10", 200_000, 200_000, "2022-10-30", "lunas"),
+        ])
+        self.assertEqual({p["sumber_lembar"] for p in payments}, {"SRC-001/11"})
+        self.assertEqual({p["tanggal_pembayaran"] for p in payments}, {"2022-10-30"})
+        self.assertEqual(len({p["id_tagihan"] for p in payments}), 2)
+
     def test_reviewed_rate_can_be_combined_with_a_deposit_adjustment(self):
         row = receipt(84, date(2024, 12, 15), 900_000, sheet="SRC-001/37", period="2024-12")
         row.update(price=1_400_000, dd=15, note="New 1/2 bulan sampai tgl 01 di Jan")

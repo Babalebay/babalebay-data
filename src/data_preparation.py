@@ -242,6 +242,14 @@ REVIEWED_RENT_PRICES = {
     ("SRC-002/3", "A", 132): (1_400_000, 700_000, "tarif_perpanjangan_berdasarkan_keterangan"),
 }
 REVIEWED_RENT_SPLITS = {
+    # J24 Oktober mencatat perpanjangan 25–30. J24 November mencatat pembayaran di muka.
+    ("SRC-001/11", "A", 24): {
+        "price": 800_000,
+        "parts": (
+            (date(2022, 10, 30), "2022-11", 800_000, 5),
+            (date(2022, 10, 30), "2022-10", 200_000, 30),
+        ),
+    },
     # J32 mencatat tambahan satu minggu. DATE hanya memuat satu tanggal.
     ("SRC-001/15", "A", 32): {
         "price": 800_000,

@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.542 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit D2 Oktober 2024](#cek-deposit-d2-oktober-2024).
+CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [alokasi perpanjangan A1 Oktober 2022](#alokasi-perpanjangan-a1-oktober-2022).
 
 ## Versi Juli 2025
 
@@ -43,19 +43,19 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 
 | Pemeriksaan | Sebelum | Sesudah |
 | --- | ---: | ---: |
-| Baris penerimaan yang lolos | 1.493 | 1.542 |
+| Baris penerimaan yang lolos | 1.493 | 1.543 |
 | Baris ditahan setelah pemilihan Juli | 337 | 293 |
 | Penerimaan tanpa kode kamar | 406 | 0 |
-| Baris dengan periode dan nominal tagihan terisi | 0 | 1.513 |
-| Baris dengan jatuh tempo terisi | 0 | 1.486 |
-| Baris berstatus `lunas` | 0 | 1.461 |
+| Baris dengan periode dan nominal tagihan terisi | 0 | 1.514 |
+| Baris dengan jatuh tempo terisi | 0 | 1.487 |
+| Baris berstatus `lunas` | 0 | 1.463 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 81 |
-| Baris dengan pembayaran `disetujui` | 0 | 1.542 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 80 |
+| Baris dengan pembayaran `disetujui` | 0 | 1.543 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 39 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Tiga baris bisa dibagi berdasarkan tanggal dan nominalnya, yaitu `April '24` baris 55, `May '24` baris 52, dan `Sept '24` baris 53. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 56 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 55 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -408,6 +408,14 @@ Di `Oct '24` baris 52, rumus `G52` menjumlahkan Rp500.000 dan Rp1.100.000. Selis
 `B52` tertulis `26 + 3/09/2024`. `J52` menyebut 26 September dan 3 Oktober, sementara komentar `X52` menuliskan tanggal deposit 3 September. Tanggal masuk 3 Oktober cocok dengan riwayat kamar. Tanggal pembayaran yang berselisih dan pembagian nominal per tanggal masih perlu dipastikan. CSV menyimpan tanggal gabungan sesuai `B52`, dan nominalnya dihitung sekali untuk tagihan Oktober.
 
 Setelah deposit dipisahkan, sewa D2 Oktober turun dari Rp1.600.000 menjadi Rp1.400.000 dan statusnya `lunas`. Total sewa menjadi Rp1.838.813.408. Masih ada 13 kasus dengan selisih Rp200.000 yang terbuka, dari total 81 baris `tidak_diketahui`.
+
+### Alokasi perpanjangan A1 Oktober 2022
+
+Di `Oct'22` baris 24, `J24` mencatat perpanjangan 25–30 Oktober dan rumus `G24` menjumlahkan Rp200.000, Rp300.000, dan Rp500.000. Penghuni yang sama di `Nov'22` baris 24 punya `Harga` Rp800.000 dan `DEBIT` nol. `J24` November mencatat pembayaran di muka pada Oktober, dengan tanggal 30 Oktober di `B24`. Desember mencatat pembayaran Rp800.000 tersendiri untuk penghuni tersebut.
+
+Saya alokasikan Rp200.000 untuk perpanjangan Oktober dan Rp800.000 dari dua komponen lain di rumus untuk sewa November. Kedua tagihan berstatus `lunas` dengan tanggal bayar 30 Oktober 2022. Jatuh tempo perpanjangan 30 Oktober dan jatuh tempo sewa November 5 November mengikuti `DD` di masing-masing tab.
+
+Satu debit sumber Rp1.000.000 sekarang tercatat sebagai dua alokasi dengan total yang sama. Total penerimaan sewa seluruh CSV tetap Rp1.838.813.408. Masih ada 12 kasus dengan selisih Rp200.000 yang terbuka, dari total 80 baris `tidak_diketahui`.
 
 ## Berkas kerja internal
 
