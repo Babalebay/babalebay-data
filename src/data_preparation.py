@@ -46,10 +46,10 @@ OCCUPANT_CHANGES = {
 }
 # Baris dengan alokasi yang didukung bukti Excel di daftar cek 315 penerimaan.
 REVIEWED_QRIS_AMOUNTS = {
-    # Metode sewa tercatat pada tab pembanding untuk penghuni dan nominal yang sama.
+    # Metode sewa dicek per penghuni. Baris 45 mengikuti perubahan kode dari A22 ke A10.
     "SRC-001/40": (
-        (30, 71), (35, 121), (44, 211), (57, 73), (59, 103), (67, 183),
-        (79, 24), (83, 64),
+        (30, 71), (35, 121), (44, 211), (45, 221), (57, 73), (59, 103),
+        (67, 183), (79, 24), (83, 64),
     ),
     "SRC-001/41": (
         (27, 41), (30, 71), (32, 91), (33, 101), (35, 121), (37, 141),
