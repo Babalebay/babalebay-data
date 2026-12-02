@@ -188,6 +188,7 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-001/42", 87, 88, "2025-05", 86, "kode_unik_qris_dipisahkan"),
             ("SRC-001/15", 29, 30, "2023-02", 200_000, "dp_batal_dipisahkan_berdasarkan_keterangan"),
             ("SRC-001/25", 35, 36, "2023-12", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-001/32", 34, 35, "2024-07", 200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
             ("SRC-001/39", 53, 55, "2025-02", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-001/42", 118, 120, "2025-05", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/3", 100, 92, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),

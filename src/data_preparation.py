@@ -128,6 +128,7 @@ RENT_DEBIT_ADJUSTMENTS = {
         "deposit_dipisahkan_berdasarkan_komentar_excel",
         "refund_dicatat_terpisah_berdasarkan_catatan_excel",
     ),
+    ("SRC-001/32", "A", 34): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     ("SRC-001/32", "A", 52): (
         200_000,
         "deposit_dipisahkan_berdasarkan_komentar_excel",
