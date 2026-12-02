@@ -229,9 +229,13 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-001/39", 53, 55, "2025-02", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-001/40", 60, 61, "2025-03", 200_000, "refund_dicatat_terpisah_berdasarkan_catatan_excel"),
             ("SRC-001/42", 118, 120, "2025-05", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-001/45", 104, 105, "2025-07", 314, "kode_unik_qris_dipisahkan"),
+            ("SRC-002/3", 81, 82, "2025-09", 71, "kode_unik_qris_dipisahkan"),
             ("SRC-002/3", 92, 93, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/3", 100, 93, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-002/4", 95, 94, "2025-10", 86, "kode_unik_qris_dipisahkan"),
             ("SRC-002/4", 134, 128, "2025-10", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-002/6", 81, 82, "2025-12", 71, "kode_unik_qris_dipisahkan"),
         ):
             with self.subTest(sheet=sheet, number=number):
                 row = receipt(number, f"15+20/{period[5:]}/{period[:4]}", 1_500_000 + extra, sheet=sheet, period=period)

@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.544 baris dari 1.537 baris sumber**. Lihat [cek periode untuk 16 baris yang debitnya sama dengan Harga](#cek-periode-untuk-16-baris-yang-debitnya-sama-dengan-harga) untuk angka yang dipakai di dashboard.
+CSV terbaru memuat **1.544 baris dari 1.537 baris sumber**. Lihat [cek ulang 34 debit di atas Harga](#cek-ulang-34-debit-di-atas-harga) untuk angka yang dipakai di dashboard.
 
 ## Versi Juli 2025
 
@@ -540,7 +540,21 @@ Dua pembayaran bisa dihubungkan ke periode tagihan. Saya cek kamar, rincian peng
 | `Dec '23` A34, A54 | Tanggal bayar tertulis Desember 2024. Tab sekitar mendukung pola bulanan, tetapi belum memberi bukti tanggal untuk kedua debit ini. |
 | `Jun '24` A44, A55 dan `Aug '24` A55 | Tanggal di baris Juni jatuh pada Juli. Tab Juli juga mencatat A21 dan D5. Untuk D5, debit pada baris Agustus jatuh pada salah satu tanggal pembayaran gabungan di tab Juli. |
 
-Alokasi sewa naik Rp2.600.000 menjadi **Rp1.759.000.000**. Kedua alokasi berstatus `lunas` dan tanggal bayar tetap mengikuti Excel. Jumlah baris hasil 1.544, dengan 1.483 baris `teralokasi` dan 61 baris `perlu_verifikasi`. Dari 61 baris itu, 14 punya debit sama dengan `Harga` dan 47 punya selisih.
+Alokasi sewa naik Rp2.600.000 menjadi **Rp1.759.000.000**. Kedua alokasi berstatus `lunas` dan tanggal bayar tetap mengikuti Excel. Pada tahap ini jumlah baris hasil 1.544, dengan 1.483 baris `teralokasi` dan 61 baris `perlu_verifikasi`. Dari 61 baris itu, 14 punya debit sama dengan `Harga` dan 47 punya selisih.
+
+## Cek ulang 34 debit di atas Harga
+
+Saya hitung `DEBIT − Harga` lalu cek rumus `G`, metode bayar kamar, `AIR`, catatan DP, denda, dan pengeluaran refund di tab sekitar. Empat debit yang metode bayar sewanya tercatat QRIS punya pembanding yang cocok.
+
+| Baris | Selisih yang dipisahkan | Pembanding | Alokasi sewa |
+| --- | ---: | --- | ---: |
+| `Jul '25 (2)` A104 · C14 | Rp314 | `I104` mencatat QRIS untuk sewa. Pada penghuni yang sama di `Aug '25`, `N104–O104` menunjukkan tambahan Rp314 pada pembayaran air lewat QRIS. Debit Juli memakai nominal Rp1.500.314 dan pembayaran air Juli tercatat Rp17.643. | Rp1.500.000 |
+| `Sept'25` A81 dan `dec'25` A81 · A17 | Rp71 per baris | Kedua bulan memakai QRIS untuk sewa penghuni yang sama dengan selisih Rp71 persis. Nominal air tercatat terpisah. Pada Oktober dan November metode sewanya sama dengan selisih Rp171. | Rp1.200.000 per baris |
+| `oct'25 new` A95 · C4 | Rp86 | `I95` mencatat QRIS. Untuk penghuni yang sama, `Jul '25 (2) G95` berisi `500043+1000043`, dengan total dan selisih yang sama. Air Oktober tercatat tersendiri di `O95–P95`. | Rp1.500.000 |
+
+Total kode unik yang dipisahkan Rp542. Empat pembayaran menjadi `lunas` dengan debit asli, tanggal, dan ID tagihan dari hasil sebelumnya. Alokasi sewa bertambah Rp5.400.000 menjadi **Rp1.764.400.000** pada 1.487 baris. Juli tetap memakai satu versi sumber dan keempat tagihan masing-masing punya satu alokasi.
+
+Sebanyak 30 dari 34 baris masih terbuka. Untuk 17 selisih di bawah Rp1.000, metode bayar sewa, pembanding kode, atau periode tagihannya belum cukup jelas. Misalnya, `Apr '25` A89 mencatat BCA untuk sewa dan QRIS untuk air. Untuk 13 selisih lainnya, catatan belum cukup untuk memisahkan kelebihannya. Contohnya, air di `Apr '25` A82 tercatat Rp11.054 pada 2 April, sedangkan selisih debit sewa tanggal 8 April Rp6.554. Catatan DP Rp500.000 di `Aug '25` A134 juga berbeda dari selisih Rp300.000. `Sept'25` A131 dan `nov'25` A130 masing-masing memuat dua bagian debit saat penghuni berganti, dengan satu tanggal bayar per baris. Denda Rp280.000 pada D13 di Agustus merujuk pembayaran Agustus. Secara keseluruhan, CSV masih memuat 57 baris `perlu_verifikasi`.
 
 ## Berkas kerja internal
 
