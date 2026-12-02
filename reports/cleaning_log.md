@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit dan refund C1 September 2025](#cek-deposit-dan-refund-c1-september-2025).
+CSV terbaru memuat **1.543 baris dari 1.537 baris sumber**. Lihat [pemisahan debit asli dan alokasi sewa](#pemisahan-debit-asli-dan-alokasi-sewa) untuk angka yang dipakai di dashboard.
 
 ## Versi Juli 2025
 
@@ -479,7 +479,21 @@ Komentar `E31` di riwayat kamar (`SRC-002/22`) menyebut penghuni lama keluar 17 
 
 Refund C1 Rp145.000 tercatat pada 2 Oktober di `oct'25 new` baris 168, bersama refund beberapa kamar dengan rujukan transfer yang sama. Nominal tersebut dicatat terpisah dari penerimaan sewa di daftar cek privat. Keterangan `Dep. 200` pada rincian C1 muncul di tab Agustus, September, dan Oktober.
 
-Pembayaran menjelang tanggal masuk dan debit Oktober sebesar `Harga` Rp1.500.000 mendukung alokasi selisih September Rp200.000 sebagai deposit awal. Setelah proses ulang, sewa C1 September tercatat Rp1.500.000 dan berstatus `lunas`, dengan tanggal bayar 27 September. Total penerimaan sewa menjadi Rp1.837.213.408. Masih ada empat kasus dengan selisih Rp200.000 yang terbuka, dari total 72 baris `tidak_diketahui`.
+Pembayaran menjelang tanggal masuk dan debit Oktober sebesar `Harga` Rp1.500.000 mendukung alokasi selisih September Rp200.000 sebagai deposit awal. Setelah proses ulang, sewa C1 September tercatat Rp1.500.000 dan berstatus `lunas`, dengan tanggal bayar 27 September. Total kolom `nominal_pembayaran` pada tahap ini Rp1.837.213.408. Masih ada empat kasus dengan selisih Rp200.000 yang terbuka, dari total 72 baris `tidak_diketahui`.
+
+## Pemisahan debit asli dan alokasi sewa
+
+Kolom `nominal_pembayaran` diganti karena masih menjumlahkan bagian sewa yang sudah cocok dan nominal yang belum selesai dicek. Hasil pengolahan ulang 2021–2025 memisahkan nilainya sebagai berikut.
+
+| Pemeriksaan | Hasil |
+| --- | ---: |
+| Jumlah kolom `nominal_pembayaran` sebelum dipisah | Rp1.837.213.408 |
+| Jumlah `nominal_debit_asli` dari 1.537 baris sumber yang lolos | Rp1.855.574.177 |
+| Jumlah `nominal_alokasi_sewa` pada 1.471 baris `teralokasi` | Rp1.745.400.000 |
+| Debit asli dari 72 baris `perlu_verifikasi` dengan alokasi sewa kosong | Rp91.813.408 |
+| Bagian debit dari sumber yang sudah dialokasikan dan dikeluarkan dari sewa sesuai keputusan cleaning | Rp18.360.769 |
+
+Debit asli dicocokkan kembali ke Excel. Enam debit sumber menghasilkan lebih dari satu baris pembayaran. Nilai debit ditulis sekali per baris sumber agar penjumlahannya aman. Nominal sewa pada baris yang sudah cocok, nominal dan ID tagihan, tanggal, status pembayaran, serta daftar cek privat sama dengan hasil sebelumnya. Untuk dashboard penerimaan sewa, pakai `nominal_alokasi_sewa`. Rincian pemakaian ada di [kamus data](data_dictionary.md).
 
 ## Berkas kerja internal
 

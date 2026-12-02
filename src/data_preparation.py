@@ -661,7 +661,8 @@ def review_item(row, reason, other=None):
 
 PAYMENT_FIELDS = (
     "sumber_lembar", "kolom_awal_blok", "baris", "periode_lembar", "kode_kamar",
-    "tanggal_pembayaran", "nominal_pembayaran", "periode_tagihan", "nominal_tagihan",
+    "tanggal_pembayaran", "nominal_debit_asli", "nominal_alokasi_sewa", "status_alokasi_sewa",
+    "periode_tagihan", "nominal_tagihan",
     "tanggal_jatuh_tempo", "status_pembayaran", "status_persetujuan",
     "id_tagihan", "tanggal_pembayaran_gabungan",
 )
@@ -725,7 +726,7 @@ def assign_bills(groups, unresolved, review):
             review.extend(review_item(row, "tagihan_belum_bisa_dicocokkan") for row in rows)
             continue
         price = next(iter(prices))
-        total = sum(payment["nominal_pembayaran"] for _, payment, _ in entries)
+        total = sum(payment["nominal_alokasi_sewa"] for _, payment, _ in entries)
         status = "tidak_diketahui"
         if total == price:
             status = "lunas"
@@ -836,6 +837,7 @@ def clean_ledger(ledger):
             stats["baris_ditahan"] += 1
             continue
 
+        original_debit = int(debit)
         if row["row"] in REVIEWED_SHEET_BILL_ROWS.get(location[:2], ()):
             due = bill_due_date(row["period"], row)
             if (not code or price is None or debit != price or len(dates) != 1 or due is None
@@ -912,7 +914,7 @@ def clean_ledger(ledger):
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
             "tanggal_pembayaran": dates[0].isoformat() if len(dates) == 1 else "",
-            "nominal_pembayaran": int(debit),
+            "nominal_debit_asli": original_debit, "nominal_alokasi_sewa": int(debit),
             "periode_tagihan": "", "nominal_tagihan": "", "tanggal_jatuh_tempo": "",
             "status_pembayaran": "tidak_diketahui", "status_persetujuan": "disetujui",
             "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
@@ -928,7 +930,7 @@ def clean_ledger(ledger):
             review.append(review_item(row, "sewa_dibagi_berdasarkan_perpanjangan"))
             for index, (paid_on, billing_period, rent, due_day) in enumerate(parts):
                 allocated = dict(payment, tanggal_pembayaran=paid_on.isoformat(),
-                                 nominal_pembayaran=rent, tanggal_pembayaran_gabungan="")
+                                 nominal_alokasi_sewa=rent, tanggal_pembayaran_gabungan="")
                 bill_row = dict(row, price=rent, dd=due_day)
                 key = bill_key(row, code, billing_period)
                 if index:
@@ -948,7 +950,7 @@ def clean_ledger(ledger):
             if deposit:
                 review.append(review_item(row, "deposit_dipisahkan_berdasarkan_bukti_excel"))
             for index, (billing_period, rent, due_day) in enumerate(parts):
-                allocated = dict(payment, nominal_pembayaran=rent)
+                allocated = dict(payment, nominal_alokasi_sewa=rent)
                 bill_row = dict(row, dd=due_day)
                 if index:
                     bill_row["bill_id_suffix"] = f"-{billing_period}"
@@ -957,7 +959,7 @@ def clean_ledger(ledger):
             continue
         if occupant_change:
             previous_payment = dict(payment, tanggal_pembayaran=dates[0].isoformat(),
-                                    nominal_pembayaran=previous_rent, tanggal_pembayaran_gabungan="")
+                                    nominal_alokasi_sewa=previous_rent, tanggal_pembayaran_gabungan="")
             previous_bill = dict(row, price=previous_rent,
                                  dd=occupant_change["previous_dd"], bill_id_suffix="-lama")
             previous_key = (*bill_key(row, code, period), "penghuni_lama")
@@ -973,6 +975,17 @@ def clean_ledger(ledger):
             unresolved_bills.add(bill_key(row, code, row["period"]))
             review.append(review_item(row, "periode_tagihan_belum_pasti"))
     assign_bills(bill_groups, unresolved_bills, review)
+    exported_sources = set()
+    for payment in payments:
+        source = payment["sumber_lembar"], payment["kolom_awal_blok"], payment["baris"]
+        if source in exported_sources:
+            payment["nominal_debit_asli"] = ""
+        exported_sources.add(source)
+        if payment["status_pembayaran"] == "tidak_diketahui":
+            payment["nominal_alokasi_sewa"] = ""
+            payment["status_alokasi_sewa"] = "perlu_verifikasi"
+        else:
+            payment["status_alokasi_sewa"] = "teralokasi"
     return payments, review, stats
 
 
