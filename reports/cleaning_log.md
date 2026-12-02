@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit dan refund D11 Oktober 2024](#cek-deposit-dan-refund-d11-oktober-2024).
+CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit D15 Oktober 2024](#cek-deposit-d15-oktober-2024).
 
 ## Versi Juli 2025
 
@@ -48,14 +48,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Penerimaan tanpa kode kamar | 406 | 0 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.514 |
 | Baris dengan jatuh tempo terisi | 0 | 1.487 |
-| Baris berstatus `lunas` | 0 | 1.466 |
+| Baris berstatus `lunas` | 0 | 1.467 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 77 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 76 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.543 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 39 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Tiga baris bisa dibagi berdasarkan tanggal dan nominalnya, yaitu `April '24` baris 55, `May '24` baris 52, dan `Sept '24` baris 53. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 52 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 51 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -440,6 +440,14 @@ Komentar deposit Rp200.000 bertanggal 6 September di `V61` muncul kembali di `V6
 Rincian penghuni pada pembayaran 12 Oktober berbeda dari September dan sama dengan `C88` November. Pada November, penghuni tersebut membayar Rp1.400.000 pada 12 November, sesuai `Harga`. Saya pisahkan selisih Rp200.000 di debit Oktober sebagai deposit awal penghuni pengganti berdasarkan pergantian penghuni, refund, dan pola pembayaran November.
 
 Setelah proses ulang, sewa Oktober tercatat Rp1.400.000 dan berstatus `lunas`. Total penerimaan sewa menjadi Rp1.838.213.408. Masih ada sembilan kasus dengan selisih Rp200.000 yang terbuka, dari total 77 baris `tidak_diketahui`.
+
+### Cek deposit D15 Oktober 2024
+
+`J65` di `Oct '24` mencatat penghuni September pindah ke A4 pada 10 Oktober. Rinciannya cocok dengan `C27` A4, dan pembayaran A4 pada 28 Oktober tercatat Rp1.300.000 sesuai `Harga`. Penghuni pengganti D15 pertama kali tercatat membayar pada 12 Oktober, tepat pada `DD`, dengan debit Rp1.600.000. Pada 12 November, penghuni yang sama membayar Rp1.400.000 sesuai `Harga` di baris 92.
+
+Entri Rp200.000 di `R65–S65` sudah tercatat pada September dan muncul ulang di November. Saya gunakan pergantian penghuni dan pola pembayaran untuk mengalokasikan selisih Rp200.000 pada debit 12 Oktober sebagai deposit awal penghuni pengganti.
+
+Setelah proses ulang, sewa Oktober Rp1.400.000 berstatus `lunas`. Total penerimaan sewa menjadi Rp1.838.013.408. Masih ada delapan kasus dengan selisih Rp200.000 yang terbuka, dari total 76 baris `tidak_diketahui`.
 
 ## Berkas kerja internal
 
