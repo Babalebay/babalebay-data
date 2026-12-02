@@ -138,6 +138,11 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/34", "A", 57): (100_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/34", "A", 63): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     D2_OCTOBER_2024_ROW: (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
+    ("SRC-001/35", "A", 61): (
+        200_000,
+        "deposit_dipisahkan_berdasarkan_bukti_excel",
+        "refund_dicatat_terpisah_berdasarkan_catatan_excel",
+    ),
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/37", "A", 79): (
         200_000,
