@@ -305,6 +305,14 @@ Selisih penerimaan sewa Rp4.200.257 terdiri dari deposit Rp4.100.000, sewa kasur
 
 Hasil perbandingan CSV mencakup 40 baris sumber yang berubah. Setiap debit di kelompok ini cocok dengan jumlah alokasi sewa dan komponen yang dipisahkan. Tidak ada pembayaran dari baris sumber lain dengan kamar dan tanggal bayar yang sama di CSV. Sebanyak 78 baris tetap butuh bukti tambahan dan 19 kandidat tinjauan sebelumnya juga tetap terbuka.
 
+## Klarifikasi pemilik tentang pelunasan dan komponen debit
+
+Menurut keterangan pemilik yang diteruskan pada 2 Desember 2026, semua tagihan dalam pembukuan sudah lunas. Sebagian pembayaran lewat jatuh tempo dan dikenai denda sesuai jumlah hari keterlambatan. Debit yang melebihi `Harga` bisa mencakup denda, deposit awal Rp200.000, atau biaya air sesuai pemakaian meter dan tarif per m³.
+
+Di `SRC-002` tab `Sept'25` baris 95, `Harga` Rp1.500.000 dan debit Rp1.800.000. `J95` menyebut denda Rp300.000, tepat sebesar selisihnya. Untuk kasus lain, cocokkan nominal tambahan dengan catatan denda, riwayat masuk penghuni, atau bagian `AIR` sebelum memisahkannya dari sewa.
+
+Keterangan pemilik dicatat untuk keseluruhan pembukuan. Status `tidak_diketahui` pada 97 baris di CSV masih menandai alokasi atau pencocokan tagihan yang terbuka. Nominal denda per baris tetap mengikuti bukti Excel, termasuk aturan denda yang berlaku jika nominalnya perlu dihitung. Aturan pencocokan ada di [kamus data](data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
