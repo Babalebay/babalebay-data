@@ -118,9 +118,14 @@ REVIEWED_DEPOSIT_ROWS = {
     "SRC-002/6": (101, 121, 129),
 }
 RENT_DEBIT_ADJUSTMENTS = {
+    ("SRC-001/8", "A", 26): (295_000, "biaya_pindah_jatuh_tempo_dipisahkan"),
     ("SRC-001/11", "A", 38): (100_000, "sewa_kasur_dipisahkan_berdasarkan_keterangan"),
     ("SRC-001/15", "A", 29): (200_000, "dp_batal_dipisahkan_berdasarkan_keterangan"),
+    ("SRC-001/19", "A", 37): (300_000, "biaya_pindah_jatuh_tempo_dipisahkan"),
+    ("SRC-001/20", "A", 37): (300_000, "biaya_pindah_jatuh_tempo_dipisahkan"),
     ("SRC-001/27", "A", 64): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
+    ("SRC-001/28", "A", 26): (100_000, "cicilan_deposit_dipisahkan_berdasarkan_riwayat"),
+    ("SRC-001/28", "A", 59): (100_000, "cicilan_deposit_dipisahkan_berdasarkan_riwayat"),
     ("SRC-001/30", "A", 32): (
         200_000,
         "deposit_dipisahkan_berdasarkan_tanggal_masuk",
@@ -138,6 +143,7 @@ RENT_DEBIT_ADJUSTMENTS = {
         "kredit_diasumsikan_pengulangan_refund_juni",
     ),
     ("SRC-001/33", "A", 57): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
+    ("SRC-001/33", "A", 65): (260_000, "biaya_pindah_jatuh_tempo_dipisahkan"),
     ("SRC-001/34", "A", 57): (100_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/34", "A", 63): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     D2_OCTOBER_2024_ROW: (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
@@ -197,6 +203,7 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/45", "A", 130): (100_000, "setoran_deposit_dipisahkan_berdasarkan_keterangan"),
     REVIEWED_LATE_FEE_ROW: (300_000, "denda_dipisahkan_berdasarkan_keterangan"),
     REVIEWED_C11_DEPOSIT_ROW: (200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+    ("SRC-002/5", "A", 84): (200_000, "deposit_dipisahkan_berdasarkan_pergantian_penghuni"),
     **{
         (sheet, "A", row): (code_amount, "kode_unik_qris_dipisahkan")
         for sheet, entries in REVIEWED_QRIS_AMOUNTS.items()
@@ -252,6 +259,7 @@ REVIEWED_RENT_PRICES = {
     ("SRC-001/2", "A", 35): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
     ("SRC-001/8", "A", 37): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
     ("SRC-001/9", "A", 37): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/17", "A", 35): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
     ("SRC-001/30", "A", 63): (1_300_000, 500_000, "tarif_perpanjangan_berdasarkan_keterangan"),
     ("SRC-001/36", "A", 84): (1_400_000, 400_000, "tarif_perpanjangan_berdasarkan_keterangan"),
     ("SRC-001/37", "A", 84): (1_400_000, 700_000, "tarif_setengah_bulan_berdasarkan_keterangan"),
@@ -278,6 +286,14 @@ REVIEWED_RENT_SPLITS = {
             (date(2023, 2, 21), "2023-02", 200_000, None),
         ),
     },
+    # J33 mencatat pembayaran 1,5 bulan saat pindah jatuh tempo. Porsi setengah bulan adalah sewa.
+    ("SRC-001/19", "A", 33): {
+        "price": 1_200_000,
+        "parts": (
+            (date(2023, 6, 12), "2023-06", 1_200_000, 25),
+            (date(2023, 6, 12), "2023-06", 600_000, None),
+        ),
+    },
     # J52 mencatat dua perpanjangan, masing-masing sampai 31 Mei dan 10 Juni.
     ("SRC-001/30", "A", 52): {
         "price": 1_300_000,
@@ -290,8 +306,15 @@ REVIEWED_RENT_SPLITS = {
 # Periode lembar didukung catatan meski tanggal, DD, atau nominalnya butuh penyesuaian.
 REVIEWED_BILL_PERIOD_ROWS = {
     ("SRC-001/18", "A", 60), ("SRC-001/22", "A", 38), ("SRC-001/23", "A", 27),
+    ("SRC-001/20", "A", 37),
     ("SRC-001/34", "A", 34), ("SRC-001/38", "A", 37), ("SRC-001/39", "A", 61),
     ("SRC-001/41", "A", 87), D2_OCTOBER_2024_ROW,
+}
+# J mencatat perubahan DD. Untuk Juli 2023, DD baru jatuh di bulan berikutnya.
+REVIEWED_DUE_DATES = {
+    ("SRC-001/8", "A", 26): (25, "ganti jatuh tempo tgl 15→25", date(2022, 7, 25)),
+    ("SRC-001/20", "A", 37): (4, "lebih 300rb, dimundurin jth tempo 7hr sblmnya tgl 28", date(2023, 8, 4)),
+    ("SRC-001/33", "A", 65): (22, "move to 22 to 28", date(2024, 8, 28)),
 }
 # Bukti dari DD, riwayat kamar, dan dua tab sekitar dicatat di daftar cek privat.
 REVIEWED_SHEET_BILL_ROWS = {
@@ -692,6 +715,13 @@ def bill_period(row, dates):
 
 def bill_due_date(period, row):
     dd = row["dd"]
+    note = str(norm(row["note"]) or "")
+    location = row["sheet"], row["block"], row["row"]
+    if location in REVIEWED_DUE_DATES:
+        original_dd, original_note, due = REVIEWED_DUE_DATES[location]
+        if (dd, note, period) != (original_dd, original_note, row["period"]):
+            raise ValueError(f"Perubahan jatuh tempo pada {location[0]} {location[1]}{location[2]} perlu dicek ulang.")
+        return due
     numeric = amount(dd)
     if isinstance(dd, str) and re.fullmatch(r"\d{1,2}", dd.strip()):
         numeric = Decimal(dd.strip())
@@ -702,7 +732,6 @@ def bill_due_date(period, row):
         due = date(year, month, int(numeric))
     except ValueError:
         return None
-    note = str(norm(row["note"]) or "")
     if "jatuh tempo" in note:
         numbers = re.findall(r"\d+", note.split("jatuh tempo", 1)[1])
         if numbers and {int(item) for item in numbers} != {due.day}:

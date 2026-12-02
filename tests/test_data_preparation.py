@@ -526,6 +526,31 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["tanggal_jatuh_tempo"], "")
         self.assertIn("dd_perlu_verifikasi", {entry["pemeriksaan"] for entry in review})
 
+    def test_due_date_change_keeps_original_debit_and_uses_agreed_date(self):
+        row = receipt(37, date(2023, 8, 1), 1_500_000, sheet="SRC-001/20", period="2023-07")
+        row.update(price=1_200_000, dd=4, note="lebih 300rb, dimundurin jth tempo 7hr sblmnya tgl 28")
+        payments, review, _ = run_cleaning(row)
+
+        payment, = payments
+        self.assertEqual(payment["nominal_debit_asli"], 1_500_000)
+        self.assertEqual(payment["nominal_alokasi_sewa"], 1_200_000)
+        self.assertEqual(payment["periode_tagihan"], "2023-07")
+        self.assertEqual(payment["tanggal_jatuh_tempo"], "2023-08-04")
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertIn("biaya_pindah_jatuh_tempo_dipisahkan", {item["pemeriksaan"] for item in review})
+        with self.assertRaisesRegex(ValueError, "SRC-001/20 A37"):
+            run_cleaning(dict(row, dd=5))
+
+    def test_rent_for_one_and_a_half_months_is_kept_once_per_allocation(self):
+        row = receipt(33, date(2023, 6, 12), 1_800_000, sheet="SRC-001/19", period="2023-06")
+        row.update(price=1_200_000, dd=25, note="pengen jth tempo di tgl 25, jd bayar 1.5 bln")
+        payments, _, _ = run_cleaning(row)
+
+        self.assertEqual([p["nominal_debit_asli"] for p in payments], [1_800_000, ""])
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_200_000, 600_000])
+        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-06-25", ""])
+        self.assertEqual([p["status_pembayaran"] for p in payments], ["lunas", "lunas"])
+
     def test_invalid_combination_is_not_partially_parsed(self):
         self.assertEqual(payment_dates("27+31/02/2025"), ())
         self.assertEqual(payment_dates("10 & 12 Agustus"), ())

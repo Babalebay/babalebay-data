@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.543 baris dari 1.537 baris sumber**. Lihat [pemisahan debit asli dan alokasi sewa](#pemisahan-debit-asli-dan-alokasi-sewa) untuk angka yang dipakai di dashboard.
+CSV terbaru memuat **1.544 baris dari 1.537 baris sumber**. Lihat [hasil cek ulang 72 baris](#cek-ulang-72-baris) untuk angka yang dipakai di dashboard.
 
 ## Versi Juli 2025
 
@@ -38,6 +38,8 @@ Angka temuan bisa tumpang tindih karena satu baris dapat punya beberapa masalah.
 Di contoh `SRC-002` lembar 12, judul pembukuan di `B56` menunjukkan periode tagihan, `Harga` (F) nominal tagihan, dan `DD` (E) hari jatuh tempo. Untuk tagihan yang sama, cocokkan semua tanggal dan debit pembayaran sebelum menentukan lunas atau parsial. Transaksi pembayaran yang sudah tercatat di Excel dianggap `disetujui`. Rincian dan pengecualian ada di [kamus data](data_dictionary.md#pemetaan-kolom).
 
 ## Hasil pengolahan ulang
+
+Bagian ini mencatat hasil sebelum [cek ulang 72 baris](#cek-ulang-72-baris).
 
 Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar (53 blok). Judul `PEMBUKUAN` cocok dengan periode inventaris di 52 blok. Pada `SRC-001` lembar 24, judul di `B19` masih tertulis Oktober 2023. Periode November 2023 dipakai berdasarkan rekap pendapatan dan pengeluaran di `F5` dan `F6`. Versi Juli yang dipakai tetap lembar 45. Satu perbedaan `DD` antarversi Juli juga ditandai di daftar cek.
 
@@ -314,7 +316,7 @@ Pemilik mengonfirmasi lewat WhatsApp pada 2 Desember 2026 bahwa semua tagihan ya
 
 Di `SRC-002` tab `Sept'25` baris 95, `Harga` Rp1.500.000 dan debit Rp1.800.000. `J95` menyebut denda Rp300.000, tepat sebesar selisihnya. Untuk kasus lain, cocokkan nominal tambahan dengan catatan denda, riwayat masuk penghuni, atau bagian `AIR` sebelum memisahkannya dari sewa.
 
-CSV 2021–2025 mencatat `status_pelunasan_pemilik = lunas` pada 1.543 baris dari kedua berkas. Pada 72 baris yang masih `perlu_verifikasi`, alokasi sewa tetap kosong. Nominal, tanggal, serta hasil pencocokan Excel sama dengan pengolahan sebelumnya. Untuk menghitung denda atau keterlambatan per tagihan, pakai nominal tambahan dan jatuh tempo yang bisa ditelusuri dari Excel. Aturan pencocokan ada di [kamus data](data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
+CSV 2021–2025 mencatat `status_pelunasan_pemilik = lunas` pada setiap baris dari kedua berkas. Pada 72 baris yang masih `perlu_verifikasi` saat konfirmasi dicatat, alokasi sewa kosong. Hasil tinjauan berikutnya ada di [cek ulang 72 baris](#cek-ulang-72-baris). Aturan pencocokan ada di [kamus data](data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
 
 ### Pemisahan denda C4
 
@@ -486,7 +488,7 @@ Pembayaran menjelang tanggal masuk dan debit Oktober sebesar `Harga` Rp1.500.000
 
 ## Pemisahan debit asli dan alokasi sewa
 
-Kolom `nominal_pembayaran` diganti karena masih menjumlahkan bagian sewa yang sudah cocok dan nominal yang belum selesai dicek. Hasil pengolahan ulang 2021–2025 memisahkan nilainya sebagai berikut.
+Kolom `nominal_pembayaran` diganti karena masih menjumlahkan bagian sewa yang sudah cocok dan nominal yang belum selesai dicek. Angka berikut berasal dari pengolahan ulang 2021–2025 sebelum cek ulang 72 baris.
 
 | Pemeriksaan | Hasil |
 | --- | ---: |
@@ -497,6 +499,26 @@ Kolom `nominal_pembayaran` diganti karena masih menjumlahkan bagian sewa yang su
 | Bagian debit dari sumber yang sudah dialokasikan dan dikeluarkan dari sewa sesuai keputusan cleaning | Rp18.360.769 |
 
 Debit asli dicocokkan kembali ke Excel. Enam debit sumber menghasilkan lebih dari satu baris pembayaran. Nilai debit ditulis sekali per baris sumber agar penjumlahannya aman. Nominal sewa pada baris yang sudah cocok, nominal dan ID tagihan, tanggal, status pembayaran, serta daftar cek privat sama dengan hasil sebelumnya. Untuk dashboard penerimaan sewa, pakai `nominal_alokasi_sewa`. Rincian pemakaian ada di [kamus data](data_dictionary.md).
+
+## Cek ulang 72 baris
+
+Saya cocokkan `DEBIT` dan `Harga` dengan `DATE`, `DD`, rumus, komentar sel, `KETERANGAN`, `AIR`, riwayat `DEPOSIT`, dan tab sekitar. Sembilan baris sumber punya bukti yang cukup.
+
+| Tab dan baris | Dasar perubahan | Alokasi sewa |
+| --- | --- | ---: |
+| `Jul'22` 26 · A3 | `G26` memisah Rp295.000 dari sewa. `J26` mencatat pindah jatuh tempo dari tanggal 15 ke 25. `DD` Agustus tetap 25. | Rp800.000 |
+| `Apr'23` 35 · A12 | `J35` mencatat tarif non-AC karena AC rusak. Debit Rp800.000 cocok dengan tarif non-AC yang tercatat di pembukuan. | Rp800.000 |
+| `Jun'23` 33 · A10 | `J33` menyebut bayar 1,5 bulan saat menggeser jatuh tempo ke tanggal 25. Rp600.000 dipakai sebagai sewa setengah bulan tambahan. Jatuh tempo untuk bagian tambahan kosong. | Rp1.800.000 |
+| `Jun'23` 37 · A14 | `J37` mencatat pindah jatuh tempo 21 ke 28, sesuai perubahan `DD` dari Mei. Sisihkan Rp300.000. | Rp1.200.000 |
+| `Jul '23` 37 · A14 | `J37` menyebut tambahan Rp300.000 untuk pindah tujuh hari dari tanggal 28. Tab Agustus merujuk biaya itu dan memakai `DD` tanggal 4. Bayar 1 Agustus untuk tagihan Juli yang jatuh tempo 4 Agustus. | Rp1.200.000 |
+| `Mar '24` 26 · A3 | `S26` bertambah dari Rp100.000 pada Februari menjadi Rp200.000 dengan rumus dua setoran. `R26` menambah tanggal 27 Maret. Pisahkan cicilan deposit Rp100.000. | Rp1.200.000 |
+| `Mar '24` 59 · D9 | Tab Januari menyebut deposit belum dibayar. Februari mencatat Rp100.000 dan `S59` Maret menambah Rp100.000. Catatan tanggal di `R59` Maret memuat hari 15, sesuai `B59`. Pisahkan cicilan deposit Rp100.000. | Rp1.400.000 |
+| `Aug '24` 65 · D15 | `G65` memisah Rp260.000 dari sewa. `J65` mencatat pindah tanggal 22 ke 28, sesuai `DD` September. | Rp1.300.000 |
+| `nov'25` 84 · A20 | Penghuni baru masuk dan bayar pada 17 November. `H173` mencatat refund penghuni sebelumnya setelah potongan air. Pisahkan deposit awal Rp200.000 dari debit penghuni baru. | Rp1.300.000 |
+
+Sembilan baris sumber menghasilkan 10 alokasi `lunas`. Satu debit A10 dipecah ke dua bagian sewa dan debit aslinya tercatat sekali. Alokasi sewa bertambah Rp11.000.000 menjadi **Rp1.756.400.000**. Sembilan alokasi punya tanggal bayar dan jatuh tempo untuk KPI ketepatan waktu. Total debit asli dari 1.537 baris sumber tetap Rp1.855.574.177 dan cocok dengan Excel.
+
+Sebanyak **63 baris** masih perlu verifikasi. Pada 34 baris debit melebihi `Harga`, 13 baris di bawah `Harga`, dan 16 baris nilainya sama tapi periode atau pencocokannya belum jelas. Nominal `AIR Plan` dan `AIR Act` yang tersedia tidak cocok dengan selisih positif pada baris yang ditinjau. Catatan denda di tab pembanding perlu merujuk transaksi yang sama. Untuk C2 Oktober–November 2025, DP dan pembayaran lanjutan saling merujuk, sedangkan selisih gabungannya belum bisa dipastikan sebagai deposit dan ditelusuri ke salah satu pembayaran. Alokasi sewa untuk baris yang belum jelas masih kosong.
 
 ## Berkas kerja internal
 
