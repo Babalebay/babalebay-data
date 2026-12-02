@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.542 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [tindak lanjut selisih Rp200.000](#tindak-lanjut-24-selisih-rp200000).
+CSV terbaru memuat **1.542 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek denda terbaru](#cek-denda-pada-15-selisih-rp200000).
 
 ## Versi Juli 2025
 
@@ -370,6 +370,22 @@ Saya cek ulang daftar masuk, kolom `DEPOSIT`, komentar sel, dan catatan kas pada
 Kesembilan pembayaran menjadi `lunas` karena bagian sewanya sama dengan `Harga`. Total penerimaan sewa turun Rp1.800.000, dari Rp1.841.013.408 menjadi Rp1.839.213.408. Pemeriksaan CSV memastikan setiap pembayaran yang diubah hanya muncul sekali untuk kamar dan tanggal tersebut.
 
 Sebanyak 15 dari 24 kasus tetap terbuka. Misalnya, riwayat D2 Oktober 2024 memuat tanggal deposit yang berbeda dengan catatan masuk. Refund D11 Oktober 2024, A10 Januari 2025, C11 Maret 2025, dan beberapa catatan kas lain bisa dicatat terpisah. Selisih debit sewanya masih perlu bukti. Rujukan dan hasil cek tiap baris ada di daftar cek privat. Ada 83 baris berstatus `tidak_diketahui` setelah pengolahan ulang.
+
+### Cek denda pada 15 selisih Rp200.000
+
+Saya cocokkan `DATE`, `DD`, rumus `DEBIT`, dan catatan denda pada lembar yang sama serta tab sekitar. Sebelas pembayaran tercatat tepat pada `DD`, dua lebih awal menurut kolom `DATE`, satu lewat `DD`, dan satu punya tanggal gabungan yang bertentangan dengan catatan.
+
+| Tab dan baris | Hasil cek |
+| --- | --- |
+| `oct'25 new` baris 101, C11 | `B101` mencatat bayar 13 Oktober, tujuh hari setelah `DD` tanggal 6. `J101` mencatat penghuni baru masuk 13 Oktober. `G101` berisi Rp1.700.000 tanpa rumus atau rincian denda. Catatan kas baris 174 mencatat refund C11 Rp200.000 pada 12 Oktober sebagai transaksi terpisah. |
+| `Oct'22` baris 24, A1 | `G24` menjumlahkan Rp200.000, Rp300.000, dan Rp500.000. Tanggal bayar sama dengan `DD` tanggal 30. `J24` menyebut perpanjangan tanggal 25–30 tanpa rincian alokasi Rp200.000. |
+| `Oct '24` baris 52, D2 | `B52` menempatkan dua tanggal di September. `J52` menyebut 26 September dan 3 Oktober, sementara `DD` tercatat tanggal 3. Rumus `G52` berisi Rp500.000 dan Rp1.100.000 tanpa komponen denda terpisah. |
+| `oct'25 new` baris 128, D10 | `B128` mencatat 3 Oktober, sebelum `DD` tanggal 10. `J128` menyebut DP 3 September dan masuk 25 Oktober. Rumus `G128` berisi Rp500.000 dan Rp1.100.000. Catatan denda di `nov'25 J128` merujuk transaksi November. |
+| `Jun '25` baris 100, C18 | Bayar tepat pada `DD` 30 Juni. Catatan denda C18 di `Sept'25 J108` menyebut sisa pembayaran Agustus. |
+
+Catatan pembanding untuk keterlambatan satu minggu memuat nominal berbeda, yaitu Rp100.000 di `Aug '25 J124` dan Rp300.000 di `Sept'25 J95`. Belum ada bukti yang mengaitkan Rp200.000 sebagai denda pada 15 pembayaran yang dicek. Rujukan per baris ditambahkan ke daftar cek privat.
+
+Setelah CSV diproses ulang, 15 kasus tetap terbuka. Hasil keseluruhan tetap 1.542 baris, dengan 1.459 `lunas` dan 83 `tidak_diketahui`. Total sewa tetap Rp1.839.213.408.
 
 ## Berkas kerja internal
 
