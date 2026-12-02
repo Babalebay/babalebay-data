@@ -732,9 +732,11 @@ def review_item(row, reason, other=None):
 
 PAYMENT_FIELDS = (
     "sumber_lembar", "kolom_awal_blok", "baris", "periode_lembar", "kode_kamar",
-    "tanggal_pembayaran", "nominal_debit_asli", "nominal_alokasi_sewa", "status_alokasi_sewa",
+    "tanggal_pembayaran", "nominal_debit_asli", "nominal_harga_asli", "dd_asli",
+    "nominal_alokasi_sewa", "status_alokasi_sewa",
     "periode_tagihan", "nominal_tagihan",
-    "tanggal_jatuh_tempo", "status_pembayaran", "status_pelunasan_pemilik", "status_persetujuan",
+    "tanggal_jatuh_tempo", "status_pembayaran", "status_pelunasan_pemilik",
+    "status_pencocokan_excel", "status_persetujuan",
     "id_tagihan", "tanggal_pembayaran_gabungan",
 )
 REVIEW_FIELDS = (
@@ -823,7 +825,7 @@ def assign_bills(groups, unresolved, review):
         for _, payment, _ in entries:
             payment.update(id_tagihan=bill_id, periode_tagihan=key[0],
                            tanggal_jatuh_tempo=due.isoformat() if due else "",
-                           status_pembayaran=status)
+                           status_pencocokan_excel=status)
         primary["nominal_tagihan"] = price
 
 
@@ -922,6 +924,8 @@ def clean_ledger(ledger):
             continue
 
         original_debit = int(debit)
+        original_price = price
+        original_dd = row["dd"]
         if row["row"] in REVIEWED_SHEET_BILL_ROWS.get(location[:2], ()):
             due = bill_due_date(row["period"], row)
             if (not code or price is None or debit != price or len(dates) != 1 or due is None
@@ -999,9 +1003,10 @@ def clean_ledger(ledger):
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
             "tanggal_pembayaran": dates[0].isoformat() if len(dates) == 1 else "",
-            "nominal_debit_asli": original_debit, "nominal_alokasi_sewa": int(debit),
+            "nominal_debit_asli": original_debit, "nominal_harga_asli": original_price,
+            "dd_asli": original_dd, "nominal_alokasi_sewa": int(debit),
             "periode_tagihan": "", "nominal_tagihan": "", "tanggal_jatuh_tempo": "",
-            "status_pembayaran": "tidak_diketahui",
+            "status_pencocokan_excel": "tidak_diketahui",
             "status_pelunasan_pemilik": "lunas" if source_id in OWNER_CONFIRMED_PAID_SOURCES else "",
             "status_persetujuan": "disetujui",
             "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
@@ -1078,8 +1083,12 @@ def clean_ledger(ledger):
         source = payment["sumber_lembar"], payment["kolom_awal_blok"], payment["baris"]
         if source in exported_sources:
             payment["nominal_debit_asli"] = ""
+            payment["nominal_harga_asli"] = ""
+            payment["dd_asli"] = ""
         exported_sources.add(source)
-        if payment["status_pembayaran"] == "tidak_diketahui":
+        match_status = payment["status_pencocokan_excel"]
+        payment["status_pembayaran"] = payment["status_pelunasan_pemilik"] or match_status
+        if match_status == "tidak_diketahui":
             payment["nominal_alokasi_sewa"] = ""
             payment["status_alokasi_sewa"] = "perlu_verifikasi"
         else:

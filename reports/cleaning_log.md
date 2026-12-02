@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.548 baris dari 1.539 baris sumber**. Lihat [cek sisa debit A4 dan D13](#cek-sisa-debit-a4-dan-d13) untuk angka yang dipakai di dashboard.
+CSV terbaru memuat **1.548 baris dari 1.539 baris sumber**. Lihat [kelengkapan CSV untuk dashboard](#kelengkapan-csv-untuk-dashboard) untuk status dan data yang bisa dipakai.
 
 ## Versi Juli 2025
 
@@ -585,6 +585,14 @@ Enam tagihan menghasilkan sembilan alokasi berstatus `lunas`. Tagihan cicilan me
 - **D13 · `May '25` A123.** `K123` menyebut sisa sewa dan air pada debit gabungan. Setelah sisa sewa April Rp200.000 dipisahkan dari komponen Rp205.534, tersisa Rp5.534. `P123` mencatat tanggal air 4 Mei, `N123` berisi `Plan` Rp5.134, dan `O123` (`Act`) kosong. Catatan kas Mei juga belum menunjukkan nominal Rp5.534, jadi jumlah ini masih perlu bukti pembayaran air.
 
 Alokasi sewa bertambah Rp400.000 menjadi **Rp1.771.500.000**. Debit A4 Rp900.000 tercatat sekali untuk dua alokasi. CSV memuat 1.497 baris `teralokasi` dan 51 baris `perlu_verifikasi`.
+
+## Kelengkapan CSV untuk dashboard
+
+Kolom `status_pembayaran` sekarang berisi `lunas` di 1.548 baris berdasarkan konfirmasi pemilik. Hasil pencocokan lama masuk ke `status_pencocokan_excel`, yaitu 1.497 baris `lunas` dan 51 baris `tidak_diketahui`. Pakai status pembayaran untuk tampilan dan kolom alokasi yang sudah terisi untuk KPI penerimaan sewa.
+
+- `nominal_harga_asli` terisi pada 1.539 baris sumber, dan `dd_asli` terisi pada 1.538 baris sumber. Ketiga nilai asli (`DEBIT`, `Harga`, dan `DD`) disimpan sekali per baris sumber, termasuk saat satu debit dibagi ke beberapa alokasi.
+- Setiap baris punya tanggal bayar tunggal atau tanggal gabungan. Sebanyak 39 baris memakai tanggal gabungan karena nominal per tanggal belum diketahui.
+- Ada 51 alokasi sewa yang belum bisa ditetapkan dan 52 baris dengan tanggal jatuh tempo belum pasti. Nilai asli dan daftar cek privat jadi rujukan. Nominal penerimaan sewa yang sudah dicocokkan sebesar **Rp1.771.500.000**.
 
 ## Berkas kerja internal
 

@@ -46,7 +46,8 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["status_alokasi_sewa"], "teralokasi")
         self.assertEqual(payment["tanggal_pembayaran"], "")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-08-03|2025-08-05")
-        self.assertEqual(payment["status_pembayaran"], "parsial")
+        self.assertEqual(payment["status_pencocokan_excel"], "parsial")
+        self.assertEqual(payment["status_pembayaran"], "lunas")
         self.assertEqual(payment["tanggal_jatuh_tempo"], "2025-08-10")
 
     def test_two_receipts_for_one_bill_export_price_once(self):
@@ -59,7 +60,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(sum(p["nominal_alokasi_sewa"] for p in payments), 500)
         self.assertEqual([p["nominal_tagihan"] for p in payments], [500, ""])
         self.assertEqual(len({p["id_tagihan"] for p in payments}), 1)
-        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertTrue(all(p["status_pencocokan_excel"] == "lunas" for p in payments))
 
     def test_overlap_of_combined_and_single_debit_held_for_review(self):
         payments, review, stats = run_cleaning(
@@ -76,7 +77,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["nominal_debit_asli"], 500)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], "")
         self.assertEqual(payments[0]["status_alokasi_sewa"], "perlu_verifikasi")
-        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "tidak_diketahui")
         self.assertEqual(payments[0]["status_persetujuan"], "disetujui")
 
     def test_owner_confirmation_applies_to_the_two_books_without_resolving_allocations(self):
@@ -86,9 +87,10 @@ class PaymentMappingTest(unittest.TestCase):
                 payments, _, _ = run_cleaning(row)
                 payment, = payments
                 self.assertEqual(payment["status_pelunasan_pemilik"], status)
+                self.assertEqual(payment["status_pembayaran"], status or "tidak_diketahui")
                 self.assertEqual(payment["status_alokasi_sewa"], "perlu_verifikasi")
                 self.assertEqual(payment["nominal_alokasi_sewa"], "")
-                self.assertEqual(payment["status_pembayaran"], "tidak_diketahui")
+                self.assertEqual(payment["status_pencocokan_excel"], "tidak_diketahui")
 
     def test_reviewed_sheet_period_preserves_the_original_payment_date(self):
         for sheet, period, number, paid_on, due in (
@@ -104,7 +106,7 @@ class PaymentMappingTest(unittest.TestCase):
                 self.assertEqual(payments[0]["periode_tagihan"], period)
                 self.assertEqual(payments[0]["tanggal_pembayaran"], paid_on.isoformat())
                 self.assertEqual(payments[0]["tanggal_jatuh_tempo"], due.isoformat())
-                self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+                self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
                 self.assertIn("periode_tagihan_dicocokkan_dengan_tab_pembanding",
                               {item["pemeriksaan"] for item in review})
 
@@ -137,13 +139,15 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = clean_ledger(ledger)
 
         self.assertEqual([p["nominal_debit_asli"] for p in payments], [900_000, "", 500_000])
+        self.assertEqual([p["nominal_harga_asli"] for p in payments], [800_000, "", 800_000])
+        self.assertEqual([p["dd_asli"] for p in payments], [3, "", 3])
         self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [300_000, 400_000, 500_000])
         self.assertEqual([p["nominal_tagihan"] for p in payments], [800_000, 400_000, ""])
         self.assertEqual([p["periode_tagihan"] for p in payments], ["2023-09", "2023-08", "2023-09"])
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-09-03", "", "2023-09-03"])
         self.assertEqual([p["id_tagihan"] for p in payments],
                          ["SRC-001/21:A27", "SRC-001/21:A27-2023-08", "SRC-001/21:A27"])
-        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertTrue(all(p["status_pencocokan_excel"] == "lunas" for p in payments))
         self.assertNotIn("bagian_debit_belum_teralokasi", {item["pemeriksaan"] for item in review})
 
     def test_d13_splits_april_balance_and_may_rent_without_repeating_the_debit(self):
@@ -164,7 +168,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["nominal_tagihan"] for p in payments], [1_400_000, "", 1_400_000])
         self.assertEqual(payments[0]["id_tagihan"], payments[1]["id_tagihan"])
         self.assertNotEqual(payments[1]["id_tagihan"], payments[2]["id_tagihan"])
-        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertTrue(all(p["status_pencocokan_excel"] == "lunas" for p in payments))
         self.assertIn("bagian_debit_belum_teralokasi", {item["pemeriksaan"] for item in review})
 
         duplicate = dict(may, row=124, date=date(2025, 5, 30), note="")
@@ -198,7 +202,7 @@ class PaymentMappingTest(unittest.TestCase):
             ("D6", "2025-01", 50_000), ("C17", "2024-12", 200_000), ("D6", "2025-01", 1_250_000),
             ("D14", "2025-11", 500_000), ("D14", "2025-11", 900_000),
         ])
-        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertTrue(all(p["status_pencocokan_excel"] == "lunas" for p in payments))
         self.assertEqual(len({p["id_tagihan"] for p in payments}), 5)
         self.assertEqual(sum(p["nominal_tagihan"] != "" for p in payments), 5)
         self.assertEqual(payments[4]["tanggal_pembayaran"], "2024-12-22")
@@ -228,7 +232,7 @@ class PaymentMappingTest(unittest.TestCase):
         ])
         self.assertEqual([p["nominal_debit_asli"] for p in payments], [1_000_000, "", 1_000_000, ""])
         self.assertEqual(len({p["id_tagihan"] for p in payments}), 4)
-        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertTrue(all(p["status_pencocokan_excel"] == "lunas" for p in payments))
         self.assertEqual(sum(r["pemeriksaan"] == "sewa_dibagi_berdasarkan_perpanjangan" for r in review), 2)
 
     def test_october_a1_receipt_covers_extension_and_november_rent(self):
@@ -240,7 +244,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, _, _ = run_cleaning(october, november)
 
         self.assertEqual([(p["periode_tagihan"], p["nominal_alokasi_sewa"], p["nominal_tagihan"],
-                           p["tanggal_jatuh_tempo"], p["status_pembayaran"]) for p in payments], [
+                           p["tanggal_jatuh_tempo"], p["status_pencocokan_excel"]) for p in payments], [
             ("2022-11", 800_000, 800_000, "2022-11-05", "lunas"),
             ("2022-10", 200_000, 200_000, "2022-10-30", "lunas"),
         ])
@@ -256,7 +260,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["periode_tagihan"], "2024-12")
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], 700_000)
         self.assertEqual(payments[0]["nominal_tagihan"], 700_000)
-        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
         self.assertIn("tarif_setengah_bulan_berdasarkan_keterangan", {r["pemeriksaan"] for r in review})
         self.assertIn("deposit_dipisahkan_berdasarkan_bukti_excel", {r["pemeriksaan"] for r in review})
         with self.assertRaisesRegex(ValueError, "SRC-001/37 A84"):
@@ -290,17 +294,17 @@ class PaymentMappingTest(unittest.TestCase):
                 row["price"] = 1_500_000
                 payments, review, _ = run_cleaning(row)
                 self.assertEqual(payments[0]["nominal_alokasi_sewa"], 1_500_000)
-                self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+                self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
                 self.assertIn(reason, {r["pemeriksaan"] for r in review})
 
                 payments, _, _ = run_cleaning(dict(row, row=unreviewed))
                 self.assertEqual(payments[0]["nominal_debit_asli"], 1_500_000 + extra)
                 self.assertEqual(payments[0]["nominal_alokasi_sewa"], "")
-                self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+                self.assertEqual(payments[0]["status_pencocokan_excel"], "tidak_diketahui")
 
     def test_grouped_debit_above_price_does_not_become_partial(self):
         payments, review, _ = run_cleaning(receipt(63, "3+5/08/2025", 600))
-        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "tidak_diketahui")
         self.assertEqual(payments[0]["nominal_debit_asli"], 600)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], "")
         self.assertEqual(payments[0]["status_alokasi_sewa"], "perlu_verifikasi")
@@ -317,7 +321,7 @@ class PaymentMappingTest(unittest.TestCase):
                 self.assertEqual(len(payments), 1)
                 self.assertEqual(payments[0]["nominal_debit_asli"], 200_500)
                 self.assertEqual(payments[0]["nominal_alokasi_sewa"], expected_amount)
-                self.assertEqual(payments[0]["status_pembayaran"], expected_status)
+                self.assertEqual(payments[0]["status_pencocokan_excel"], expected_status)
                 self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-12-03|2024-12-05")
 
     def test_excel_deposit_requires_a_matching_payment_date(self):
@@ -331,7 +335,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         self.assertEqual(len(payments), 1)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], 500)
-        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
         self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-12-25|2024-12-29")
         self.assertIn("deposit_dipisahkan_berdasarkan_komentar_excel", {r["pemeriksaan"] for r in review})
         self.assertIn("catatan_k79_dicatat_di_luar_sewa_sesuai_asumsi_bagus", {r["pemeriksaan"] for r in review})
@@ -339,7 +343,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, _, _ = run_cleaning(dict(row, row=80))
         self.assertEqual(payments[0]["nominal_debit_asli"], 200_500)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], "")
-        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "tidak_diketahui")
 
     def test_confirmed_qris_codes_reduce_only_the_reviewed_debits(self):
         for sheet, period, number, extra, expected, status in (
@@ -356,7 +360,7 @@ class PaymentMappingTest(unittest.TestCase):
                 self.assertEqual(len(payments), 1)
                 self.assertEqual(payments[0]["nominal_debit_asli"], 500 + extra)
                 self.assertEqual(payments[0]["nominal_alokasi_sewa"], expected)
-                self.assertEqual(payments[0]["status_pembayaran"], status)
+                self.assertEqual(payments[0]["status_pencocokan_excel"], status)
                 self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], f"{period}-03|{period}-05")
                 self.assertEqual(any(r["pemeriksaan"] == "kode_unik_qris_dipisahkan" for r in review),
                                  status == "lunas")
@@ -372,7 +376,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         self.assertEqual(len(payments), 1)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], 1_500_000)
-        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
         self.assertEqual(payments[0]["tanggal_jatuh_tempo"], "")
         self.assertEqual({r["pemeriksaan"] for r in review},
                          {"denda_dipisahkan_berdasarkan_keterangan", "dd_perlu_verifikasi"})
@@ -389,7 +393,7 @@ class PaymentMappingTest(unittest.TestCase):
 
         payments, review, _ = run_cleaning(october, november)
 
-        self.assertEqual([(p["periode_tagihan"], p["nominal_alokasi_sewa"], p["status_pembayaran"],
+        self.assertEqual([(p["periode_tagihan"], p["nominal_alokasi_sewa"], p["status_pencocokan_excel"],
                            p["tanggal_jatuh_tempo"]) for p in payments], [
             ("2025-10", 1_500_000, "lunas", ""),
             ("2025-11", 1_500_000, "lunas", "2025-11-06"),
@@ -409,7 +413,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["periode_tagihan"], "2024-10")
         self.assertEqual(payment["nominal_tagihan"], 1_400_000)
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_400_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran"], "")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-09-03|2024-09-26")
         self.assertIn("deposit_dipisahkan_berdasarkan_komentar_excel", {r["pemeriksaan"] for r in review})
@@ -419,14 +423,14 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         self.assertEqual(len(payments), 1)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], 500)
-        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
         self.assertEqual(payments[0]["tanggal_pembayaran_gabungan"], "2024-11-18|2024-11-28")
         self.assertIn("air_dipisahkan_sesuai_asumsi_bagus", {r["pemeriksaan"] for r in review})
 
         payments, _, _ = run_cleaning(dict(row, row=68))
         self.assertEqual(payments[0]["nominal_debit_asli"], 100_500)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], "")
-        self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
+        self.assertEqual(payments[0]["status_pencocokan_excel"], "tidak_diketahui")
 
     def test_september_room_change_separates_two_receipts_and_bills(self):
         row = receipt(53, "2+29/09/2024", 2_900_000, sheet="SRC-001/34", period="2024-09")
@@ -440,13 +444,13 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(previous["periode_tagihan"], "2024-09")
         self.assertEqual(previous["tanggal_jatuh_tempo"], "")
         self.assertEqual(previous["id_tagihan"], "SRC-001/34:A53-lama")
-        self.assertEqual(previous["status_pembayaran"], "lunas")
+        self.assertEqual(previous["status_pencocokan_excel"], "lunas")
         self.assertEqual(current["nominal_alokasi_sewa"], 1_400_000)
         self.assertEqual(current["tanggal_pembayaran"], "2024-09-29")
         self.assertEqual(current["nominal_tagihan"], 1_400_000)
         self.assertEqual(current["tanggal_jatuh_tempo"], "2024-09-29")
         self.assertEqual(current["id_tagihan"], "SRC-001/34:A53")
-        self.assertEqual(current["status_pembayaran"], "lunas")
+        self.assertEqual(current["status_pencocokan_excel"], "lunas")
         self.assertEqual([p["tanggal_pembayaran_gabungan"] for p in payments], ["", ""])
         reasons = {r["pemeriksaan"] for r in review}
         self.assertIn("tagihan_penghuni_lama_diasumsikan_sesuai_arahan_bagus", reasons)
@@ -463,7 +467,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["tanggal_pembayaran"] for p in payments], ["2024-04-01", "2024-04-29"])
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2024-04-01", "2024-04-29"])
         self.assertEqual([p["id_tagihan"] for p in payments], ["SRC-001/29:A55-lama", "SRC-001/29:A55"])
-        self.assertEqual([p["status_pembayaran"] for p in payments], ["lunas", "lunas"])
+        self.assertEqual([p["status_pencocokan_excel"] for p in payments], ["lunas", "lunas"])
         self.assertEqual([r["pemeriksaan"] for r in review], ["debit_dipisah_per_penghuni"])
 
     def test_january_deposit_is_removed_without_replacing_either_payment_date(self):
@@ -472,7 +476,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_300_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran"], "")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-01-25|2025-01-28")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
@@ -485,7 +489,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_200_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-05-04|2024-05-06")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_tanggal_masuk",
@@ -498,7 +502,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_200_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran"], "2024-07-04")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "deposit_dipisahkan_berdasarkan_komentar_excel",
@@ -516,7 +520,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_300_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-07-05|2024-07-16")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_komentar_excel",
@@ -529,7 +533,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_400_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-08-13|2024-08-21")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_komentar_excel",
@@ -541,7 +545,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_400_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran"], "")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-09-12|2024-09-16")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
@@ -554,7 +558,7 @@ class PaymentMappingTest(unittest.TestCase):
         payments, review, _ = run_cleaning(row)
         payment, = payments
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_600_000)
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2025-02-22|2025-02-25")
         self.assertEqual({r["pemeriksaan"] for r in review}, {
             "tanggal_gabungan_satu_debit", "deposit_dipisahkan_berdasarkan_tanggal_masuk",
@@ -581,7 +585,7 @@ class PaymentMappingTest(unittest.TestCase):
                 payment, = payments
                 self.assertEqual(payment["nominal_alokasi_sewa"], rent)
                 self.assertEqual(payment["nominal_tagihan"], rent)
-                self.assertEqual(payment["status_pembayaran"], "lunas")
+                self.assertEqual(payment["status_pencocokan_excel"], "lunas")
                 self.assertEqual(payment["tanggal_pembayaran_gabungan"], f"{period}-01|{period}-15")
                 self.assertTrue(any("sesuai_asumsi_bagus" in item["pemeriksaan"] for item in review))
 
@@ -599,10 +603,12 @@ class PaymentMappingTest(unittest.TestCase):
 
         payment, = payments
         self.assertEqual(payment["nominal_debit_asli"], 1_500_000)
+        self.assertEqual(payment["nominal_harga_asli"], 1_200_000)
+        self.assertEqual(payment["dd_asli"], 4)
         self.assertEqual(payment["nominal_alokasi_sewa"], 1_200_000)
         self.assertEqual(payment["periode_tagihan"], "2023-07")
         self.assertEqual(payment["tanggal_jatuh_tempo"], "2023-08-04")
-        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["status_pencocokan_excel"], "lunas")
         self.assertIn("biaya_pindah_jatuh_tempo_dipisahkan", {item["pemeriksaan"] for item in review})
         with self.assertRaisesRegex(ValueError, "SRC-001/20 A37"):
             run_cleaning(dict(row, dd=5))
@@ -615,7 +621,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["nominal_debit_asli"] for p in payments], [1_800_000, ""])
         self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_200_000, 600_000])
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-06-25", ""])
-        self.assertEqual([p["status_pembayaran"] for p in payments], ["lunas", "lunas"])
+        self.assertEqual([p["status_pencocokan_excel"] for p in payments], ["lunas", "lunas"])
 
     def test_invalid_combination_is_not_partially_parsed(self):
         self.assertEqual(payment_dates("27+31/02/2025"), ())
