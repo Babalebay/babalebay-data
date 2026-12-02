@@ -126,6 +126,34 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-04-30", ""])
         self.assertEqual([p["status_alokasi_sewa"] for p in payments], ["teralokasi", "perlu_verifikasi"])
 
+    def test_d13_splits_april_balance_and_may_rent_without_repeating_the_debit(self):
+        april = receipt(90, date(2025, 4, 30), 1_200_134, sheet="SRC-001/41", period="2025-04")
+        april.update(no="D13", detail="Kamar Kos #D13", price=1_400_000, dd=30,
+                     note="sisanya tgl 4, 200rb")
+        may = receipt(123, "4 May + 30 May", 1_605_534, sheet="SRC-001/42", period="2025-05")
+        may.update(no="D13", detail="Kamar Kos #D13", price=1_400_000, dd=30,
+                   note="kurangn kamar + air")
+        ledger = Ledger([april, may], [], {}, {}, [JULY_TAB], {"d13"})
+
+        payments, review, _ = clean_ledger(ledger)
+
+        self.assertEqual([p["nominal_debit_asli"] for p in payments], [1_200_134, 1_605_534, ""])
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_200_000, 200_000, 1_400_000])
+        self.assertEqual([p["periode_tagihan"] for p in payments], ["2025-04", "2025-04", "2025-05"])
+        self.assertEqual([p["tanggal_pembayaran"] for p in payments], ["2025-04-30", "2025-05-04", "2025-05-30"])
+        self.assertEqual([p["nominal_tagihan"] for p in payments], [1_400_000, "", 1_400_000])
+        self.assertEqual(payments[0]["id_tagihan"], payments[1]["id_tagihan"])
+        self.assertNotEqual(payments[1]["id_tagihan"], payments[2]["id_tagihan"])
+        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertIn("bagian_debit_belum_teralokasi", {item["pemeriksaan"] for item in review})
+
+        duplicate = dict(may, row=124, date=date(2025, 5, 30), note="")
+        ledger.records.append(duplicate)
+        payments, _, stats = clean_ledger(ledger)
+        self.assertEqual(len(payments), 1)
+        self.assertEqual(payments[0]["status_alokasi_sewa"], "perlu_verifikasi")
+        self.assertEqual(stats["kandidat_duplikat"], 2)
+
     def test_reviewed_cross_month_receipts_are_applied_to_the_documented_bills(self):
         cases = (
             ("SRC-001/36", 62, "C13", date(2024, 11, 26), 700_000, 1_500_000, 5),

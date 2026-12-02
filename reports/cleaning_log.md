@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.544 baris dari 1.537 baris sumber**. Lihat [cek ulang 34 debit di atas Harga](#cek-ulang-34-debit-di-atas-harga) untuk angka yang dipakai di dashboard.
+CSV terbaru memuat **1.547 baris dari 1.539 baris sumber**. Lihat [cek ulang 13 debit di bawah Harga](#cek-ulang-13-debit-di-bawah-harga) untuk angka yang dipakai di dashboard.
 
 ## Versi Juli 2025
 
@@ -554,7 +554,30 @@ Saya hitung `DEBIT − Harga` lalu cek rumus `G`, metode bayar kamar, `AIR`, cat
 
 Total kode unik yang dipisahkan Rp542. Empat pembayaran menjadi `lunas` dengan debit asli, tanggal, dan ID tagihan dari hasil sebelumnya. Alokasi sewa bertambah Rp5.400.000 menjadi **Rp1.764.400.000** pada 1.487 baris. Juli tetap memakai satu versi sumber dan keempat tagihan masing-masing punya satu alokasi.
 
-Sebanyak 30 dari 34 baris masih terbuka. Untuk 17 selisih di bawah Rp1.000, metode bayar sewa, pembanding kode, atau periode tagihannya belum cukup jelas. Misalnya, `Apr '25` A89 mencatat BCA untuk sewa dan QRIS untuk air. Untuk 13 selisih lainnya, catatan belum cukup untuk memisahkan kelebihannya. Contohnya, air di `Apr '25` A82 tercatat Rp11.054 pada 2 April, sedangkan selisih debit sewa tanggal 8 April Rp6.554. Catatan DP Rp500.000 di `Aug '25` A134 juga berbeda dari selisih Rp300.000. `Sept'25` A131 dan `nov'25` A130 masing-masing memuat dua bagian debit saat penghuni berganti, dengan satu tanggal bayar per baris. Denda Rp280.000 pada D13 di Agustus merujuk pembayaran Agustus. Secara keseluruhan, CSV masih memuat 57 baris `perlu_verifikasi`.
+Sebanyak 30 dari 34 baris masih terbuka. Untuk 17 selisih di bawah Rp1.000, metode bayar sewa, pembanding kode, atau periode tagihannya belum cukup jelas. Misalnya, `Apr '25` A89 mencatat BCA untuk sewa dan QRIS untuk air. Untuk 13 selisih lainnya, catatan belum cukup untuk memisahkan kelebihannya. Contohnya, air di `Apr '25` A82 tercatat Rp11.054 pada 2 April, sedangkan selisih debit sewa tanggal 8 April Rp6.554. Catatan DP Rp500.000 di `Aug '25` A134 juga berbeda dari selisih Rp300.000. `Sept'25` A131 dan `nov'25` A130 masing-masing memuat dua bagian debit saat penghuni berganti, dengan satu tanggal bayar per baris. Denda Rp280.000 pada D13 di Agustus merujuk pembayaran Agustus. Pada tahap ini CSV memuat 57 baris `perlu_verifikasi`.
+
+## Cek ulang 13 debit di bawah Harga
+
+Lima baris bisa diterapkan setelah mencocokkan tarif, DP, dan cicilan. Saya juga pakai tiga baris pembanding yang menyimpan bagian pembayaran untuk tagihan yang sama atau tagihan berikutnya.
+
+| Baris yang diterapkan | Bukti dan alokasi sewa |
+| --- | --- |
+| `Dec'21` A38 · A15 | `J38` mencatat non-AC. Debit Rp800.000 pada 27 November cocok dengan tarif non-AC dan jatuh tempo 1 Desember. Tab Januari mencatat penghuni berbeda dengan pembayaran Rp1.200.000. Alokasikan Rp800.000 ke Desember. |
+| `Jun'22` A35 · A12 | `J35` mencatat penghuni pindah dari A7 pada 29 Juni. Rp800.000 dibayar 4 Juni, sesuai tarif penghuni yang sama di A7 pada April dan Mei. Baris A7 Juni mencatat pembayaran 29 Juni untuk penghuni lain. Tagihan Rp1.200.000 untuk A12 muncul pada Juli. Alokasikan Rp800.000 ke catatan Juni di A12. |
+| `Sep '23` A27 · A4 | `Aug '23 J27` mencatat DP Rp300.000 dan tanggal 3. Pembayaran 2 September Rp500.000 melengkapi tagihan September Rp800.000. `Aug '23 H27` mencatat deposit Rp200.000 dan kas September mencatat refund Rp200.000. Dari debit Agustus, Rp400.000 dengan catatan sampai tanggal 27 masih perlu pencocokan tagihan. |
+| `Feb '25` A60 · C11 | `Jan '25 J60` merujuk DP Februari dan `Feb '25 J60` menyebut Rp500.000 dibayar pada Januari. Riwayat deposit `R60–S60` Februari mencatat Rp200.000 untuk penghuni tersebut. Alokasikan Rp500.000 dari Januari dan Rp1.000.000 dari Februari ke satu tagihan Rp1.500.000. Pisahkan Rp200.000 dari debit Februari. Refund Rp195.000 pada `Jan '25 H60` dicatat untuk penghuni sebelumnya. |
+| `Apr '25` A90 · D13 | `K90` mencatat sisa Rp200.000 pada tanggal 4. Setelah kode QRIS Rp134 dipisah, debit April memuat sewa Rp1.200.000. `May '25 B123` mencatat 4 dan 30 Mei, `G123` memisah Rp205.534 dan Rp1.400.000, dan `K123` menyebut sisa sewa dan air. Alokasikan Rp200.000 pada 4 Mei ke April dan Rp1.400.000 pada 30 Mei ke Mei. Sisa Rp5.534 ditandai untuk cek karena `AIR Plan` Rp5.134 dan `Act` kosong. |
+
+Enam tagihan menghasilkan sembilan alokasi berstatus `lunas`. Tagihan cicilan memakai satu `id_tagihan`, dengan nominal tagihan diisi sekali. Debit Mei D13 juga tercatat sekali meski dibagi ke April dan Mei. Penerimaan sewa bertambah Rp6.700.000 menjadi **Rp1.771.100.000**. CSV memuat 1.496 baris `teralokasi` dan 51 baris `perlu_verifikasi`. Sisa Rp400.000 dan Rp5.534 ditandai terpisah pada baris yang bagian sewanya sudah bisa dipakai.
+
+| Baris yang masih terbuka | Temuan |
+| --- | --- |
+| `Jan'23` A38 · A15 | Rumus debit Rp1.200.000 dikurangi Rp300.000 cocok dengan catatan refund 25% saat berhenti. Tanggal refund dan aliran kas awal belum bisa dipisahkan. |
+| `Feb '24` A27 · A4 | Catatan menyebut permintaan kompensasi peralihan ke AC. Nominal kompensasi yang disepakati belum tercatat. |
+| `Sept '24` A26 · A3 | Catatan menyebut saldo lebih Rp200.000, sedangkan selisih debit Agustus Rp100.000 dan rincian penghuni Juli berbeda. Asal saldo belum bisa dicocokkan. |
+| `Nov '24` A85 · D8 dan `Dec '24` A82 · D5 | DP Rp200.000 untuk rencana pindah disebut pada kedua tab. Catatan pembatalan masih menyisakan pertanyaan apakah DP masuk sewa D5 dengan debit Rp1.300.000 atau dikembalikan. |
+| `May '25` A113 · D3 | Komentar mencatat DP Rp500.000 dan tab Juni merujuk DP yang sama. Rumus debit Juni juga memuat Rp500.000 di antara dua komponen Rp1.100.000, dengan pergantian penghuni. Porsi tiap tagihan belum jelas. |
+| `oct'25 new` A93 dan `nov'25` A93 · C2 | DP Rp300.000 Oktober dirujuk di November. Dua debit berjumlah Rp1.700.000 untuk `Harga` Rp1.500.000. Bukti deposit Rp200.000 per transaksi penghuni baru belum ditemukan. |
 
 ## Berkas kerja internal
 

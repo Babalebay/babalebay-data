@@ -216,6 +216,16 @@ RENT_DEBIT_ADJUSTMENTS = {
     },
 }
 CROSS_MONTH_RENT_ALLOCATIONS = {
+    # J27 Agustus mencatat DP Rp300.000 untuk jatuh tempo 3 September. H27 mencatat deposit.
+    ("SRC-001/21", "A", 27): {
+        "room": "A4", "date": date(2023, 8, 29), "price": 800_000,
+        "deposit": 200_000, "unallocated": 400_000,
+        "parts": (("2023-09", 300_000, 3),),
+    },
+    ("SRC-001/22", "A", 27): {
+        "room": "A4", "date": date(2023, 9, 2), "price": 800_000,
+        "parts": (("2023-09", 500_000, 3),),
+    },
     # C13. J62 Desember merujuk DP November. R62–S62 mencatat deposit.
     ("SRC-001/36", "A", 62): {
         "room": "C13", "date": date(2024, 11, 26), "price": 1_500_000,
@@ -243,6 +253,27 @@ CROSS_MONTH_RENT_ALLOCATIONS = {
         "room": "D6", "date": date(2025, 1, 22), "price": 1_300_000,
         "parts": (("2025-01", 1_250_000, 19),),
     },
+    # Kedua J60 merujuk DP Februari. H60 Januari memuat refund penghuni sebelumnya.
+    ("SRC-001/38", "A", 60): {
+        "room": "C11", "date": date(2025, 1, 30), "price": 1_500_000,
+        "separate_note_fragment": "refund deposit ",
+        "parts": (("2025-02", 500_000, 2),),
+    },
+    ("SRC-001/39", "A", 60): {
+        "room": "C11", "date": date(2025, 2, 2), "price": 1_500_000, "deposit": 200_000,
+        "parts": (("2025-02", 1_000_000, 2),),
+    },
+    # K90 mencatat sisa Rp200.000 tanggal 4. K123 Mei merujuk sisa kamar dan air.
+    ("SRC-001/41", "A", 90): {
+        "room": "D13", "date": date(2025, 4, 30), "price": 1_400_000, "qris": 134,
+        "parts": (("2025-04", 1_200_000, 30),),
+    },
+    ("SRC-001/42", "A", 123): {
+        "room": "D13", "date_text": "4 may + 30 may", "price": 1_400_000,
+        "dates": (date(2025, 5, 4), date(2025, 5, 30)),
+        "unallocated": 5_534, "separate_note_fragment": " + air",
+        "parts": (("2025-04", 200_000, 30), ("2025-05", 1_400_000, 30)),
+    },
     # D14. G132 Oktober memisahkan deposit dan DP. J132 November mencatat sisanya.
     ("SRC-002/4", "A", 132): {
         "room": "D14", "date": date(2025, 10, 17), "price": 1_400_000, "deposit": 200_000,
@@ -256,7 +287,9 @@ CROSS_MONTH_RENT_ALLOCATIONS = {
 # Harga di Excel masih memakai tarif AC atau tarif sebulan penuh pada baris ini.
 REVIEWED_RENT_PRICES = {
     ("SRC-001/1", "A", 34): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/1", "A", 38): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
     ("SRC-001/2", "A", 35): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/7", "A", 35): (1_200_000, 800_000, "tarif_sebelum_pindah_berdasarkan_tab_pembanding"),
     ("SRC-001/8", "A", 37): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
     ("SRC-001/9", "A", 37): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
     ("SRC-001/17", "A", 35): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
@@ -651,6 +684,17 @@ def payment_dates(value):
     return ()
 
 
+def ledger_payment_dates(row):
+    location = row["sheet"], row["block"], row["row"]
+    allocation = CROSS_MONTH_RENT_ALLOCATIONS.get(location, {})
+    if "date_text" in allocation:
+        if norm(row["date"]) != allocation["date_text"]:
+            sheet, block, number = location
+            raise ValueError(f"Tanggal pembayaran pada {sheet} {block}{number} perlu dicek ulang.")
+        return allocation["dates"]
+    return payment_dates(row["date"])
+
+
 def room_code(row, room_codes):
     no = norm(row["no"])
     if no in room_codes:
@@ -670,7 +714,7 @@ def room_code(row, room_codes):
 
 
 def transaction_key(row):
-    dates = payment_dates(row["date"])
+    dates = ledger_payment_dates(row)
     debit = amount(row["debit"])
     if dates and debit is not None and debit > 0 and not blank(row["detail"]):
         return norm(row["no"]), dates, norm(row["detail"]), debit
@@ -809,7 +853,7 @@ def clean_ledger(ledger):
     unresolved_bills = set()
     stats = Counter(baris_awal=len(ledger.records), setelah_pilih_juli=len(retained))
     for row in retained:
-        dates = payment_dates(row["date"])
+        dates = ledger_payment_dates(row)
         debit = amount(row["debit"])
         price = amount(row["price"])
         detail = str(norm(row["detail"]) or "")
@@ -848,6 +892,13 @@ def clean_ledger(ledger):
         if not detail or not (code or detail.startswith("kamar kos #")):
             blockers.append("konteks_sewa_belum_jelas")
         non_rent_note = note
+        separate_fragment = cross_month.get("separate_note_fragment") if cross_month else None
+        if separate_fragment:
+            # Hanya abaikan keterangan komponen yang sudah dipisahkan pada baris tinjauan ini.
+            if separate_fragment not in note:
+                sheet, block, number = location
+                raise ValueError(f"Keterangan komponen pembayaran pada {sheet} {block}{number} perlu dicek ulang.")
+            non_rent_note = note.replace(separate_fragment, "", 1)
         if location == JULY_2024_A9:
             # J32 memakai frasa ini untuk kredit refund penghuni sebelumnya di H32.
             non_rent_note = note.removeprefix("refound deposit ")
@@ -900,7 +951,7 @@ def clean_ledger(ledger):
         if any(day.isoformat()[:7] != row["period"] for day in dates):
             stats["tanggal_lintas_bulan"] += 1
             review.append(review_item(row, "cek_periode_tagihan_lintas_bulan"))
-        if len(dates) > 1 and not (occupant_change or rent_split):
+        if len(dates) > 1 and not (occupant_change or rent_split or cross_month):
             stats["pembayaran_gabungan"] += 1
             review.append(review_item(row, "tanggal_gabungan_satu_debit"))
         if occupant_change:
@@ -978,20 +1029,30 @@ def clean_ledger(ledger):
         if cross_month:
             parts = cross_month["parts"]
             deposit = cross_month.get("deposit", 0)
-            if (code != cross_month["room"] or dates != (cross_month["date"],)
-                    or price != cross_month["price"] or debit != deposit + sum(rent for _, rent, _ in parts)):
+            qris = cross_month.get("qris", 0)
+            unallocated = cross_month.get("unallocated", 0)
+            expected_dates = cross_month.get("dates", (cross_month.get("date"),))
+            if (code != cross_month["room"] or dates != expected_dates or len(dates) not in (1, len(parts))
+                    or price != cross_month["price"]
+                    or debit != deposit + qris + unallocated + sum(rent for _, rent, _ in parts)):
                 sheet, block, number = location
                 raise ValueError(f"Alokasi sewa lintas bulan pada {sheet} {block}{number} perlu dicek ulang.")
             review.append(review_item(row, "sewa_lintas_bulan_dialokasikan_berdasarkan_keterangan"))
             if deposit:
                 review.append(review_item(row, "deposit_dipisahkan_berdasarkan_bukti_excel"))
+            if qris:
+                review.append(review_item(row, "kode_unik_qris_dipisahkan"))
+            if unallocated:
+                review.append(review_item(row, "bagian_debit_belum_teralokasi"))
             for index, (billing_period, rent, due_day) in enumerate(parts):
-                allocated = dict(payment, nominal_alokasi_sewa=rent)
+                paid_on = dates[index] if len(dates) > 1 else dates[0]
+                allocated = dict(payment, nominal_alokasi_sewa=rent,
+                                 tanggal_pembayaran=paid_on.isoformat(), tanggal_pembayaran_gabungan="")
                 bill_row = dict(row, dd=due_day)
                 if index:
                     bill_row["bill_id_suffix"] = f"-{billing_period}"
                 payments.append(allocated)
-                bill_groups[bill_key(row, code, billing_period)].append((bill_row, allocated, dates))
+                bill_groups[bill_key(row, code, billing_period)].append((bill_row, allocated, (paid_on,)))
             continue
         if occupant_change:
             previous_payment = dict(payment, tanggal_pembayaran=dates[0].isoformat(),
