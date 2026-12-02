@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.542 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit terbaru](#cek-deposit-pada-97-baris-terbuka).
+CSV terbaru memuat **1.542 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [tindak lanjut selisih Rp200.000](#tindak-lanjut-24-selisih-rp200000).
 
 ## Versi Juli 2025
 
@@ -48,14 +48,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Penerimaan tanpa kode kamar | 406 | 0 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.512 |
 | Baris dengan jatuh tempo terisi | 0 | 1.486 |
-| Baris berstatus `lunas` | 0 | 1.450 |
+| Baris berstatus `lunas` | 0 | 1.459 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 92 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 83 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.542 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 39 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Tiga baris bisa dibagi berdasarkan tanggal dan nominalnya, yaitu `April '24` baris 55, `May '24` baris 52, dan `Sept '24` baris 53. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 30 tagihan yang perlu cek `DD`, 66 baris penerimaan dengan selisih yang perlu diverifikasi, dan 26 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 30 tagihan yang perlu cek `DD`, 57 baris penerimaan dengan selisih yang perlu diverifikasi, dan 26 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -349,7 +349,27 @@ Ada 29 baris dengan selisih `DEBIT` dan `Harga` tepat Rp200.000. Saya cocokkan k
 
 Rp200.000 dipisahkan dari sewa pada masing-masing baris. Kelimanya menjadi `lunas` karena nilai sewa sama dengan `Harga`. Total penerimaan sewa turun Rp1.000.000, dari Rp1.842.013.408 menjadi Rp1.841.013.408. CSV tetap memuat 1.542 baris.
 
-Sebanyak 24 baris lain dengan selisih Rp200.000 tetap terbuka karena bukti setoran tidak cukup, tanggalnya tidak cocok, atau catatannya berkaitan dengan penghuni sebelumnya. Dengan 68 baris yang selisihnya berbeda, total status `tidak_diketahui` sekarang 92.
+Saat itu 24 baris lain dengan selisih Rp200.000 masih terbuka. Dengan 68 baris lain, total status `tidak_diketahui` pada tahap tersebut 92.
+
+### Tindak lanjut 24 selisih Rp200.000
+
+Saya cek ulang daftar masuk, kolom `DEPOSIT`, komentar sel, dan catatan kas pada tab yang sama atau bulan sekitar. Delapan baris cocok dengan deposit awal dan satu dengan DP pemesanan yang batal.
+
+| Tab dan baris | Bukti yang dipakai | Nominal sewa di CSV |
+| --- | --- | ---: |
+| `Feb'23` baris 29, A6 | Rumus `G29` memisahkan Rp200.000 dan Rp800.000. `J29` menyebut DP Rp200.000 untuk pemesanan yang batal. `F29` mencatat sewa Rp800.000. | Rp1.000.000 → Rp800.000 |
+| `Dec '24` baris 91, D14 | Tab November mencatat penghuni lama keluar dan refund Rp193.500 di `H91`. `J91` Desember mencatat penghuni baru, dengan pembayaran pertama 4 Desember dan sewa berikutnya Rp1.400.000 di `Jan '25` baris 91. Komentar `V91` Desember berasal dari deposit Oktober. | Rp1.600.000 → Rp1.400.000 |
+| `Jun '25` baris 114, D4 | Bagian `DEPOSIT` mencatat Rp200.000 di `T114` dan riwayat masuk 2 Juni di `V114`, sama dengan tanggal bayar. Tab Mei mencatat refund Rp200.000 di `I114` untuk penghuni sebelumnya. | Rp1.600.000 → Rp1.400.000 |
+| `Jul '25 (2)` baris 72, A8 | Tiga versi Juli mencatat penghuni baru pada pembayaran tunai 8 Juli. Pada tanggal yang sama, catatan kas baris 183 memuat refund A8 Rp190.000. Tab Agustus baris 99 mencatat penghuni Juli pindah dari A8 ke C8. | Rp1.500.000 → Rp1.300.000 |
+| `Aug '25` baris 94, C3 | Tab `Jul '25 (2)` baris 184 mencatat refund C3 Rp150.000. `J94` Agustus dan komentar `D33` pada riwayat kamar `SRC-002/22` mencatat penghuni baru sebelum pembayaran 13 Agustus. Tanggal masuk tercatat 9 dan 12 Agustus pada kedua sumber. Penghuni yang sama membayar Rp1.500.000 pada 13 September. | Rp1.700.000 → Rp1.500.000 |
+| `Sept'25` baris 124, D6 | `H173` mencatat refund D6 Rp140.000 pada 22 September. Pembayaran 27 September mendahului tanggal masuk 29 September di `J124`. Penghuni yang sama membayar Rp1.400.000 pada Oktober, baris 124. | Rp1.600.000 → Rp1.400.000 |
+| `oct'25 new` baris 84, A20 | `B84` dan `J84` menempatkan pembayaran dan masuk penghuni baru pada 18 Oktober. `H186` mencatat refund A20 Rp190.000 pada 20 Oktober. | Rp1.500.000 → Rp1.300.000 |
+| `oct'25 new` baris 104, C14 | Refund C14 Rp145.000 tercatat 10 Oktober di `H172`. `J104` mencatat penghuni baru pada 20 Oktober dengan tahun tertulis `20`. `B104` bertanggal 20 Oktober 2025 dan tab November baris 104 mencatat penghuni yang sama membayar Rp1.500.000. | Rp1.700.000 → Rp1.500.000 |
+| `oct'25 new` baris 134, D16 | Catatan kas `H173` mencatat refund D16 Rp190.000 pada 11 Oktober. `J134` mencatat penghuni baru masuk 16 Oktober, sama dengan tanggal bayar. Sewa November baris 134 Rp1.400.000. Komentar `G134` juga menyebut deposit dan DP Rp500.000. Nominal yang dipisahkan dari pembayaran Oktober mengikuti selisih Rp200.000. | Rp1.600.000 → Rp1.400.000 |
+
+Kesembilan pembayaran menjadi `lunas` karena bagian sewanya sama dengan `Harga`. Total penerimaan sewa turun Rp1.800.000, dari Rp1.841.013.408 menjadi Rp1.839.213.408. Pemeriksaan CSV memastikan setiap pembayaran yang diubah hanya muncul sekali untuk kamar dan tanggal tersebut.
+
+Sebanyak 15 dari 24 kasus tetap terbuka. Misalnya, riwayat D2 Oktober 2024 memuat tanggal deposit yang berbeda dengan catatan masuk. Refund D11 Oktober 2024, A10 Januari 2025, C11 Maret 2025, dan beberapa catatan kas lain bisa dicatat terpisah. Selisih debit sewanya masih perlu bukti. Rujukan dan hasil cek tiap baris ada di daftar cek privat. Ada 83 baris berstatus `tidak_diketahui` setelah pengolahan ulang.
 
 ## Berkas kerja internal
 
