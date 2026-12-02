@@ -54,7 +54,7 @@ REVIEWED_QRIS_AMOUNTS = {
     "SRC-001/41": (
         (27, 41), (30, 71), (32, 91), (33, 101), (35, 121), (37, 141),
         (40, 171), (41, 181), (57, 73), (59, 103), (60, 113), (61, 123),
-        (65, 163), (66, 173), (67, 183), (79, 24), (84, 74), (91, 144),
+        (65, 163), (66, 173), (67, 183), (79, 24), (84, 74), (87, 104), (91, 144),
     ),
     "SRC-001/42": (
         (57, 11), (59, 31), (60, 41), (63, 71), (66, 101), (68, 121),
@@ -64,7 +64,7 @@ REVIEWED_QRIS_AMOUNTS = {
     ),
     "SRC-001/43": (
         (57, 11), (60, 41), (63, 71), (66, 101), (68, 121), (70, 141),
-        (73, 171), (77, 211), (87, 86), (89, 63), (90, 73), (92, 103),
+        (73, 171), (76, 153), (77, 211), (87, 86), (89, 63), (90, 73), (92, 103),
         (116, 64), (126, 164),
     ),
     "SRC-001/45": (
@@ -92,16 +92,24 @@ REVIEWED_QRIS_AMOUNTS = {
 REVIEWED_DEPOSIT_ROWS = {
     "SRC-001/21": (65,),
     "SRC-001/22": (34, 37, 52, 57),
-    "SRC-001/23": (34, 52),
+    "SRC-001/23": (27, 34, 52),
     "SRC-001/24": (35,),
     "SRC-001/27": (39,),
-    "SRC-001/34": (51, 61),
-    "SRC-001/37": (37, 65),
-    "SRC-001/38": (63,),
-    "SRC-001/39": (52, 53, 54, 56, 57),
+    "SRC-001/29": (41,),
+    "SRC-001/32": (27,),
+    "SRC-001/34": (34, 51, 61),
+    "SRC-001/36": (27,),
+    "SRC-001/37": (37, 65, 84),
+    "SRC-001/38": (37, 38, 63),
+    "SRC-001/39": (52, 53, 54, 56, 57, 61, 81),
     "SRC-001/42": (118,),
+    "SRC-001/43": (62, 118),
+    "SRC-001/45": (128,),
+    "SRC-002/2": (79, 84, 105, 127, 129),
+    "SRC-002/6": (121,),
 }
 RENT_DEBIT_ADJUSTMENTS = {
+    ("SRC-001/11", "A", 38): (100_000, "sewa_kasur_dipisahkan_berdasarkan_keterangan"),
     ("SRC-001/27", "A", 64): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/30", "A", 32): (
         200_000,
@@ -159,6 +167,7 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 56): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
+    ("SRC-001/45", "A", 130): (100_000, "setoran_deposit_dipisahkan_berdasarkan_keterangan"),
     **{
         (sheet, "A", row): (code_amount, "kode_unik_qris_dipisahkan")
         for sheet, entries in REVIEWED_QRIS_AMOUNTS.items()
@@ -198,6 +207,54 @@ CROSS_MONTH_RENT_ALLOCATIONS = {
         "room": "D6", "date": date(2025, 1, 22), "price": 1_300_000,
         "parts": (("2025-01", 1_250_000, 19),),
     },
+    # D14. G132 Oktober memisahkan deposit dan DP. J132 November mencatat sisanya.
+    ("SRC-002/4", "A", 132): {
+        "room": "D14", "date": date(2025, 10, 17), "price": 1_400_000, "deposit": 200_000,
+        "parts": (("2025-11", 500_000, 3),),
+    },
+    ("SRC-002/5", "A", 132): {
+        "room": "D14", "date": date(2025, 11, 5), "price": 1_400_000,
+        "parts": (("2025-11", 900_000, 3),),
+    },
+}
+# Harga di Excel masih memakai tarif AC atau tarif sebulan penuh pada baris ini.
+REVIEWED_RENT_PRICES = {
+    ("SRC-001/1", "A", 34): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/2", "A", 35): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/8", "A", 37): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/9", "A", 37): (1_200_000, 800_000, "tarif_non_ac_berdasarkan_keterangan"),
+    ("SRC-001/30", "A", 63): (1_300_000, 500_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+    ("SRC-001/36", "A", 84): (1_400_000, 400_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+    ("SRC-001/37", "A", 84): (1_400_000, 700_000, "tarif_setengah_bulan_berdasarkan_keterangan"),
+    ("SRC-001/41", "A", 58): (1_500_000, 800_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+    ("SRC-001/45", "A", 68): (1_300_000, 150_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+    ("SRC-001/45", "A", 100): (1_500_000, 200_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+    ("SRC-002/3", "A", 128): (1_400_000, 350_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+    ("SRC-002/3", "A", 132): (1_400_000, 700_000, "tarif_perpanjangan_berdasarkan_keterangan"),
+}
+REVIEWED_RENT_SPLITS = {
+    # J32 mencatat tambahan satu minggu. DATE hanya memuat satu tanggal.
+    ("SRC-001/15", "A", 32): {
+        "price": 800_000,
+        "parts": (
+            (date(2023, 2, 21), "2023-02", 800_000, 21),
+            (date(2023, 2, 21), "2023-02", 200_000, None),
+        ),
+    },
+    # J52 mencatat dua perpanjangan, masing-masing sampai 31 Mei dan 10 Juni.
+    ("SRC-001/30", "A", 52): {
+        "price": 1_300_000,
+        "parts": (
+            (date(2024, 5, 21), "2024-05", 500_000, 21),
+            (date(2024, 5, 30), "2024-06", 500_000, None),
+        ),
+    },
+}
+# Periode lembar didukung catatan meski tanggal, DD, atau nominalnya butuh penyesuaian.
+REVIEWED_BILL_PERIOD_ROWS = {
+    ("SRC-001/18", "A", 60), ("SRC-001/22", "A", 38), ("SRC-001/23", "A", 27),
+    ("SRC-001/34", "A", 34), ("SRC-001/38", "A", 37), ("SRC-001/39", "A", 61),
+    ("SRC-001/41", "A", 87),
 }
 # Bukti dari DD, riwayat kamar, dan dua tab sekitar dicatat di daftar cek privat.
 REVIEWED_SHEET_BILL_ROWS = {
@@ -699,8 +756,11 @@ def clean_ledger(ledger):
         occupant_change = OCCUPANT_CHANGES.get(location)
         adjustment = RENT_DEBIT_ADJUSTMENTS.get(location)
         cross_month = CROSS_MONTH_RENT_ALLOCATIONS.get(location)
+        reviewed_price = REVIEWED_RENT_PRICES.get(location)
+        rent_split = REVIEWED_RENT_SPLITS.get(location)
         if (price and debit and price > 0 and debit > 0 and price != debit
-                and not (confirmed_deposit or excel_deposit or occupant_change or adjustment or cross_month)):
+                and not (confirmed_deposit or excel_deposit or occupant_change or adjustment
+                         or cross_month or reviewed_price or rent_split)):
             review.append(review_item(row, "harga_berbeda_dari_debit"))
         if re.search(r"\bjatuh\s+tempo\b", note):
             review.append(review_item(row, "cek_jatuh_tempo"))
@@ -745,6 +805,20 @@ def clean_ledger(ledger):
                 raise ValueError(f"Periode tagihan pada {sheet} {block}{number} perlu dicek ulang.")
             period = row["period"]
             review.append(review_item(row, "periode_tagihan_dicocokkan_dengan_tab_pembanding"))
+        elif location in REVIEWED_BILL_PERIOD_ROWS:
+            period = row["period"]
+            review.append(review_item(row, "periode_tagihan_dicocokkan_dengan_tab_pembanding"))
+
+        if reviewed_price:
+            listed_price, billed_price, reason = reviewed_price
+            excluded = adjustment[0] if adjustment else 0
+            if price != listed_price or debit != billed_price + excluded:
+                sheet, block, number = location
+                raise ValueError(f"Tarif sewa pada {sheet} {block}{number} perlu dicek ulang.")
+            row = dict(row, price=billed_price)
+            price = billed_price
+            period = row["period"]
+            review.append(review_item(row, reason))
 
         if not code:
             stats["kode_kamar_kosong"] += 1
@@ -752,7 +826,7 @@ def clean_ledger(ledger):
         if any(day.isoformat()[:7] != row["period"] for day in dates):
             stats["tanggal_lintas_bulan"] += 1
             review.append(review_item(row, "cek_periode_tagihan_lintas_bulan"))
-        if len(dates) > 1 and not occupant_change:
+        if len(dates) > 1 and not (occupant_change or rent_split):
             stats["pembayaran_gabungan"] += 1
             review.append(review_item(row, "tanggal_gabungan_satu_debit"))
         if occupant_change:
@@ -801,6 +875,25 @@ def clean_ledger(ledger):
             "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
             if len(dates) > 1 else "",
         }
+        if rent_split:
+            parts = rent_split["parts"]
+            if (dates != tuple(sorted({paid_on for paid_on, _, _, _ in parts}))
+                    or price != rent_split["price"]
+                    or debit != sum(rent for _, _, rent, _ in parts)):
+                sheet, block, number = location
+                raise ValueError(f"Rincian perpanjangan pada {sheet} {block}{number} perlu dicek ulang.")
+            review.append(review_item(row, "sewa_dibagi_berdasarkan_perpanjangan"))
+            for index, (paid_on, billing_period, rent, due_day) in enumerate(parts):
+                allocated = dict(payment, tanggal_pembayaran=paid_on.isoformat(),
+                                 nominal_pembayaran=rent, tanggal_pembayaran_gabungan="")
+                bill_row = dict(row, price=rent, dd=due_day)
+                key = bill_key(row, code, billing_period)
+                if index:
+                    bill_row["bill_id_suffix"] = "-perpanjangan"
+                    key = (*key, location, "perpanjangan")
+                payments.append(allocated)
+                bill_groups[key].append((bill_row, allocated, (paid_on,)))
+            continue
         if cross_month:
             parts = cross_month["parts"]
             deposit = cross_month.get("deposit", 0)

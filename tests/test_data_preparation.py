@@ -103,26 +103,66 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-001/37", 83, "D6", date(2024, 12, 22), 1_350_000, 1_300_000, 19),
             ("SRC-001/38", 66, "C17", date(2025, 1, 2), 200_000, 1_500_000, 29),
             ("SRC-001/38", 83, "D6", date(2025, 1, 22), 1_250_000, 1_300_000, 19),
+            ("SRC-002/4", 132, "D14", date(2025, 10, 17), 700_000, 1_400_000, 5),
+            ("SRC-002/5", 132, "D14", date(2025, 11, 5), 900_000, 1_400_000, 3),
         )
         rows = []
         for sheet, number, room, paid_on, debit, price, dd in cases:
             row = receipt(number, paid_on, debit, sheet=sheet, period=paid_on.isoformat()[:7])
             rows.append(dict(row, no=room, detail=f"Kamar Kos #{room}", price=price, dd=dd))
-        ledger = Ledger(rows, [], {}, {}, [JULY_TAB], {"c13", "c17", "d6"})
+        ledger = Ledger(rows, [], {}, {}, [JULY_TAB], {"c13", "c17", "d6", "d14"})
         payments, review, _ = clean_ledger(ledger)
 
         self.assertEqual([(p["kode_kamar"], p["periode_tagihan"], p["nominal_pembayaran"]) for p in payments], [
             ("C13", "2024-12", 700_000), ("C13", "2024-12", 800_000),
             ("C17", "2024-12", 1_300_000), ("D6", "2024-12", 1_300_000),
             ("D6", "2025-01", 50_000), ("C17", "2024-12", 200_000), ("D6", "2025-01", 1_250_000),
+            ("D14", "2025-11", 500_000), ("D14", "2025-11", 900_000),
         ])
         self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
-        self.assertEqual(len({p["id_tagihan"] for p in payments}), 4)
-        self.assertEqual(sum(p["nominal_tagihan"] != "" for p in payments), 4)
+        self.assertEqual(len({p["id_tagihan"] for p in payments}), 5)
+        self.assertEqual(sum(p["nominal_tagihan"] != "" for p in payments), 5)
         self.assertEqual(payments[4]["tanggal_pembayaran"], "2024-12-22")
         self.assertEqual(payments[4]["id_tagihan"], payments[6]["id_tagihan"])
         self.assertEqual(payments[5]["tanggal_jatuh_tempo"], "2024-12-29")
+        october_dp, november_receipt = payments[-2:]
+        self.assertEqual(october_dp["id_tagihan"], november_receipt["id_tagihan"])
+        self.assertEqual(october_dp["nominal_tagihan"], 1_400_000)
+        self.assertEqual(november_receipt["nominal_tagihan"], "")
+        self.assertEqual(october_dp["tanggal_pembayaran"], "2025-10-17")
+        self.assertEqual(november_receipt["tanggal_jatuh_tempo"], "2025-11-03")
         self.assertIn("deposit_dipisahkan_berdasarkan_bukti_excel", {r["pemeriksaan"] for r in review})
+
+    def test_reviewed_extensions_preserve_receipt_totals_and_separate_bills(self):
+        february = receipt(32, date(2023, 2, 21), 1_000_000, sheet="SRC-001/15", period="2023-02")
+        may = receipt(52, "21,30/05/2024", 1_000_000, sheet="SRC-001/30", period="2024-05")
+        june = receipt(52, "", 1_500_000, sheet="SRC-001/31", period="2024-06")
+        payments, review, _ = run_cleaning(
+            dict(february, price=800_000), dict(may, price=1_300_000), dict(june, price=1_300_000),
+        )
+        self.assertEqual([(p["periode_tagihan"], p["tanggal_pembayaran"], p["nominal_pembayaran"],
+                           p["nominal_tagihan"]) for p in payments], [
+            ("2023-02", "2023-02-21", 800_000, 800_000),
+            ("2023-02", "2023-02-21", 200_000, 200_000),
+            ("2024-05", "2024-05-21", 500_000, 500_000),
+            ("2024-06", "2024-05-30", 500_000, 500_000),
+        ])
+        self.assertEqual(len({p["id_tagihan"] for p in payments}), 4)
+        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertEqual(sum(r["pemeriksaan"] == "sewa_dibagi_berdasarkan_perpanjangan" for r in review), 2)
+
+    def test_reviewed_rate_can_be_combined_with_a_deposit_adjustment(self):
+        row = receipt(84, date(2024, 12, 15), 900_000, sheet="SRC-001/37", period="2024-12")
+        row.update(price=1_400_000, dd=15, note="New 1/2 bulan sampai tgl 01 di Jan")
+        payments, review, _ = run_cleaning(row)
+        self.assertEqual(payments[0]["periode_tagihan"], "2024-12")
+        self.assertEqual(payments[0]["nominal_pembayaran"], 700_000)
+        self.assertEqual(payments[0]["nominal_tagihan"], 700_000)
+        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertIn("tarif_setengah_bulan_berdasarkan_keterangan", {r["pemeriksaan"] for r in review})
+        self.assertIn("deposit_dipisahkan_berdasarkan_bukti_excel", {r["pemeriksaan"] for r in review})
+        with self.assertRaisesRegex(ValueError, "SRC-001/37 A84"):
+            run_cleaning(dict(row, debit=899_999))
 
     def test_reviewed_qris_and_deposit_amounts_only_apply_to_listed_rows(self):
         for sheet, number, unreviewed, period, extra, reason in (
@@ -187,7 +227,8 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-001/40", "2025-03", 26, 31, 500, "lunas"),
             ("SRC-001/41", "2025-04", 26, 31, 500, "lunas"),
             ("SRC-001/41", "2025-04", 86, 188, 500, "lunas"),
-            ("SRC-001/41", "2025-04", 87, 188, 688, "tidak_diketahui"),
+            ("SRC-001/41", "2025-04", 87, 104, 500, "lunas"),
+            ("SRC-001/41", "2025-04", 88, 188, 688, "tidak_diketahui"),
         ):
             with self.subTest(sheet=sheet, number=number):
                 year, month = period.split("-")
