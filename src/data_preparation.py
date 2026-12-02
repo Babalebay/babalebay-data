@@ -198,6 +198,39 @@ CROSS_MONTH_RENT_ALLOCATIONS = {
         "parts": (("2025-01", 1_250_000, 19),),
     },
 }
+# Bukti dari DD, riwayat kamar, dan dua tab sekitar dicatat di daftar cek privat.
+REVIEWED_SHEET_BILL_ROWS = {
+    ("SRC-001/3", "A"): (25, 26),
+    ("SRC-001/5", "A"): (25,),
+    ("SRC-001/6", "A"): (25,),
+    ("SRC-001/7", "A"): (25,),
+    ("SRC-001/9", "A"): (25,),
+    ("SRC-001/10", "A"): (25,),
+    ("SRC-001/11", "A"): (25,),
+    ("SRC-001/12", "A"): (25,),
+    ("SRC-001/13", "A"): (25,),
+    ("SRC-001/14", "N"): (28, 29),
+    ("SRC-001/15", "A"): (55,),
+    ("SRC-001/19", "A"): (60,),
+    ("SRC-001/20", "A"): (56, 60),
+    ("SRC-001/21", "A"): (55, 56),
+    ("SRC-001/24", "A"): (27, 34, 58),
+    ("SRC-001/26", "A"): (34,),
+    ("SRC-001/27", "A"): (60,),
+    ("SRC-001/28", "A"): (60,),
+    ("SRC-001/29", "A"): (60,),
+    ("SRC-001/30", "A"): (60,),
+    ("SRC-001/31", "A"): (60,),
+    ("SRC-001/32", "A"): (24, 53, 60),
+    ("SRC-001/33", "A"): (53, 60),
+    ("SRC-001/34", "A"): (24,),
+    ("SRC-001/35", "A"): (60,),
+    ("SRC-001/36", "A"): (24, 34, 87),
+    ("SRC-001/37", "A"): (24, 87),
+    ("SRC-001/38", "A"): (24, 62, 87),
+    ("SRC-001/40", "A"): (32,),
+    ("SRC-002/2", "A"): (121,),
+}
 CORE_FIELDS = ("no", "date", "detail", "price", "debit")
 CODE = re.compile(r"[a-z]+[0-9]+")
 LEGACY_ROOM = re.compile(r"^kamar kos\s*#\s*([a-z]?)([0-9]+)(?=-ac\b|[\s(]|$)")
@@ -702,6 +735,15 @@ def clean_ledger(ledger):
                 unresolved_bills.add(bill_key(row, code, period or row["period"]))
             stats["baris_ditahan"] += 1
             continue
+
+        if row["row"] in REVIEWED_SHEET_BILL_ROWS.get(location[:2], ()):
+            due = bill_due_date(row["period"], row)
+            if (not code or price is None or debit != price or len(dates) != 1 or due is None
+                    or dates[0].isoformat()[:7] == row["period"] or abs((dates[0] - due).days) > 7):
+                sheet, block, number = location
+                raise ValueError(f"Periode tagihan pada {sheet} {block}{number} perlu dicek ulang.")
+            period = row["period"]
+            review.append(review_item(row, "periode_tagihan_dicocokkan_dengan_tab_pembanding"))
 
         if not code:
             stats["kode_kamar_kosong"] += 1

@@ -73,6 +73,26 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
         self.assertEqual(payments[0]["status_persetujuan"], "disetujui")
 
+    def test_reviewed_sheet_period_preserves_the_original_payment_date(self):
+        for sheet, period, number, paid_on, due in (
+            ("SRC-001/9", "2022-08", 25, date(2022, 7, 31), date(2022, 8, 1)),
+            ("SRC-002/2", "2025-08", 121, date(2025, 9, 1), date(2025, 8, 30)),
+        ):
+            with self.subTest(sheet=sheet, number=number):
+                row = dict(receipt(number, paid_on, 500, sheet=sheet, period=period), dd=due.day)
+                payments, review, _ = run_cleaning(row)
+                self.assertEqual(payments[0]["periode_tagihan"], period)
+                self.assertEqual(payments[0]["tanggal_pembayaran"], paid_on.isoformat())
+                self.assertEqual(payments[0]["tanggal_jatuh_tempo"], due.isoformat())
+                self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+                self.assertIn("periode_tagihan_dicocokkan_dengan_tab_pembanding",
+                              {item["pemeriksaan"] for item in review})
+
+                other = dict(row, sheet="SRC-001/46", period=paid_on.isoformat()[:7])
+                duplicates, _, stats = run_cleaning(row, other)
+                self.assertEqual(duplicates, [])
+                self.assertEqual(stats["kandidat_duplikat"], 2)
+
     def test_reviewed_cross_month_receipts_are_applied_to_the_documented_bills(self):
         cases = (
             ("SRC-001/36", 62, "C13", date(2024, 11, 26), 700_000, 1_500_000, 5),
