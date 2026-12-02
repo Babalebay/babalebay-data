@@ -246,6 +246,21 @@ class PaymentMappingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SRC-001/41 A86"):
             run_cleaning(row)
 
+    def test_reviewed_late_fee_releases_only_the_documented_room_rent(self):
+        row = receipt(95, date(2025, 9, 9), 1_800_000, sheet="SRC-002/3", period="2025-09")
+        row.update(price=1_500_000, dd=12, note="Denda 300rb telat 1 minggu")
+        payments, review, _ = run_cleaning(row)
+        self.assertEqual(len(payments), 1)
+        self.assertEqual(payments[0]["nominal_pembayaran"], 1_500_000)
+        self.assertEqual(payments[0]["status_pembayaran"], "lunas")
+        self.assertEqual(payments[0]["tanggal_jatuh_tempo"], "")
+        self.assertEqual({r["pemeriksaan"] for r in review},
+                         {"denda_dipisahkan_berdasarkan_keterangan", "dd_perlu_verifikasi"})
+        self.assertEqual(run_cleaning(dict(row, row=96))[0], [])
+        self.assertEqual(run_cleaning(dict(row, note=row["note"] + " dan air"))[0], [])
+        with self.assertRaisesRegex(ValueError, "SRC-002/3 A95"):
+            run_cleaning(dict(row, debit=1_800_001))
+
     def test_assumed_water_payment_is_removed_only_for_the_reviewed_row(self):
         row = receipt(67, "18+28/11/2024", 100_500, sheet="SRC-001/36", period="2024-11")
         payments, review, _ = run_cleaning(row)

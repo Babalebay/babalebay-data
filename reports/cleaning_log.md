@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.541 baris alokasi penerimaan dari 1.536 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [penerapan 40 baris dari daftar cek privat](#penerapan-40-baris-dari-daftar-cek-privat).
+CSV terbaru memuat **1.542 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [pemisahan denda C4](#pemisahan-denda-c4).
 
 ## Versi Juli 2025
 
@@ -43,19 +43,19 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 
 | Pemeriksaan | Sebelum | Sesudah |
 | --- | ---: | ---: |
-| Baris penerimaan yang lolos | 1.493 | 1.541 |
-| Baris ditahan setelah pemilihan Juli | 337 | 294 |
+| Baris penerimaan yang lolos | 1.493 | 1.542 |
+| Baris ditahan setelah pemilihan Juli | 337 | 293 |
 | Penerimaan tanpa kode kamar | 406 | 0 |
-| Baris dengan periode dan nominal tagihan terisi | 0 | 1.511 |
+| Baris dengan periode dan nominal tagihan terisi | 0 | 1.512 |
 | Baris dengan jatuh tempo terisi | 0 | 1.486 |
-| Baris berstatus `lunas` | 0 | 1.444 |
+| Baris berstatus `lunas` | 0 | 1.445 |
 | Baris berstatus `parsial` | 0 | 0 |
 | Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 97 |
-| Baris dengan pembayaran `disetujui` | 0 | 1.541 |
+| Baris dengan pembayaran `disetujui` | 0 | 1.542 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 39 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Tiga baris bisa dibagi berdasarkan tanggal dan nominalnya, yaitu `April '24` baris 55, `May '24` baris 52, dan `Sept '24` baris 53. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 88 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 29 tagihan yang perlu cek `DD`, 71 baris penerimaan dengan selisih yang perlu diverifikasi, dan 26 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 30 tagihan yang perlu cek `DD`, 71 baris penerimaan dengan selisih yang perlu diverifikasi, dan 26 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -312,6 +312,14 @@ Menurut keterangan pemilik yang diteruskan pada 2 Desember 2026, semua tagihan d
 Di `SRC-002` tab `Sept'25` baris 95, `Harga` Rp1.500.000 dan debit Rp1.800.000. `J95` menyebut denda Rp300.000, tepat sebesar selisihnya. Untuk kasus lain, cocokkan nominal tambahan dengan catatan denda, riwayat masuk penghuni, atau bagian `AIR` sebelum memisahkannya dari sewa.
 
 Keterangan pemilik dicatat untuk keseluruhan pembukuan. Status `tidak_diketahui` pada 97 baris di CSV masih menandai alokasi atau pencocokan tagihan yang terbuka. Nominal denda per baris tetap mengikuti bukti Excel, termasuk aturan denda yang berlaku jika nominalnya perlu dihitung. Aturan pencocokan ada di [kamus data](data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
+
+### Pemisahan denda C4
+
+C4 di `Sept'25` baris 95 sebelumnya ditahan karena `J95` menyebut denda. Setelah Rp300.000 dipisahkan dari debit Rp1.800.000, sewa September Rp1.500.000 masuk CSV sebagai `lunas`. Penerimaan sewa seluruh CSV bertambah Rp1.500.000 karena baris ini baru masuk. Pembayaran C4 pada tab Agustus dan Oktober tercatat pada tanggal lain.
+
+`B95` berisi 9 September dan `E95` berisi `DD` tanggal 12, tetapi `J95` menyebut keterlambatan satu minggu. Tanggal bayar tetap 9 September. Jatuh tempo pada baris ini dikosongkan untuk cek ulang sebelum menghitung keterlambatan.
+
+Pada 97 baris yang sudah berstatus `tidak_diketahui`, catatan, komentar sel, rumus, dan tab sekitar belum menunjukkan nominal denda yang bisa dipasangkan ke pembayaran yang sama. Ke-97 baris tetap terbuka.
 
 ## Berkas kerja internal
 
