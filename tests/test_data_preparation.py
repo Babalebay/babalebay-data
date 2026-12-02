@@ -264,6 +264,24 @@ class PaymentMappingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SRC-002/3 A95"):
             run_cleaning(dict(row, debit=1_800_001))
 
+    def test_c11_move_in_deposit_keeps_november_due_date_only(self):
+        october = receipt(101, date(2025, 10, 13), 1_700_000, sheet="SRC-002/4", period="2025-10")
+        november = receipt(101, date(2025, 11, 6), 1_500_000, sheet="SRC-002/5", period="2025-11")
+        october.update(price=1_500_000, dd=6, note="New tgl 13/10/25")
+        november.update(price=1_500_000, dd=6)
+
+        payments, review, _ = run_cleaning(october, november)
+
+        self.assertEqual([(p["periode_tagihan"], p["nominal_pembayaran"], p["status_pembayaran"],
+                           p["tanggal_jatuh_tempo"]) for p in payments], [
+            ("2025-10", 1_500_000, "lunas", ""),
+            ("2025-11", 1_500_000, "lunas", "2025-11-06"),
+        ])
+        self.assertEqual({(r["sumber_lembar"], r["pemeriksaan"]) for r in review}, {
+            ("SRC-002/4", "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-002/4", "dd_perlu_verifikasi"),
+        })
+
     def test_assumed_water_payment_is_removed_only_for_the_reviewed_row(self):
         row = receipt(67, "18+28/11/2024", 100_500, sheet="SRC-001/36", period="2024-11")
         payments, review, _ = run_cleaning(row)

@@ -24,6 +24,7 @@ ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 REVIEWED_LATE_FEE_ROW = ("SRC-002/3", "A", 95)
+REVIEWED_C11_DEPOSIT_ROW = ("SRC-002/4", "A", 101)
 JULY_2024_A9 = ("SRC-001/32", "A", 32)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 OCCUPANT_CHANGES = {
@@ -173,6 +174,7 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/41", "A", 86): (2 * 94, "kode_unik_qris_dipisahkan"),
     ("SRC-001/45", "A", 130): (100_000, "setoran_deposit_dipisahkan_berdasarkan_keterangan"),
     REVIEWED_LATE_FEE_ROW: (300_000, "denda_dipisahkan_berdasarkan_keterangan"),
+    REVIEWED_C11_DEPOSIT_ROW: (200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
     **{
         (sheet, "A", row): (code_amount, "kode_unik_qris_dipisahkan")
         for sheet, entries in REVIEWED_QRIS_AMOUNTS.items()
@@ -874,8 +876,9 @@ def clean_ledger(ledger):
                 raise ValueError(f"Penyesuaian debit pada {sheet} {block}{number} perlu dicek ulang.")
             debit -= non_rent_amount
             review.extend(review_item(row, reason) for reason in reasons)
-            if location == REVIEWED_LATE_FEE_ROW:
-                # DATE mendahului DD, tetapi J95 menyebut telat satu minggu.
+            if location in (REVIEWED_LATE_FEE_ROW, REVIEWED_C11_DEPOSIT_ROW):
+                # C4: DATE mendahului DD, tetapi J95 menyebut telat satu minggu.
+                # C11: tanggal 6 cocok dengan pembayaran rutin November, sebelum tanggal masuk Oktober.
                 row = dict(row, dd=None)
         payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
