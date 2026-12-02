@@ -79,6 +79,17 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payments[0]["status_pembayaran"], "tidak_diketahui")
         self.assertEqual(payments[0]["status_persetujuan"], "disetujui")
 
+    def test_owner_confirmation_applies_to_the_two_books_without_resolving_allocations(self):
+        for sheet, status in (("SRC-001/46", "lunas"), ("SRC-002/2", "lunas"), ("SRC-003/2", "")):
+            with self.subTest(sheet=sheet):
+                row = receipt(63, date(2025, 8, 5), 600, sheet=sheet)
+                payments, _, _ = run_cleaning(row)
+                payment, = payments
+                self.assertEqual(payment["status_pelunasan_pemilik"], status)
+                self.assertEqual(payment["status_alokasi_sewa"], "perlu_verifikasi")
+                self.assertEqual(payment["nominal_alokasi_sewa"], "")
+                self.assertEqual(payment["status_pembayaran"], "tidak_diketahui")
+
     def test_reviewed_sheet_period_preserves_the_original_payment_date(self):
         for sheet, period, number, paid_on, due in (
             ("SRC-001/9", "2022-08", 25, date(2022, 7, 31), date(2022, 8, 1)),

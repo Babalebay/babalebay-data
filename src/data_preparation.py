@@ -20,6 +20,8 @@ from openpyxl.utils import get_column_letter
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCES = {"e440a4a6d30d": "SRC-001", "d685f96002b4": "SRC-002"}
+# Konfirmasi WhatsApp pemilik pada 2 Desember 2026 untuk tagihan dalam kedua berkas.
+OWNER_CONFIRMED_PAID_SOURCES = {"SRC-001", "SRC-002"}
 ROOM_TABS = {"SRC-001": (51, 52), "SRC-002": (22, 23)}
 JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
@@ -663,7 +665,7 @@ PAYMENT_FIELDS = (
     "sumber_lembar", "kolom_awal_blok", "baris", "periode_lembar", "kode_kamar",
     "tanggal_pembayaran", "nominal_debit_asli", "nominal_alokasi_sewa", "status_alokasi_sewa",
     "periode_tagihan", "nominal_tagihan",
-    "tanggal_jatuh_tempo", "status_pembayaran", "status_persetujuan",
+    "tanggal_jatuh_tempo", "status_pembayaran", "status_pelunasan_pemilik", "status_persetujuan",
     "id_tagihan", "tanggal_pembayaran_gabungan",
 )
 REVIEW_FIELDS = (
@@ -910,13 +912,16 @@ def clean_ledger(ledger):
                 # C4: DATE mendahului DD, tetapi J95 menyebut telat satu minggu.
                 # C11: tanggal 6 cocok dengan pembayaran rutin November, sebelum tanggal masuk Oktober.
                 row = dict(row, dd=None)
+        source_id = row["sheet"].split("/", 1)[0]
         payment = {
             "sumber_lembar": row["sheet"], "kolom_awal_blok": row["block"], "baris": row["row"],
             "periode_lembar": row["period"], "kode_kamar": code,
             "tanggal_pembayaran": dates[0].isoformat() if len(dates) == 1 else "",
             "nominal_debit_asli": original_debit, "nominal_alokasi_sewa": int(debit),
             "periode_tagihan": "", "nominal_tagihan": "", "tanggal_jatuh_tempo": "",
-            "status_pembayaran": "tidak_diketahui", "status_persetujuan": "disetujui",
+            "status_pembayaran": "tidak_diketahui",
+            "status_pelunasan_pemilik": "lunas" if source_id in OWNER_CONFIRMED_PAID_SOURCES else "",
+            "status_persetujuan": "disetujui",
             "id_tagihan": "", "tanggal_pembayaran_gabungan": "|".join(day.isoformat() for day in dates)
             if len(dates) > 1 else "",
         }

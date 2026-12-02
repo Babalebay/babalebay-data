@@ -307,11 +307,14 @@ Hasil perbandingan CSV mencakup 40 baris sumber yang berubah. Setiap debit di ke
 
 ## Klarifikasi pemilik tentang pelunasan dan komponen debit
 
-Menurut keterangan pemilik yang diteruskan pada 2 Desember 2026, semua tagihan dalam pembukuan sudah lunas. Sebagian pembayaran lewat jatuh tempo dan dikenai denda sesuai jumlah hari keterlambatan. Debit yang melebihi `Harga` bisa mencakup denda, deposit awal Rp200.000, atau biaya air sesuai pemakaian meter dan tarif per m³.
+Pemilik mengonfirmasi lewat WhatsApp pada 2 Desember 2026 bahwa semua tagihan yang tercatat di `pembukuan 2025 -2026.xlsx` dan `Pembukuan BL-2025 R1.xlsx` sudah lunas. Pemilik menjelaskan bahwa sebagian penghuni membayar lewat jatuh tempo atau meminta tanggalnya dipindah.
+
+- Denda bergantung pada jumlah hari keterlambatan. Pindah tanggal jatuh tempo juga bisa menambah biaya untuk hari tambahan. Petugas mencatat biaya tambahan ini secara manual.
+- Deposit Rp200.000 dibayar saat pertama masuk. Biaya air terpisah dari `Harga` kamar dan dihitung dari selisih meter akhir dan awal dikalikan tarif per m³.
 
 Di `SRC-002` tab `Sept'25` baris 95, `Harga` Rp1.500.000 dan debit Rp1.800.000. `J95` menyebut denda Rp300.000, tepat sebesar selisihnya. Untuk kasus lain, cocokkan nominal tambahan dengan catatan denda, riwayat masuk penghuni, atau bagian `AIR` sebelum memisahkannya dari sewa.
 
-Keterangan pemilik dicatat untuk keseluruhan pembukuan. Status `tidak_diketahui` pada 97 baris di CSV masih menandai alokasi atau pencocokan tagihan yang terbuka. Nominal denda per baris tetap mengikuti bukti Excel, termasuk aturan denda yang berlaku jika nominalnya perlu dihitung. Aturan pencocokan ada di [kamus data](data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
+CSV 2021–2025 mencatat `status_pelunasan_pemilik = lunas` pada 1.543 baris dari kedua berkas. Pada 72 baris yang masih `perlu_verifikasi`, alokasi sewa tetap kosong. Nominal, tanggal, serta hasil pencocokan Excel sama dengan pengolahan sebelumnya. Untuk menghitung denda atau keterlambatan per tagihan, pakai nominal tambahan dan jatuh tempo yang bisa ditelusuri dari Excel. Aturan pencocokan ada di [kamus data](data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
 
 ### Pemisahan denda C4
 
