@@ -99,6 +99,7 @@ REVIEWED_DEPOSIT_ROWS = {
     "SRC-001/37": (37, 65),
     "SRC-001/38": (63,),
     "SRC-001/39": (52, 53, 54, 56, 57),
+    "SRC-001/42": (118,),
 }
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/27", "A", 64): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
