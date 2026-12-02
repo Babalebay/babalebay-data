@@ -216,11 +216,11 @@ RENT_DEBIT_ADJUSTMENTS = {
     },
 }
 CROSS_MONTH_RENT_ALLOCATIONS = {
-    # J27 Agustus mencatat DP Rp300.000 untuk jatuh tempo 3 September. H27 mencatat deposit.
+    # J27 mencatat sewa sampai tanggal 27 dan DP untuk September. H27 mencatat deposit.
     ("SRC-001/21", "A", 27): {
         "room": "A4", "date": date(2023, 8, 29), "price": 800_000,
-        "deposit": 200_000, "unallocated": 400_000,
-        "parts": (("2023-09", 300_000, 3),),
+        "deposit": 200_000, "bill_prices": {"2023-08": 400_000},
+        "parts": (("2023-09", 300_000, 3), ("2023-08", 400_000, None)),
     },
     ("SRC-001/22", "A", 27): {
         "room": "A4", "date": date(2023, 9, 2), "price": 800_000,
@@ -1044,11 +1044,12 @@ def clean_ledger(ledger):
                 review.append(review_item(row, "kode_unik_qris_dipisahkan"))
             if unallocated:
                 review.append(review_item(row, "bagian_debit_belum_teralokasi"))
+            bill_prices = cross_month.get("bill_prices", {})
             for index, (billing_period, rent, due_day) in enumerate(parts):
                 paid_on = dates[index] if len(dates) > 1 else dates[0]
                 allocated = dict(payment, nominal_alokasi_sewa=rent,
                                  tanggal_pembayaran=paid_on.isoformat(), tanggal_pembayaran_gabungan="")
-                bill_row = dict(row, dd=due_day)
+                bill_row = dict(row, price=bill_prices.get(billing_period, row["price"]), dd=due_day)
                 if index:
                     bill_row["bill_id_suffix"] = f"-{billing_period}"
                 payments.append(allocated)

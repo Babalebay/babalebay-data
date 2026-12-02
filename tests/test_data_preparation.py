@@ -126,6 +126,26 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-04-30", ""])
         self.assertEqual([p["status_alokasi_sewa"] for p in payments], ["teralokasi", "perlu_verifikasi"])
 
+    def test_a4_preserves_september_invoice_when_releasing_august_rent(self):
+        august = receipt(27, date(2023, 8, 29), 900_000, sheet="SRC-001/21", period="2023-08")
+        september = receipt(27, date(2023, 9, 2), 500_000, sheet="SRC-001/22", period="2023-09")
+        for row in (august, september):
+            row.update(no="A4", detail="Kamar Kos #A4", price=800_000, dd=3)
+        august["note"] = "+ 400, smp tgl 27, DP 300 tgl 3 isi"
+        ledger = Ledger([august, september], [], {}, {}, [JULY_TAB], {"a4"})
+
+        payments, review, _ = clean_ledger(ledger)
+
+        self.assertEqual([p["nominal_debit_asli"] for p in payments], [900_000, "", 500_000])
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [300_000, 400_000, 500_000])
+        self.assertEqual([p["nominal_tagihan"] for p in payments], [800_000, 400_000, ""])
+        self.assertEqual([p["periode_tagihan"] for p in payments], ["2023-09", "2023-08", "2023-09"])
+        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-09-03", "", "2023-09-03"])
+        self.assertEqual([p["id_tagihan"] for p in payments],
+                         ["SRC-001/21:A27", "SRC-001/21:A27-2023-08", "SRC-001/21:A27"])
+        self.assertTrue(all(p["status_pembayaran"] == "lunas" for p in payments))
+        self.assertNotIn("bagian_debit_belum_teralokasi", {item["pemeriksaan"] for item in review})
+
     def test_d13_splits_april_balance_and_may_rent_without_repeating_the_debit(self):
         april = receipt(90, date(2025, 4, 30), 1_200_134, sheet="SRC-001/41", period="2025-04")
         april.update(no="D13", detail="Kamar Kos #D13", price=1_400_000, dd=30,

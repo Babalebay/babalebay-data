@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.547 baris dari 1.539 baris sumber**. Lihat [cek ulang 13 debit di bawah Harga](#cek-ulang-13-debit-di-bawah-harga) untuk angka yang dipakai di dashboard.
+CSV terbaru memuat **1.548 baris dari 1.539 baris sumber**. Lihat [cek sisa debit A4 dan D13](#cek-sisa-debit-a4-dan-d13) untuk angka yang dipakai di dashboard.
 
 ## Versi Juli 2025
 
@@ -578,6 +578,13 @@ Enam tagihan menghasilkan sembilan alokasi berstatus `lunas`. Tagihan cicilan me
 | `Nov '24` A85 · D8 dan `Dec '24` A82 · D5 | DP Rp200.000 untuk rencana pindah disebut pada kedua tab. Catatan pembatalan masih menyisakan pertanyaan apakah DP masuk sewa D5 dengan debit Rp1.300.000 atau dikembalikan. |
 | `May '25` A113 · D3 | Komentar mencatat DP Rp500.000 dan tab Juni merujuk DP yang sama. Rumus debit Juni juga memuat Rp500.000 di antara dua komponen Rp1.100.000, dengan pergantian penghuni. Porsi tiap tagihan belum jelas. |
 | `oct'25 new` A93 dan `nov'25` A93 · C2 | DP Rp300.000 Oktober dirujuk di November. Dua debit berjumlah Rp1.700.000 untuk `Harga` Rp1.500.000. Bukti deposit Rp200.000 per transaksi penghuni baru belum ditemukan. |
+
+## Cek sisa debit A4 dan D13
+
+- **A4 · `Aug '23` A27.** `J27` mencatat Rp400.000 sampai tanggal 27 dan DP Rp300.000 untuk tanggal 3. `G27` memisahkan Rp400.000 dari Rp500.000. Bagian Rp500.000 sudah dapat dirinci menjadi DP September Rp300.000 dan deposit Rp200.000 di `H27`. Penghuni Agustus dan September sama, penghuni Juli dan Oktober berbeda. Debit September Rp500.000 sudah melengkapi tagihan September Rp800.000. Saya masukkan Rp400.000 sebagai tagihan sewa Agustus dan catat tanggal bayar 29 Agustus sesuai `B27`. Tanggal 27 menerangkan masa sewa, jadi jatuh tempo Agustus masih kosong.
+- **D13 · `May '25` A123.** `K123` menyebut sisa sewa dan air pada debit gabungan. Setelah sisa sewa April Rp200.000 dipisahkan dari komponen Rp205.534, tersisa Rp5.534. `P123` mencatat tanggal air 4 Mei, `N123` berisi `Plan` Rp5.134, dan `O123` (`Act`) kosong. Catatan kas Mei juga belum menunjukkan nominal Rp5.534, jadi jumlah ini masih perlu bukti pembayaran air.
+
+Alokasi sewa bertambah Rp400.000 menjadi **Rp1.771.500.000**. Debit A4 Rp900.000 tercatat sekali untuk dua alokasi. CSV memuat 1.497 baris `teralokasi` dan 51 baris `perlu_verifikasi`.
 
 ## Berkas kerja internal
 
