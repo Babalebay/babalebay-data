@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit A8 November 2024](#cek-deposit-a8-november-2024).
+CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit A10 Januari 2025](#cek-deposit-a10-januari-2025).
 
 ## Versi Juli 2025
 
@@ -48,14 +48,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Penerimaan tanpa kode kamar | 406 | 0 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.514 |
 | Baris dengan jatuh tempo terisi | 0 | 1.487 |
-| Baris berstatus `lunas` | 0 | 1.468 |
+| Baris berstatus `lunas` | 0 | 1.469 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 75 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 74 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.543 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 39 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Tiga baris bisa dibagi berdasarkan tanggal dan nominalnya, yaitu `April '24` baris 55, `May '24` baris 52, dan `Sept '24` baris 53. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 50 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 49 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -456,6 +456,14 @@ Komentar `F31` menyebut tambahan kasur Rp100.000. Rumus `F31` menjumlahkan Rp1.3
 `J31` November menyebut pindah ke D2 pada tanggal 28. Rincian penghuni D2 di tab November dan Desember berbeda dari A8 November. Penghuni A8 Oktober cocok dengan C18 November, yang masih mencatat deposit lama bertanggal 28 Februari di `R67–S67`. Pada pembayaran A8 tanggal 22 November, rincian A8 menunjukkan penghuni pengganti. Salah satu unsur namanya juga muncul pada catatan refund Rp150.000 di `Jan '25 J31`.
 
 Berdasarkan pergantian penghuni, harga Desember, dan catatan refund, saya pisahkan Rp200.000 sebagai deposit awal dari debit Rp1.600.000. Sewa A8 November tercatat Rp1.400.000 termasuk tambahan kasur dan berstatus `lunas`. Total penerimaan sewa setelah proses ulang menjadi Rp1.837.813.408. Masih ada tujuh kasus dengan selisih Rp200.000 yang terbuka, dari total 75 baris `tidak_diketahui`.
+
+### Cek deposit A10 Januari 2025
+
+Di `Jan '25` baris 33, nama pada catatan `J33` cocok dengan penghuni Desember. Kredit `H33` Rp181.000 dicatat sebagai refund penghuni tersebut di daftar cek privat. Rincian penghuni Januari berbeda dari Desember dan sama dengan Februari, saat debit dan `Harga` sama-sama Rp1.300.000.
+
+`U33` berisi Rp200.000 di bagian `DATE OUT` dan komentarnya memuat tanggal 26 Januari serta satu unsur nama penghuni pengganti. Nominal itu sama dengan selisih debit Rp1.500.000 dan `Harga` Rp1.300.000 pada 24 Januari. Saya pisahkan selisihnya sebagai deposit awal berdasarkan pergantian penghuni, nominal, dan pembayaran Februari. Tanggal bayar sewa tetap 24 Januari sesuai `B33`. Tanggal 26 Januari dipertahankan sebagai rujukan komentar deposit.
+
+Setelah proses ulang, sewa A10 Januari tercatat Rp1.300.000 dan berstatus `lunas`. Total penerimaan sewa menjadi Rp1.837.613.408. Masih ada enam kasus dengan selisih Rp200.000 yang terbuka, dari total 74 baris `tidak_diketahui`.
 
 ## Berkas kerja internal
 

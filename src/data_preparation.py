@@ -156,6 +156,11 @@ RENT_DEBIT_ADJUSTMENTS = {
         "refund_dan_potongan_diasumsikan_sesuai_arahan_bagus",
     ),
     ("SRC-001/38", "A", 31): (200_000, "deposit_dipisahkan_berdasarkan_catatan_kas"),
+    ("SRC-001/38", "A", 33): (
+        200_000,
+        "deposit_dipisahkan_berdasarkan_bukti_excel",
+        "refund_dicatat_terpisah_berdasarkan_catatan_excel",
+    ),
     ("SRC-001/38", "A", 41): (
         200_000,
         "deposit_dipisahkan_sesuai_asumsi_bagus",

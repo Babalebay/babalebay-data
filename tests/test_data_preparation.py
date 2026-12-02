@@ -192,6 +192,7 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-001/35", 61, 64, "2024-10", 200_000, "refund_dicatat_terpisah_berdasarkan_catatan_excel"),
             ("SRC-001/35", 65, 66, "2024-10", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-001/36", 31, 32, "2024-11", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-001/38", 33, 34, "2025-01", 200_000, "refund_dicatat_terpisah_berdasarkan_catatan_excel"),
             ("SRC-001/39", 53, 55, "2025-02", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-001/42", 118, 120, "2025-05", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/3", 100, 92, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
