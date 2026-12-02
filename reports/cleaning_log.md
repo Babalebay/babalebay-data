@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [alokasi perpanjangan A1 Oktober 2022](#alokasi-perpanjangan-a1-oktober-2022).
+CSV terbaru memuat **1.543 baris alokasi penerimaan dari 1.537 baris sumber**. Lihat [hasil pengolahan ulang](#hasil-pengolahan-ulang) dan [cek deposit A12 Desember 2023](#cek-deposit-a12-desember-2023).
 
 ## Versi Juli 2025
 
@@ -48,14 +48,14 @@ Header `NO`, `DATE`, `PERINCIAN`, `DD`, `Harga`, dan debit dicek pada 51 lembar 
 | Penerimaan tanpa kode kamar | 406 | 0 |
 | Baris dengan periode dan nominal tagihan terisi | 0 | 1.514 |
 | Baris dengan jatuh tempo terisi | 0 | 1.487 |
-| Baris berstatus `lunas` | 0 | 1.463 |
+| Baris berstatus `lunas` | 0 | 1.464 |
 | Baris berstatus `parsial` | 0 | 0 |
-| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 80 |
+| Baris berstatus pembayaran `tidak_diketahui` | 1.493 | 79 |
 | Baris dengan pembayaran `disetujui` | 0 | 1.543 |
 
 - Ada 42 baris sumber dengan beberapa tanggal bayar dan satu debit gabungan. Sebanyak 39 baris masih menggunakan `tanggal_pembayaran_gabungan` dan dilaporkan terpisah dari rekap harian. Tiga baris bisa dibagi berdasarkan tanggal dan nominalnya, yaitu `April '24` baris 55, `May '24` baris 52, dan `Sept '24` baris 53. Di Excel, 14 debit sama dengan `Harga`, 24 lebih besar, dan 4 belum punya pasangan tagihan yang pasti. Sepuluh kasus terakhir dari kelompok 24 debit ditangani dengan catatan Excel dan asumsi kerja.
 - Jika cicilan muncul di beberapa baris, cocokkan ke tagihan yang sama lewat periode, kamar atau posisi blok, rincian, dan `Harga` yang konsisten. Simpan nominal tagihan sekali per `id_tagihan`. Sepuluh kandidat duplikat tetap ditahan. Lokasi baris sumber tersedia di daftar cek privat.
-- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 55 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
+- Sebanyak 87 baris dengan catatan deposit, biaya lain, atau modal masih perlu dicek. Ada 31 tagihan yang perlu cek `DD`, 54 baris penerimaan dengan selisih yang perlu diverifikasi, dan 25 baris dengan periode tagihan yang belum pasti. Tagihan tanpa pembayaran dan Januari–November 2021 masih membutuhkan sumber yang sesuai untuk rekap tunggakan lengkap.
 
 ## Pemetaan kode kamar historis
 
@@ -416,6 +416,14 @@ Di `Oct'22` baris 24, `J24` mencatat perpanjangan 25–30 Oktober dan rumus `G24
 Saya alokasikan Rp200.000 untuk perpanjangan Oktober dan Rp800.000 dari dua komponen lain di rumus untuk sewa November. Kedua tagihan berstatus `lunas` dengan tanggal bayar 30 Oktober 2022. Jatuh tempo perpanjangan 30 Oktober dan jatuh tempo sewa November 5 November mengikuti `DD` di masing-masing tab.
 
 Satu debit sumber Rp1.000.000 sekarang tercatat sebagai dua alokasi dengan total yang sama. Total penerimaan sewa seluruh CSV tetap Rp1.838.813.408. Masih ada 12 kasus dengan selisih Rp200.000 yang terbuka, dari total 80 baris `tidak_diketahui`.
+
+### Cek deposit A12 Desember 2023
+
+Rincian A12 di baris 35 menunjukkan penghuni berbeda pada November, Desember, dan Januari. Ketiga pembayaran masing-masing Rp1.400.000 dengan `Harga` Rp1.200.000. Deposit Rp200.000 tertulis di `H35` November dan `J35` Januari. Riwayat kamar di `SRC-001/51 B15` mencatat penghuni berikutnya masuk 20 Januari. Pada Februari, penghuni tersebut membayar Rp1.200.000, sama dengan `Harga`.
+
+`J35` Desember hanya mencatat uang tunai. Saya pakai pola pergantian penghuni dan setoran awal di kedua tab pembanding untuk memisahkan Rp200.000 sebagai deposit dari pembayaran 17 Desember. Catatan refund baris 88 Desember dan Januari sama-sama mencantumkan A12 dalam kelompok beberapa kamar. Catatan tersebut belum menunjukkan tanggal atau penerima refund A12 secara per transaksi.
+
+Setelah proses ulang, sewa Desember Rp1.200.000 berstatus `lunas`. Total penerimaan sewa menjadi Rp1.838.613.408. Masih ada 11 kasus dengan selisih Rp200.000 yang terbuka, dari total 79 baris `tidak_diketahui`.
 
 ## Berkas kerja internal
 
