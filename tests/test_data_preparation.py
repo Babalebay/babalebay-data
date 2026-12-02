@@ -196,7 +196,8 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-001/39", 53, 55, "2025-02", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-001/40", 60, 61, "2025-03", 200_000, "refund_dicatat_terpisah_berdasarkan_catatan_excel"),
             ("SRC-001/42", 118, 120, "2025-05", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
-            ("SRC-002/3", 100, 92, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-002/3", 92, 93, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-002/3", 100, 93, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/4", 134, 128, "2025-10", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
         ):
             with self.subTest(sheet=sheet, number=number):
