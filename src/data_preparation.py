@@ -25,6 +25,7 @@ JULY_TAB = "SRC-001/45"
 CONFIRMED_DEPOSIT_ROW = ("SRC-001/37", "A", 64)
 REVIEWED_LATE_FEE_ROW = ("SRC-002/3", "A", 95)
 REVIEWED_C11_DEPOSIT_ROW = ("SRC-002/4", "A", 101)
+D2_OCTOBER_2024_ROW = ("SRC-001/35", "A", 52)
 JULY_2024_A9 = ("SRC-001/32", "A", 32)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 OCCUPANT_CHANGES = {
@@ -134,6 +135,7 @@ RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/33", "A", 57): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     ("SRC-001/34", "A", 57): (100_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/34", "A", 63): (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
+    D2_OCTOBER_2024_ROW: (200_000, "deposit_dipisahkan_berdasarkan_komentar_excel"),
     ("SRC-001/36", "A", 67): (100_000, "air_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/37", "A", 79): (
         200_000,
@@ -261,7 +263,7 @@ REVIEWED_RENT_SPLITS = {
 REVIEWED_BILL_PERIOD_ROWS = {
     ("SRC-001/18", "A", 60), ("SRC-001/22", "A", 38), ("SRC-001/23", "A", 27),
     ("SRC-001/34", "A", 34), ("SRC-001/38", "A", 37), ("SRC-001/39", "A", 61),
-    ("SRC-001/41", "A", 87),
+    ("SRC-001/41", "A", 87), D2_OCTOBER_2024_ROW,
 }
 # Bukti dari DD, riwayat kamar, dan dua tab sekitar dicatat di daftar cek privat.
 REVIEWED_SHEET_BILL_ROWS = {

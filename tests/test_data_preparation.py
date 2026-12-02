@@ -282,6 +282,21 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-002/4", "dd_perlu_verifikasi"),
         })
 
+    def test_d2_october_deposit_is_removed_once_from_combined_payment(self):
+        row = receipt(52, "26 + 3/09/2024", 1_600_000, sheet="SRC-001/35", period="2024-10")
+        row.update(price=1_400_000, dd=3, note="DP di tgl 26 Sept + 3 Oct")
+
+        payments, review, _ = run_cleaning(row)
+
+        payment, = payments
+        self.assertEqual(payment["periode_tagihan"], "2024-10")
+        self.assertEqual(payment["nominal_tagihan"], 1_400_000)
+        self.assertEqual(payment["nominal_pembayaran"], 1_400_000)
+        self.assertEqual(payment["status_pembayaran"], "lunas")
+        self.assertEqual(payment["tanggal_pembayaran"], "")
+        self.assertEqual(payment["tanggal_pembayaran_gabungan"], "2024-09-03|2024-09-26")
+        self.assertIn("deposit_dipisahkan_berdasarkan_komentar_excel", {r["pemeriksaan"] for r in review})
+
     def test_assumed_water_payment_is_removed_only_for_the_reviewed_row(self):
         row = receipt(67, "18+28/11/2024", 100_500, sheet="SRC-001/36", period="2024-11")
         payments, review, _ = run_cleaning(row)
