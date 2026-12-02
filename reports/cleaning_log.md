@@ -271,6 +271,23 @@ Tidak ditemukan pembayaran lain dengan tanggal dan nominal yang sama untuk kedua
 | `Nov'22` A29 | Desember mencatat perubahan jatuh tempo ke tanggal 1 dan Januari punya pembayaran pada 1 Januari. Pembayaran 1 Desember masih bisa merujuk November atau Desember. |
 | `Apr'23` A59 | D9 punya debit Rp1.400.000 pada 2 dan 31 Mei. Catatan pada tab Mei menyebut pembayaran April dan potongan di bulan Mei, sehingga kedua pencatatan belum bisa dipastikan terpisah. |
 
+## Tinjauan 118 baris yang butuh bukti tambahan
+
+Saya cek catatan, komentar sel, rumus debit, riwayat kamar, dan pembayaran di tab sekitar. Daftar cek privat memuat rujukan Excel dan usulan per baris. Ada 40 baris yang ditandai `bisa_diselesaikan`. Status pembayaran di CSV masih mengikuti hasil cleaning sebelumnya.
+
+| Penyebab utama | Ditinjau | Bisa diselesaikan dari Excel | Masih butuh bukti |
+| --- | ---: | ---: | ---: |
+| Debit lebih Rp200.000 | 43 | 15 | 28 |
+| Kelebihan debit lainnya | 16 | 2 | 14 |
+| Selisih kecil di luar pola kode | 6 | 1 | 5 |
+| Debit di bawah `Harga` | 20 | 11 | 9 |
+| Periode tagihan belum pasti | 33 | 11 | 22 |
+| **Total** | **118** | **40** | **78** |
+
+Contohnya, `Dec'21` A34 dan `Jan'22` A35 mencatat tarif non-AC Rp800.000 untuk penghuni yang sama. `Oct'22` A38 mencatat tambahan sewa kasur Rp100.000. `Jun '25` A62 memuat deposit Rp200.000 dengan tanggal masuk yang sama dengan tanggal bayar. Untuk D14, catatan Oktober dan November 2025 saling merujuk. Porsi sewa Rp500.000 dari Oktober dan Rp900.000 dari November cocok dengan satu tagihan November Rp1.400.000.
+
+Kasus yang masih terbuka antara lain deposit lama yang muncul lagi di kolom kanan, tanggal yang bertentangan dengan bulan lembar, dan DP yang dirujuk ulang tanpa rincian penyelesaian. Sebanyak 19 kandidat dari tinjauan sebelumnya berada di luar pemeriksaan ini.
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
