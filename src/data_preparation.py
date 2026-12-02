@@ -183,6 +183,11 @@ RENT_DEBIT_ADJUSTMENTS = {
         "refund_dicatat_terpisah_berdasarkan_catatan_excel",
     ),
     ("SRC-001/40", "A", 26): (31, "kode_unik_qris_dipisahkan"),
+    ("SRC-001/40", "A", 60): (
+        200_000,
+        "deposit_dipisahkan_berdasarkan_bukti_excel",
+        "refund_dicatat_terpisah_berdasarkan_catatan_excel",
+    ),
     ("SRC-001/41", "A", 24): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
     ("SRC-001/41", "A", 26): (31, "kode_unik_qris_dipisahkan"),
     ("SRC-001/41", "A", 56): (200_000, "deposit_dipisahkan_sesuai_asumsi_bagus"),
