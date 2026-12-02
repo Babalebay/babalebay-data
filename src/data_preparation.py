@@ -274,6 +274,15 @@ CROSS_MONTH_RENT_ALLOCATIONS = {
         "unallocated": 5_534, "separate_note_fragment": " + air",
         "parts": (("2025-04", 200_000, 30), ("2025-05", 1_400_000, 30)),
     },
+    # J93 November merujuk DP Oktober. Selisih Rp200.000 diasumsikan deposit awal.
+    ("SRC-002/4", "A", 93): {
+        "room": "C2", "date": date(2025, 10, 18), "price": 1_500_000,
+        "parts": (("2025-11", 300_000, 5),),
+    },
+    ("SRC-002/5", "A", 93): {
+        "room": "C2", "date": date(2025, 11, 5), "price": 1_500_000, "unallocated": 200_000,
+        "parts": (("2025-11", 1_200_000, 5),),
+    },
     # D14. G132 Oktober memisahkan deposit dan DP. J132 November mencatat sisanya.
     ("SRC-002/4", "A", 132): {
         "room": "D14", "date": date(2025, 10, 17), "price": 1_400_000, "deposit": 200_000,
@@ -335,6 +344,72 @@ REVIEWED_RENT_SPLITS = {
             (date(2024, 5, 30), "2024-06", 500_000, None),
         ),
     },
+    ("SRC-001/36", "A", 38): {
+        "price": 1_200_000,
+        "parts": (
+            (date(2024, 11, 14), "2024-11", 1_200_000, 14),
+            (date(2024, 11, 29), "2024-12", 650_000, 31),
+        ),
+    },
+    ("SRC-002/3", "A", 131): {
+        "price": 1_400_000, "unallocated": 200_000,
+        "review_reason": "sewa_dibagi_berdasarkan_pergantian_penghuni",
+        "parts": (
+            (date(2025, 9, 14), "2025-09", 700_000, 11),
+            (date(2025, 9, 14), "2025-09", 1_400_000, 24),
+        ),
+    },
+    ("SRC-002/5", "A", 130): {
+        "price": 1_400_000, "unallocated": 200_000,
+        "review_reason": "sewa_dibagi_berdasarkan_pergantian_penghuni",
+        "parts": (
+            (date(2025, 11, 3), "2025-11", 700_000, 3),
+            (date(2025, 11, 3), "2025-11", 1_400_000, 16),
+        ),
+    },
+}
+# Dasar per baris ada di cleaning log bagian kelengkapan alokasi sewa dan jatuh tempo.
+ASSUMED_RENT_ROWS = {
+    ("SRC-001/1", "A"): (25,), ("SRC-001/12", "A"): (29,),
+    ("SRC-001/14", "N"): (26, 33), ("SRC-001/14", "A"): (38,),
+    ("SRC-001/17", "A"): (34,), ("SRC-001/19", "A"): (42,), ("SRC-001/22", "A"): (61,),
+    ("SRC-001/24", "A"): (55,), ("SRC-001/25", "A"): (34, 54),
+    ("SRC-001/26", "A"): (30,), ("SRC-001/27", "A"): (27,), ("SRC-001/31", "A"): (55,),
+    ("SRC-001/33", "A"): (26,), ("SRC-001/34", "A"): (26,), ("SRC-001/37", "A"): (82,),
+    ("SRC-001/40", "A"): (25, 33, 36, 78, 85, 89), ("SRC-001/41", "A"): (82, 89),
+    ("SRC-001/42", "A"): (58, 64, 69, 113, 115), ("SRC-001/43", "A"): (58, 100),
+    ("SRC-001/45", "A"): (66,), ("SRC-002/2", "A"): (66, 123, 134),
+    ("SRC-002/3", "A"): (123,), ("SRC-002/4", "A"): (128,), ("SRC-002/5", "A"): (66,),
+    ("SRC-002/6", "A"): (66,),
+}
+ASSUMED_RENT_PERIODS = {
+    ("SRC-001/24", "A", 55): "2023-12",
+    ("SRC-001/42", "A", 113): "2025-06",
+}
+ASSUMED_SPLIT_RENT_ROWS = {
+    ("SRC-001/36", "A", 38), ("SRC-002/3", "A", 131), ("SRC-002/4", "A", 93),
+    ("SRC-002/5", "A", 93), ("SRC-002/5", "A", 130),
+}
+EXCLUDED_RENT_ROWS = {
+    ("SRC-001/18", "A", 59), ("SRC-001/25", "A", 55), ("SRC-001/31", "A", 44),
+    ("SRC-001/33", "A", 55), ("SRC-001/36", "A", 85), ("SRC-001/39", "A", 91),
+}
+ASSUMED_DUE_DATES = {
+    "SRC-001/15:A32-perpanjangan": "2023-02-21",
+    "SRC-001/15:A52": "2023-02-28", "SRC-001/15:A59": "2023-02-28",
+    "SRC-001/17:A38": "2023-04-30",
+    "SRC-001/19:A33-perpanjangan": "2023-06-25", "SRC-001/19:A38": "2023-06-30",
+    "SRC-001/21:A27-2023-08": "2023-08-27", "SRC-001/22:A38": "2023-09-30",
+    "SRC-001/24:A56": "2023-11-30",
+    "SRC-001/27:A29": "2024-02-29", "SRC-001/27:A54": "2024-02-29", "SRC-001/27:A61": "2024-02-29",
+    "SRC-001/29:A29": "2024-04-30", "SRC-001/30:A52-perpanjangan": "2024-06-10",
+    "SRC-001/31:A29": "2024-06-30", "SRC-001/34:A29": "2024-09-30", "SRC-001/34:A53-lama": "2024-09-01",
+    "SRC-001/36:A29": "2024-11-30",
+    "SRC-001/39:A26": "2025-02-28", "SRC-001/39:A27": "2025-02-28", "SRC-001/39:A30": "2025-02-28",
+    "SRC-001/39:A31": "2025-02-28", "SRC-001/39:A37": "2025-02-28", "SRC-001/39:A79": "2025-02-28",
+    "SRC-001/39:A80": "2025-02-28", "SRC-001/39:A90": "2025-02-28",
+    "SRC-001/41:A37": "2025-04-01", "SRC-001/42:A113": "2025-06-05", "SRC-001/45:A68": "2025-07-31",
+    "SRC-002/3:A95": "2025-09-06", "SRC-002/4:A101": "2025-10-13", "SRC-002/6:A129": "2025-12-16",
 }
 # Periode lembar didukung catatan meski tanggal, DD, atau nominalnya butuh penyesuaian.
 REVIEWED_BILL_PERIOD_ROWS = {
@@ -735,7 +810,7 @@ PAYMENT_FIELDS = (
     "tanggal_pembayaran", "nominal_debit_asli", "nominal_harga_asli", "dd_asli",
     "nominal_alokasi_sewa", "status_alokasi_sewa",
     "periode_tagihan", "nominal_tagihan",
-    "tanggal_jatuh_tempo", "status_pembayaran", "status_pelunasan_pemilik",
+    "tanggal_jatuh_tempo", "status_jatuh_tempo", "status_pembayaran", "status_pelunasan_pemilik",
     "status_pencocokan_excel", "status_persetujuan",
     "id_tagihan", "tanggal_pembayaran_gabungan",
 )
@@ -827,6 +902,46 @@ def assign_bills(groups, unresolved, review):
                            tanggal_jatuh_tempo=due.isoformat() if due else "",
                            status_pencocokan_excel=status)
         primary["nominal_tagihan"] = price
+
+
+def complete_payment(payment, source):
+    sheet, block, number = source
+    match_status = payment["status_pencocokan_excel"]
+    payment["status_pembayaran"] = payment["status_pelunasan_pemilik"] or match_status
+    payment["status_jatuh_tempo"] = "excel" if payment["tanggal_jatuh_tempo"] else "perlu_verifikasi"
+    if source in ASSUMED_SPLIT_RENT_ROWS:
+        if match_status != "lunas" or not payment["tanggal_jatuh_tempo"]:
+            raise ValueError(f"Alokasi asumsi pada {sheet} {block}{number} perlu dicek ulang.")
+        payment.update(status_alokasi_sewa="asumsi", status_jatuh_tempo="asumsi",
+                       status_pencocokan_excel="tidak_diketahui")
+    elif source in EXCLUDED_RENT_ROWS:
+        if match_status != "tidak_diketahui" or payment["id_tagihan"]:
+            raise ValueError(f"Pengecualian sewa pada {sheet} {block}{number} perlu dicek ulang.")
+        payment.update(nominal_alokasi_sewa=0, status_alokasi_sewa="dikecualikan",
+                       status_jatuh_tempo="tidak_berlaku")
+    elif number in ASSUMED_RENT_ROWS.get((sheet, block), ()):
+        price = payment["nominal_harga_asli"]
+        if match_status != "tidak_diketahui" or price is None or price <= 0:
+            raise ValueError(f"Nominal asumsi pada {sheet} {block}{number} perlu dicek ulang.")
+        rent = min(payment["nominal_debit_asli"], int(price))
+        period = ASSUMED_RENT_PERIODS.get(source) or payment["periode_tagihan"] or payment["periode_lembar"]
+        payment.update(nominal_alokasi_sewa=rent, status_alokasi_sewa="asumsi")
+        if period != payment["periode_tagihan"]:
+            payment.update(periode_tagihan=period, id_tagihan=f"{sheet}:{block}{number}",
+                           nominal_tagihan=price, tanggal_jatuh_tempo="", status_jatuh_tempo="perlu_verifikasi")
+        if not payment["tanggal_jatuh_tempo"]:
+            due = ASSUMED_DUE_DATES.get(payment["id_tagihan"])
+            if due is None:
+                year, month = map(int, period.split("-"))
+                due = date(year, month, int(payment["dd_asli"])).isoformat()
+            payment.update(tanggal_jatuh_tempo=due, status_jatuh_tempo="asumsi")
+    elif match_status == "tidak_diketahui":
+        payment.update(nominal_alokasi_sewa="", status_alokasi_sewa="perlu_verifikasi")
+    else:
+        payment["status_alokasi_sewa"] = "teralokasi"
+
+    if not payment["tanggal_jatuh_tempo"] and payment["id_tagihan"] in ASSUMED_DUE_DATES:
+        payment.update(tanggal_jatuh_tempo=ASSUMED_DUE_DATES[payment["id_tagihan"]], status_jatuh_tempo="asumsi")
 
 
 def clean_ledger(ledger):
@@ -1014,12 +1129,15 @@ def clean_ledger(ledger):
         }
         if rent_split:
             parts = rent_split["parts"]
+            unallocated = rent_split.get("unallocated", 0)
             if (dates != tuple(sorted({paid_on for paid_on, _, _, _ in parts}))
                     or price != rent_split["price"]
-                    or debit != sum(rent for _, _, rent, _ in parts)):
+                    or debit != unallocated + sum(rent for _, _, rent, _ in parts)):
                 sheet, block, number = location
                 raise ValueError(f"Rincian perpanjangan pada {sheet} {block}{number} perlu dicek ulang.")
-            review.append(review_item(row, "sewa_dibagi_berdasarkan_perpanjangan"))
+            review.append(review_item(row, rent_split.get("review_reason", "sewa_dibagi_berdasarkan_perpanjangan")))
+            if unallocated:
+                review.append(review_item(row, "bagian_debit_belum_teralokasi"))
             for index, (paid_on, billing_period, rent, due_day) in enumerate(parts):
                 allocated = dict(payment, tanggal_pembayaran=paid_on.isoformat(),
                                  nominal_alokasi_sewa=rent, tanggal_pembayaran_gabungan="")
@@ -1079,20 +1197,25 @@ def clean_ledger(ledger):
             review.append(review_item(row, "periode_tagihan_belum_pasti"))
     assign_bills(bill_groups, unresolved_bills, review)
     exported_sources = set()
+    completion_reviews = {}
     for payment in payments:
         source = payment["sumber_lembar"], payment["kolom_awal_blok"], payment["baris"]
+        complete_payment(payment, source)
         if source in exported_sources:
             payment["nominal_debit_asli"] = ""
             payment["nominal_harga_asli"] = ""
             payment["dd_asli"] = ""
         exported_sources.add(source)
-        match_status = payment["status_pencocokan_excel"]
-        payment["status_pembayaran"] = payment["status_pelunasan_pemilik"] or match_status
-        if match_status == "tidak_diketahui":
-            payment["nominal_alokasi_sewa"] = ""
-            payment["status_alokasi_sewa"] = "perlu_verifikasi"
-        else:
-            payment["status_alokasi_sewa"] = "teralokasi"
+        for reason, applied in (
+            ("alokasi_sewa_asumsi", payment["status_alokasi_sewa"] == "asumsi"),
+            ("debit_dikecualikan_dari_sewa", payment["status_alokasi_sewa"] == "dikecualikan"),
+            ("jatuh_tempo_asumsi", payment["status_jatuh_tempo"] == "asumsi"),
+        ):
+            if applied:
+                sheet, block, number = source
+                completion_reviews[source, reason] = review_item(
+                    {"sheet": sheet, "block": block, "row": number}, reason)
+    review.extend(completion_reviews.values())
     return payments, review, stats
 
 

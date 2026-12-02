@@ -123,10 +123,24 @@ class PaymentMappingTest(unittest.TestCase):
 
         payments, _, _ = run_cleaning(april, may)
 
-        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_400_000, ""])
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_400_000, 0])
         self.assertEqual([p["periode_tagihan"] for p in payments], ["2023-04", ""])
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-04-30", ""])
-        self.assertEqual([p["status_alokasi_sewa"] for p in payments], ["teralokasi", "perlu_verifikasi"])
+        self.assertEqual([p["status_alokasi_sewa"] for p in payments], ["teralokasi", "dikecualikan"])
+        self.assertEqual(payments[1]["status_jatuh_tempo"], "tidak_berlaku")
+
+    def test_assumed_rent_uses_existing_amount_and_flags_estimated_period(self):
+        row = receipt(25, date(2021, 11, 30), 800_000, sheet="SRC-001/1", period="2021-12")
+        row.update(price=800_000, dd=4)
+        payments, _, _ = run_cleaning(row)
+        payment, = payments
+        self.assertEqual(payment["nominal_alokasi_sewa"], 800_000)
+        self.assertEqual(payment["periode_tagihan"], "2021-12")
+        self.assertEqual(payment["tanggal_jatuh_tempo"], "2021-12-04")
+        self.assertEqual(payment["status_jatuh_tempo"], "asumsi")
+        self.assertEqual(payment["status_alokasi_sewa"], "asumsi")
+        self.assertEqual(payment["status_pencocokan_excel"], "tidak_diketahui")
+        self.assertEqual(payment["status_pembayaran"], "lunas")
 
     def test_a4_preserves_september_invoice_when_releasing_august_rent(self):
         august = receipt(27, date(2023, 8, 29), 900_000, sheet="SRC-001/21", period="2023-08")
@@ -144,7 +158,8 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [300_000, 400_000, 500_000])
         self.assertEqual([p["nominal_tagihan"] for p in payments], [800_000, 400_000, ""])
         self.assertEqual([p["periode_tagihan"] for p in payments], ["2023-09", "2023-08", "2023-09"])
-        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-09-03", "", "2023-09-03"])
+        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-09-03", "2023-08-27", "2023-09-03"])
+        self.assertEqual([p["status_jatuh_tempo"] for p in payments], ["excel", "asumsi", "excel"])
         self.assertEqual([p["id_tagihan"] for p in payments],
                          ["SRC-001/21:A27", "SRC-001/21:A27-2023-08", "SRC-001/21:A27"])
         self.assertTrue(all(p["status_pencocokan_excel"] == "lunas" for p in payments))
@@ -268,8 +283,8 @@ class PaymentMappingTest(unittest.TestCase):
 
     def test_reviewed_qris_and_deposit_amounts_only_apply_to_listed_rows(self):
         for sheet, number, unreviewed, period, extra, reason in (
-            ("SRC-001/40", 30, 25, "2025-03", 71, "kode_unik_qris_dipisahkan"),
-            ("SRC-001/40", 45, 36, "2025-03", 221, "kode_unik_qris_dipisahkan"),
+            ("SRC-001/40", 30, 27, "2025-03", 71, "kode_unik_qris_dipisahkan"),
+            ("SRC-001/40", 45, 28, "2025-03", 221, "kode_unik_qris_dipisahkan"),
             ("SRC-001/42", 87, 88, "2025-05", 86, "kode_unik_qris_dipisahkan"),
             ("SRC-001/15", 29, 30, "2023-02", 200_000, "dp_batal_dipisahkan_berdasarkan_keterangan"),
             ("SRC-001/25", 35, 36, "2023-12", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
@@ -286,7 +301,7 @@ class PaymentMappingTest(unittest.TestCase):
             ("SRC-002/3", 92, 93, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/3", 100, 93, "2025-09", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/4", 95, 94, "2025-10", 86, "kode_unik_qris_dipisahkan"),
-            ("SRC-002/4", 134, 128, "2025-10", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
+            ("SRC-002/4", 134, 129, "2025-10", 200_000, "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/6", 81, 82, "2025-12", 71, "kode_unik_qris_dipisahkan"),
         ):
             with self.subTest(sheet=sheet, number=number):
@@ -377,15 +392,16 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(len(payments), 1)
         self.assertEqual(payments[0]["nominal_alokasi_sewa"], 1_500_000)
         self.assertEqual(payments[0]["status_pencocokan_excel"], "lunas")
-        self.assertEqual(payments[0]["tanggal_jatuh_tempo"], "")
+        self.assertEqual(payments[0]["tanggal_jatuh_tempo"], "2025-09-06")
+        self.assertEqual(payments[0]["status_jatuh_tempo"], "asumsi")
         self.assertEqual({r["pemeriksaan"] for r in review},
-                         {"denda_dipisahkan_berdasarkan_keterangan", "dd_perlu_verifikasi"})
+                         {"denda_dipisahkan_berdasarkan_keterangan", "dd_perlu_verifikasi", "jatuh_tempo_asumsi"})
         self.assertEqual(run_cleaning(dict(row, row=96))[0], [])
         self.assertEqual(run_cleaning(dict(row, note=row["note"] + " dan air"))[0], [])
         with self.assertRaisesRegex(ValueError, "SRC-002/3 A95"):
             run_cleaning(dict(row, debit=1_800_001))
 
-    def test_c11_move_in_deposit_keeps_november_due_date_only(self):
+    def test_c11_uses_assumed_move_in_due_date_and_recorded_november_due_date(self):
         october = receipt(101, date(2025, 10, 13), 1_700_000, sheet="SRC-002/4", period="2025-10")
         november = receipt(101, date(2025, 11, 6), 1_500_000, sheet="SRC-002/5", period="2025-11")
         october.update(price=1_500_000, dd=6, note="New tgl 13/10/25")
@@ -395,12 +411,14 @@ class PaymentMappingTest(unittest.TestCase):
 
         self.assertEqual([(p["periode_tagihan"], p["nominal_alokasi_sewa"], p["status_pencocokan_excel"],
                            p["tanggal_jatuh_tempo"]) for p in payments], [
-            ("2025-10", 1_500_000, "lunas", ""),
+            ("2025-10", 1_500_000, "lunas", "2025-10-13"),
             ("2025-11", 1_500_000, "lunas", "2025-11-06"),
         ])
+        self.assertEqual([p["status_jatuh_tempo"] for p in payments], ["asumsi", "excel"])
         self.assertEqual({(r["sumber_lembar"], r["pemeriksaan"]) for r in review}, {
             ("SRC-002/4", "deposit_dipisahkan_berdasarkan_bukti_excel"),
             ("SRC-002/4", "dd_perlu_verifikasi"),
+            ("SRC-002/4", "jatuh_tempo_asumsi"),
         })
 
     def test_d2_october_deposit_is_removed_once_from_combined_payment(self):
@@ -442,7 +460,8 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(previous["tanggal_pembayaran"], "2024-09-02")
         self.assertEqual(previous["nominal_tagihan"], 1_300_000)
         self.assertEqual(previous["periode_tagihan"], "2024-09")
-        self.assertEqual(previous["tanggal_jatuh_tempo"], "")
+        self.assertEqual(previous["tanggal_jatuh_tempo"], "2024-09-01")
+        self.assertEqual(previous["status_jatuh_tempo"], "asumsi")
         self.assertEqual(previous["id_tagihan"], "SRC-001/34:A53-lama")
         self.assertEqual(previous["status_pencocokan_excel"], "lunas")
         self.assertEqual(current["nominal_alokasi_sewa"], 1_400_000)
@@ -620,7 +639,8 @@ class PaymentMappingTest(unittest.TestCase):
 
         self.assertEqual([p["nominal_debit_asli"] for p in payments], [1_800_000, ""])
         self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_200_000, 600_000])
-        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-06-25", ""])
+        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-06-25", "2023-06-25"])
+        self.assertEqual([p["status_jatuh_tempo"] for p in payments], ["excel", "asumsi"])
         self.assertEqual([p["status_pencocokan_excel"] for p in payments], ["lunas", "lunas"])
 
     def test_invalid_combination_is_not_partially_parsed(self):

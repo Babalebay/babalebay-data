@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.548 baris dari 1.539 baris sumber**. Lihat [kelengkapan CSV untuk dashboard](#kelengkapan-csv-untuk-dashboard) untuk status dan data yang bisa dipakai.
+CSV terbaru memuat **1.551 baris dari 1.539 baris sumber**. Lihat [kelengkapan alokasi sewa dan jatuh tempo](#kelengkapan-alokasi-sewa-dan-jatuh-tempo) untuk rincian asumsi dan angka dashboard.
 
 ## Versi Juli 2025
 
@@ -592,7 +592,35 @@ Kolom `status_pembayaran` sekarang berisi `lunas` di 1.548 baris berdasarkan kon
 
 - `nominal_harga_asli` terisi pada 1.539 baris sumber, dan `dd_asli` terisi pada 1.538 baris sumber. Ketiga nilai asli (`DEBIT`, `Harga`, dan `DD`) disimpan sekali per baris sumber, termasuk saat satu debit dibagi ke beberapa alokasi.
 - Setiap baris punya tanggal bayar tunggal atau tanggal gabungan. Sebanyak 39 baris memakai tanggal gabungan karena nominal per tanggal belum diketahui.
-- Ada 51 alokasi sewa yang belum bisa ditetapkan dan 52 baris dengan tanggal jatuh tempo belum pasti. Nilai asli dan daftar cek privat jadi rujukan. Nominal penerimaan sewa yang sudah dicocokkan sebesar **Rp1.771.500.000**.
+- Pada tahap ini ada 51 alokasi sewa dan 52 tanggal jatuh tempo yang masih kosong. Nominal penerimaan sewa yang sudah dicocokkan sebesar **Rp1.771.500.000**.
+
+## Kelengkapan alokasi sewa dan jatuh tempo
+
+Saya cocokkan baris yang kosong dengan `Harga`, `DEBIT`, `DD`, catatan Excel, dan tagihan kamar di tab sekitar. Asumsi baru ditandai di CSV serta daftar cek privat. Untuk asumsi satu pembayaran, bagian sewa dibatasi sampai `Harga` atau nilai debit jika lebih kecil. Selisih yang belum jelas tetap terlihat di debit asli. Tanggal bayar yang berbeda dari periode tagihan tetap mengikuti catatan Excel, termasuk beberapa tanggal dengan tahun atau bulan yang meragukan.
+
+| Baris sumber | Dasar alokasi |
+| --- | --- |
+| `Dec'21` A25, `Nov'22` A29, `Jan'23` N26 dan N33, `Jun'23` A42, `Dec '23` A34 dan A54, `Jun '24` A55 | Pakai nilai sewa dan `DD` bulan lembar. A2 Desember mengikuti pola bayar menjelang awal bulan. A6 November memakai jatuh tempo 30 November meski tab Desember menyebut jadwal baru. Untuk tanggal Januari 2023, Juni 2023, dan Desember 2023 yang meragukan, bulan ditetapkan dari register dan pola kamar di tab sebelah. D5 Juni 2024 memakai Rp1.300.000 karena catatan Juli Rp1.600.000 terkait pergantian penghuni. |
+| `Nov '23` A55 | Tanggal 1 Desember cocok dengan `DD` 1. Simpan Rp1.300.000 untuk Desember dan keluarkan catatan Desember berangka tahun 2024 yang mirip. Belum ada bukti pembayaran November yang berdiri sendiri. |
+| `Jan'23` A38, `Feb '24` A27, `Sept '24` A26, `Dec '24` A82 | Alokasikan debit yang tercatat. Jan'23 mencatat pengurangan 25% saat berhenti. Feb'24 mencatat permintaan kompensasi AC. Sept'24 menyebut saldo lebih Rp200.000, tetapi asalnya belum cocok. Dec'24 memuat pembayaran tunai Rp1.300.000 dan rujukan DP yang batal. Selisih harga dan debit tersimpan untuk ditelusuri. |
+| `Apr'23` A34, `Sep '23` A61, `Jan '24` A30, `Aug '24` A26, `Apr '25` A82, `Jun '25` A100, `Aug '25` A134, `oct'25 new` A128, `dec'25` A66 | Pakai `Harga` sebagai bagian sewa. Komponen lain pada rumus, catatan pindah, DP, atau air belum bisa ditautkan secara pasti. Untuk A3 Agustus, catatan saldo September jadi rujukan, tetapi selisih Rp100.000 Agustus masih di luar alokasi. |
+| `Mar '25` A25, A33, A36, A78, A85, A89, `Apr '25` A89, `May '25` A58, A64, A69 dan A115, `Jun '25` A58, `Jul '25 (2)` A66, `Aug '25` A66 dan A123, `Sept'25` A123, `nov'25` A66 | Alokasikan sewa sebesar `Harga`. Pembanding menunjukkan tarif kamar yang sama. Sisihkan tambahan kecil yang belum terbukti sebagai kode unik, termasuk ketika QRIS hanya tercatat untuk air atau kolom sewa menyebut BCA. A8 di lembar Mei memakai periode Mei dan `DD` tanggal 6 berdasarkan tab April–Juni. Tanggal bayar tertulis 7 Maret. |
+| `May '25` A113 | Catatan Juni merujuk DP Rp500.000 pada Mei. Alokasikan DP itu sekali ke tagihan Juni. Pakai `DD` tanggal 5 dari awal periode pada tab Juni. Debit gabungan di tab Juni masih ditahan karena memuat DP yang sama dan catatan beberapa penghuni. |
+| `Nov '24` A38 | Rumus Rp1.200.000 + Rp650.000, catatan sampai akhir Desember, dan tab Desember yang menyebut bayar di November mendukung dua alokasi. Catat Rp1.200.000 untuk November pada 14 November dan Rp650.000 untuk perpanjangan Desember pada 29 November. Perpanjangan memakai 31 Desember sebagai asumsi jatuh tempo. |
+| `Sept'25` A131 dan `nov'25` A130 | Tiap debit Rp2.300.000 memuat Rp700.000 untuk penghuni lama dan Rp1.600.000 untuk penghuni baru. Ambil Rp700.000 dan Rp1.400.000 sebagai dua tagihan sewa. Sisihkan Rp200.000 per debit. Gunakan tanggal bayar dari baris sumber untuk kedua alokasi karena Excel memberi satu tanggal. DD lama diambil dari jadwal lama dan DD penghuni baru dari catatan masuk atau tab berikutnya. |
+| `oct'25 new` A93 dan `nov'25` A93 | Catatan November menyebut DP Rp300.000 Oktober. Alokasikan Rp300.000 dan Rp1.200.000 ke satu tagihan November dengan jatuh tempo 5 November. Selisih Rp200.000 diasumsikan deposit awal dan disimpan di luar sewa. |
+| `May'23` A59, `Dec '23` A55, `Jun '24` A44, `Aug '24` A55, `Nov '24` A85, `Feb '25` A91 | Kecualikan masing-masing dari alokasi sewa. `May'23` merujuk pembayaran April yang sudah masuk CSV. D5 Desember mirip pencatatan kas pada tab November. A21 Juni dan D14 Februari punya tanggal berdekatan dengan pencatatan nominal yang sama di tab lain. D5 Agustus berbagi tanggal dengan pembayaran gabungan Juli. DP D8 November merujuk rencana pindah yang kemudian batal. |
+
+Untuk tanggal jatuh tempo yang kosong pada tagihan dengan alokasi sebelumnya, asumsi yang dipakai sebagai berikut.
+
+| Kelompok | Dasar tanggal |
+| --- | --- |
+| 21 baris dengan `DD` 29–31 yang melewati akhir bulan | Pakai hari terakhir bulan tagihan. Tab sekitar menunjukkan pola `DD` yang sama. Contohnya `Feb'23` D2 dan D9 menjadi 28 Februari 2023, sedangkan `Feb '24` A6, D4 dan D11 menjadi 29 Februari 2024. |
+| `Feb'23` A9 dan `Jun'23` A10 pada bagian perpanjangan | Pakai jatuh tempo tagihan utama pada debit yang sama, masing-masing 21 Februari dan 25 Juni. |
+| `Aug '23` A4, bagian Juni dari `May '24` D2, dan `Jul '25 (2)` A4 | Pakai batas masa sewa sebagai perkiraan. A4 Agustus tanggal 27 mengikuti `J27`. D2 tanggal 10 Juni mengikuti catatan perpanjangan. A4 Juli tanggal 31 mengikuti perpanjangan singkat menjelang jadwal baru 1 Agustus. |
+| `Sept '24` D3 penghuni lama, `Apr '25` A14, `Sept'25` C4, `oct'25 new` C11, dan `dec'25` D11 | D3 memakai tanggal 1 dari jadwal lama di Juli–Agustus. A14 memakai 1 April sesuai catatan pindah jadwal dan pembayaran bulan berikutnya. C4 memakai tanggal 6 dari Agustus dan Oktober karena `DD` 12 dan catatan denda September bertentangan. C11 memakai tanggal masuk 13 Oktober. D11 memakai tanggal 16 dari `DD` yang mengandung tanda tambahan. |
+
+Semua 51 baris sumber kini punya nilai alokasi. Sebanyak 45 sumber menghasilkan 48 alokasi asumsi senilai **Rp55.550.000**, dan enam sumber dikecualikan dengan nilai nol. Dari 52 tanggal jatuh tempo yang sebelumnya kosong, 46 terisi. Enam lainnya bertanda `tidak_berlaku` karena barisnya dikecualikan. Estimasi penerimaan sewa jika alokasi asumsi disertakan sebesar **Rp1.827.050.000**. KPI utama berbasis alokasi sebelumnya sebesar **Rp1.771.500.000**.
 
 ## Berkas kerja internal
 
