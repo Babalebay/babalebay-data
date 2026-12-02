@@ -107,7 +107,9 @@ REVIEWED_DEPOSIT_ROWS = {
     "SRC-001/43": (62, 118),
     "SRC-001/45": (128,),
     "SRC-002/2": (79, 84, 105, 127, 129),
-    "SRC-002/6": (121,),
+    "SRC-002/3": (72, 100),
+    "SRC-002/4": (121,),
+    "SRC-002/6": (101, 121, 129),
 }
 RENT_DEBIT_ADJUSTMENTS = {
     ("SRC-001/11", "A", 38): (100_000, "sewa_kasur_dipisahkan_berdasarkan_keterangan"),
