@@ -318,6 +318,7 @@ REVIEWED_DUE_DATES = {
 }
 # Bukti dari DD, riwayat kamar, dan dua tab sekitar dicatat di daftar cek privat.
 REVIEWED_SHEET_BILL_ROWS = {
+    ("SRC-001/2", "A"): (39,),
     ("SRC-001/3", "A"): (25, 26),
     ("SRC-001/5", "A"): (25,),
     ("SRC-001/6", "A"): (25,),
@@ -329,6 +330,7 @@ REVIEWED_SHEET_BILL_ROWS = {
     ("SRC-001/13", "A"): (25,),
     ("SRC-001/14", "N"): (28, 29),
     ("SRC-001/15", "A"): (53, 55, 60),
+    ("SRC-001/17", "A"): (59,),
     ("SRC-001/19", "A"): (60,),
     ("SRC-001/20", "A"): (56, 60),
     ("SRC-001/21", "A"): (55, 56),

@@ -92,6 +92,7 @@ class PaymentMappingTest(unittest.TestCase):
 
     def test_reviewed_sheet_period_preserves_the_original_payment_date(self):
         for sheet, period, number, paid_on, due in (
+            ("SRC-001/2", "2022-01", 39, date(2021, 12, 29), date(2022, 1, 1)),
             ("SRC-001/9", "2022-08", 25, date(2022, 7, 31), date(2022, 8, 1)),
             ("SRC-001/15", "2023-02", 53, date(2023, 1, 28), date(2023, 2, 1)),
             ("SRC-001/15", "2023-02", 60, date(2023, 1, 31), date(2023, 2, 1)),
@@ -111,6 +112,19 @@ class PaymentMappingTest(unittest.TestCase):
                 duplicates, _, stats = run_cleaning(row, other)
                 self.assertEqual(duplicates, [])
                 self.assertEqual(stats["kandidat_duplikat"], 2)
+
+    def test_may_reference_to_april_receipt_is_not_counted_as_a_second_rent_payment(self):
+        april = receipt(59, date(2023, 5, 2), 1_400_000, sheet="SRC-001/17", period="2023-04")
+        april.update(price=1_400_000, dd=30)
+        may = receipt(59, date(2023, 5, 31), 1_400_000, sheet="SRC-001/18", period="2023-05")
+        may.update(price=1_400_000, dd=30, note="payment april dipotong 1,4 di bln May")
+
+        payments, _, _ = run_cleaning(april, may)
+
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [1_400_000, ""])
+        self.assertEqual([p["periode_tagihan"] for p in payments], ["2023-04", ""])
+        self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-04-30", ""])
+        self.assertEqual([p["status_alokasi_sewa"] for p in payments], ["teralokasi", "perlu_verifikasi"])
 
     def test_reviewed_cross_month_receipts_are_applied_to_the_documented_bills(self):
         cases = (

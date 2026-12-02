@@ -2,7 +2,7 @@
 
 Minggu 2 · Bagus Uswanto
 
-CSV terbaru memuat **1.544 baris dari 1.537 baris sumber**. Lihat [hasil cek ulang 72 baris](#cek-ulang-72-baris) untuk angka yang dipakai di dashboard.
+CSV terbaru memuat **1.544 baris dari 1.537 baris sumber**. Lihat [cek periode untuk 16 baris yang debitnya sama dengan Harga](#cek-periode-untuk-16-baris-yang-debitnya-sama-dengan-harga) untuk angka yang dipakai di dashboard.
 
 ## Versi Juli 2025
 
@@ -518,7 +518,29 @@ Saya cocokkan `DEBIT` dan `Harga` dengan `DATE`, `DD`, rumus, komentar sel, `KET
 
 Sembilan baris sumber menghasilkan 10 alokasi `lunas`. Satu debit A10 dipecah ke dua bagian sewa dan debit aslinya tercatat sekali. Alokasi sewa bertambah Rp11.000.000 menjadi **Rp1.756.400.000**. Sembilan alokasi punya tanggal bayar dan jatuh tempo untuk KPI ketepatan waktu. Total debit asli dari 1.537 baris sumber tetap Rp1.855.574.177 dan cocok dengan Excel.
 
-Sebanyak **63 baris** masih perlu verifikasi. Pada 34 baris debit melebihi `Harga`, 13 baris di bawah `Harga`, dan 16 baris nilainya sama tapi periode atau pencocokannya belum jelas. Nominal `AIR Plan` dan `AIR Act` yang tersedia tidak cocok dengan selisih positif pada baris yang ditinjau. Catatan denda di tab pembanding perlu merujuk transaksi yang sama. Untuk C2 Oktober–November 2025, DP dan pembayaran lanjutan saling merujuk, sedangkan selisih gabungannya belum bisa dipastikan sebagai deposit dan ditelusuri ke salah satu pembayaran. Alokasi sewa untuk baris yang belum jelas masih kosong.
+Pada tahap ini **63 baris** masih perlu verifikasi. Pada 34 baris debit melebihi `Harga`, 13 baris di bawah `Harga`, dan 16 baris nilainya sama tapi periode atau pencocokannya belum jelas. Nominal `AIR Plan` dan `AIR Act` yang tersedia tidak cocok dengan selisih positif pada baris yang ditinjau. Catatan denda di tab pembanding perlu merujuk transaksi yang sama. Untuk C2 Oktober–November 2025, DP dan pembayaran lanjutan saling merujuk, sedangkan selisih gabungannya belum bisa dipastikan sebagai deposit dan ditelusuri ke salah satu pembayaran.
+
+## Cek periode untuk 16 baris yang debitnya sama dengan Harga
+
+Dua pembayaran bisa dihubungkan ke periode tagihan. Saya cek kamar, rincian penghuni, `DD`, nominal dan tanggal di tab sekitar, serta pencatatan debit lain untuk kamar dan tanggal yang sama.
+
+| Baris | Tanggal bayar | Tagihan dan jatuh tempo | Alasan |
+| --- | --- | --- | --- |
+| `Jan'22` A39 · A15 | 29 Desember 2021 | Januari 2022, 1 Januari | Bayar tiga hari sebelum `DD`. Baris Desember mencatat penghuni lain dan tarif non-AC dengan debit Rp800.000 pada 27 November. Februari sudah punya pembayaran terpisah. Alokasikan Rp1.200.000 ke Januari. |
+| `Apr'23` A59 · D9 | 2 Mei 2023 | April 2023, 30 April | Pembayaran dua hari setelah `DD`. `May'23 J59` menyebut pembayaran April Rp1.400.000 terkait potongan di Mei. Pakai debit pada baris April untuk tagihan April. Tahan debit pada baris Mei karena belum jelas apakah transaksi sewa yang terpisah. |
+
+| Baris yang masih terbuka | Alasan |
+| --- | --- |
+| `Dec'21` A25 | Tanggal 30 November dekat dengan `DD` 4 Desember. Register sewa November belum tersedia untuk memastikan alokasi dan memeriksa pembayaran lain. |
+| `Nov'22` A29 | Pembayaran 1 Desember cocok dengan perubahan `DD` di tab Desember dan juga dekat dengan jatuh tempo November. Debit di tab Desember kosong. |
+| `Jan'23` N26, N33 | Keduanya bertanggal 31 Desember 2023. Tab Februari punya pembayaran tersendiri dan tab Maret memuat debit tanpa tanggal. |
+| `May'23` A59 | `J59` merujuk potongan pembayaran April. Debit 31 Mei perlu bukti transaksi tersendiri. |
+| `Jun'23` A42 dan `Feb '25` A91 | Keduanya bertanggal Januari, jauh dari bulan tagihan pada judul lembar. Tab sekitar belum memberi rujukan pembayaran yang cukup. |
+| `Nov '23` A55 dan `Dec '23` A55 | Kedua baris D5 memuat nominal dan keterangan kas yang sama. Tanggal 1 Desember di baris November cocok dengan `DD` Desember, sedangkan baris Desember bertanggal 1 Desember 2024. |
+| `Dec '23` A34, A54 | Tanggal bayar tertulis Desember 2024. Tab sekitar mendukung pola bulanan, tetapi belum memberi bukti tanggal untuk kedua debit ini. |
+| `Jun '24` A44, A55 dan `Aug '24` A55 | Tanggal di baris Juni jatuh pada Juli. Tab Juli juga mencatat A21 dan D5. Untuk D5, debit pada baris Agustus jatuh pada salah satu tanggal pembayaran gabungan di tab Juli. |
+
+Alokasi sewa naik Rp2.600.000 menjadi **Rp1.759.000.000**. Kedua alokasi berstatus `lunas` dan tanggal bayar tetap mengikuti Excel. Jumlah baris hasil 1.544, dengan 1.483 baris `teralokasi` dan 61 baris `perlu_verifikasi`. Dari 61 baris itu, 14 punya debit sama dengan `Harga` dan 47 punya selisih.
 
 ## Berkas kerja internal
 
