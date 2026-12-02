@@ -321,6 +321,20 @@ C4 di `Sept'25` baris 95 sebelumnya ditahan karena `J95` menyebut denda. Setelah
 
 Pada 97 baris yang sudah berstatus `tidak_diketahui`, catatan, komentar sel, rumus, dan tab sekitar belum menunjukkan nominal denda yang bisa dipasangkan ke pembayaran yang sama. Ke-97 baris tetap terbuka.
 
+### Cek biaya air pada 97 baris terbuka
+
+Dari 97 baris yang berstatus `tidak_diketahui`, ada 67 dengan debit di atas `Harga`. Sebanyak 52 dari 67 baris itu punya `AIR Act` positif. Tidak ada yang nominal `Act` atau `Plan`-nya sama dengan selisih debit. Saya juga cek rumus debit, catatan, dan bacaan meter di sekitar periode pembayaran untuk mencari biaya air yang mungkin dicatat bersama sewa.
+
+Lembar meter `SRC-002/20` menghitung volume dari selisih angka meter. Beberapa periode 2025 memakai tarif sekitar Rp3.003 per m³ dari `FF3`. Lembar `SRC-002/21` juga menunjukkan pembulatan biaya dan penambahan kode kamar pada nominal pembayaran air.
+
+| Baris | Hasil cek |
+| --- | --- |
+| `Apr '25` baris 82, D5 | Volume 3,65 m³ pada `SRC-002/20` sel `HD53` menghasilkan Rp10.960,96 di `HE53`. Setelah dibulatkan ke Rp11.000 dan ditambah kode Rp54, hasilnya cocok dengan `AIR Act` Rp11.054 pada 2 April. Selisih debit sewa 8 April sebesar Rp6.554 masih belum terjelaskan. |
+| `Jul '25 (2)` baris 104, C14 | Tanggal di bagian `AIR` sama dengan tanggal bayar sewa. `AIR Act` tercatat Rp17.643, sedangkan selisih debit sewa Rp314. |
+| `Aug '25` baris 66, A2 | Selisih debit Rp21 sama dengan selisih `Act` Rp8.021 dan `Plan` Rp8.000. Rumus `S10` di `SRC-002/21` menunjukkan Rp21 ditambahkan sebagai kode kamar pada nominal air. Tanggal di bagian `AIR` adalah 2 Agustus dan tanggal bayar sewa 25 Agustus. |
+
+Belum ada biaya air yang bisa dipisahkan dari debit sewa pada kelompok ini. Setelah diproses ulang, hasil CSV tetap 1.542 baris, termasuk 97 yang berstatus `tidak_diketahui`.
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
