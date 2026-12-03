@@ -645,9 +645,17 @@ Dua tagihan disesuaikan berdasarkan rumus dan catatan Excel. Simpan nilai awal d
 | A4 · `Feb '24` baris 27 | Rp200.000 | `J27` mencatat permintaan kompensasi peralihan ke AC. `H27` pada Maret mencatat refund deposit Rp200.000 saat penghuni berganti. Nominal kompensasi yang disepakati masih perlu bukti. |
 | A3 · `Sept '24` baris 26 | Rp200.000 | `Aug '24 J26` menyebut saldo lebih Rp200.000 untuk September. `Sept '24 J26` mencatat saldo yang sama dan rencana bayar Rp1.000.000. Nilai di `G26` sesuai. Pakai tagihan bersih Rp1.000.000 setelah saldo diperhitungkan. Asal saldo lebih masih terbuka. |
 | D5 · `Dec '24` baris 82 | Rp100.000 | Komentar `G82` mencatat tunai Rp1.300.000. `J82` merujuk DP Rp200.000 pada `Nov '24` baris 85 untuk rencana pindah yang batal. Belum ada catatan Rp100.000 dari DP itu dipakai untuk sewa D5. |
-| D3 · `May '25` baris 113 untuk Juni | Rp900.000 | `Jun '25 K113` merujuk lagi ke DP Mei Rp500.000 dan rumus `G113` sudah memuatnya. Rp900.000 di `I113` tercatat sebagai `KREDIT DEPOSIT` dengan komentar pengembalian. DP tetap dihitung sekali. Pembagian dua komponen Rp1.100.000 di `G113` per penghuni dan tagihan masih perlu bukti. |
+| D3 · `May '25` baris 113 untuk Juni | Rp900.000 | `Jun '25 K113` merujuk lagi ke DP Mei Rp500.000 dan rumus `G113` sudah memuatnya. DP tetap dihitung sekali. Lihat [cek lanjutan D3](#cek-lanjutan-d3-juni-2025). |
 
 Total `nominal_tagihan` turun dari **Rp1.828.750.000** ke **Rp1.828.250.000**. Total alokasi sewa termasuk asumsi sebesar **Rp1.827.050.000**. Selisih rekonsiliasi turun dari **Rp1.700.000** pada lima tagihan ke **Rp1.200.000** pada tiga tagihan. Status `lunas` mengikuti konfirmasi pemilik.
+
+### Cek lanjutan D3 Juni 2025
+
+- `May '25 B113` dan `G113` mencatat DP Rp500.000 pada 29 Mei. `Jun '25 K113` merujuk DP yang sama dan `G113` memasukkannya dalam rumus Rp1.100.000 + Rp500.000 + Rp1.100.000. CSV sudah memuat DP itu sekali sebagai alokasi asumsi ke Juni.
+- `Jun '25 B113` mencatat tanggal 3, 19, dan 30 Juni, `E113` memuat dua hari jatuh tempo (5 dan 30), dan `C113` mencantumkan dua nama. Sel-sel itu belum menghubungkan masing-masing Rp1.100.000 ke tanggal, penghuni, atau tagihan tertentu. Komentar `I113` mencatat pengembalian Rp900.000 pada 17 Juni kepada pihak yang sama dengan rujukan DP di `K113`. Nilainya tercatat di `KREDIT DEPOSIT`.
+- Di tab Juli yang dipakai untuk cleaning (`SRC-001/45`, baris 121), rumus debit Rp300.000 + Rp1.300.000 tercatat pada tanggal 20 dan 28 Juli. Salinan `SRC-002/1 J121` melengkapi tanggal keluar 30 Juli. Catatan Juli belum merujuk salah satu komponen Rp1.100.000 di Juni.
+
+Tagihan Juni di CSV masih Rp1.400.000 dengan alokasi asumsi Rp500.000. Selisih Rp900.000 masih terbuka sampai ada rincian peruntukan dua komponen Rp1.100.000 dan bagian DP yang ikut dikembalikan, jika ada.
 
 ## Berkas kerja internal
 
