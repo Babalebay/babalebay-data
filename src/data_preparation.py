@@ -386,6 +386,13 @@ ASSUMED_RENT_PERIODS = {
     ("SRC-001/24", "A", 55): "2023-12",
     ("SRC-001/42", "A", 113): "2025-06",
 }
+# Tanggal di sel Excel dan koreksi tahun yang didukung tab pembanding.
+PAYMENT_DATE_CORRECTIONS = {
+    ("SRC-001/14", "N", 26): (date(2023, 12, 31), date(2022, 12, 31)),
+    ("SRC-001/14", "N", 33): (date(2023, 12, 31), date(2022, 12, 31)),
+    ("SRC-001/25", "A", 34): (date(2024, 12, 31), date(2023, 12, 31)),
+    ("SRC-001/25", "A", 54): (date(2024, 12, 29), date(2023, 12, 29)),
+}
 ASSUMED_SPLIT_RENT_ROWS = {
     ("SRC-001/36", "A", 38), ("SRC-002/3", "A", 131), ("SRC-002/4", "A", 93),
     ("SRC-002/5", "A", 93), ("SRC-002/5", "A", 130),
@@ -761,6 +768,12 @@ def payment_dates(value):
 
 def ledger_payment_dates(row):
     location = row["sheet"], row["block"], row["row"]
+    if location in PAYMENT_DATE_CORRECTIONS:
+        original, corrected = PAYMENT_DATE_CORRECTIONS[location]
+        if payment_dates(row["date"]) != (original,):
+            sheet, block, number = location
+            raise ValueError(f"Tanggal sumber pada {sheet} {block}{number} perlu dicek ulang.")
+        return (corrected,)
     allocation = CROSS_MONTH_RENT_ALLOCATIONS.get(location, {})
     if "date_text" in allocation:
         if norm(row["date"]) != allocation["date_text"]:
@@ -970,14 +983,19 @@ def clean_ledger(ledger):
     unresolved_bills = set()
     stats = Counter(baris_awal=len(ledger.records), setelah_pilih_juli=len(retained))
     for row in retained:
+        location = row["sheet"], row["block"], row["row"]
         dates = ledger_payment_dates(row)
+        period_dates = dates
+        if location in PAYMENT_DATE_CORRECTIONS:
+            # Pertahankan dasar asumsi periode dan alokasi dari hasil tinjauan sebelumnya.
+            period_dates = (PAYMENT_DATE_CORRECTIONS[location][0],)
+            review.append(review_item(row, "tahun_tanggal_pembayaran_dikoreksi"))
         debit = amount(row["debit"])
         price = amount(row["price"])
         detail = str(norm(row["detail"]) or "")
         note = str(norm(row["note"]) or "")
         code = room_code(row, ledger.room_codes)
-        period = bill_period(row, dates)
-        location = row["sheet"], row["block"], row["row"]
+        period = bill_period(row, period_dates)
         other = duplicate_rows.get(location)
         stats["tanggal_teks_terbaca"] += int(bool(dates and isinstance(row["date"], str)))
 

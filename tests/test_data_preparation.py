@@ -142,6 +142,26 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["status_pencocokan_excel"], "tidak_diketahui")
         self.assertEqual(payment["status_pembayaran"], "lunas")
 
+    def test_corrected_payment_year_keeps_bill_assumption_and_detects_duplicates(self):
+        row = receipt(34, date(2024, 12, 31), 1_200_000, sheet="SRC-001/25", period="2023-12")
+        row.update(price=1_200_000, dd=27)
+
+        payments, review, _ = run_cleaning(row)
+
+        payment, = payments
+        self.assertEqual(payment["tanggal_pembayaran"], "2023-12-31")
+        self.assertEqual(payment["tanggal_jatuh_tempo"], "2023-12-27")
+        self.assertEqual(payment["status_alokasi_sewa"], "asumsi")
+        self.assertEqual(payment["status_jatuh_tempo"], "asumsi")
+        self.assertIn("tahun_tanggal_pembayaran_dikoreksi", {r["pemeriksaan"] for r in review})
+
+        duplicate = dict(row, sheet="SRC-001/26", row=100, date=date(2023, 12, 31))
+        payments, _, stats = run_cleaning(row, duplicate)
+        self.assertEqual(payments, [])
+        self.assertEqual(stats["kandidat_duplikat"], 2)
+        with self.assertRaisesRegex(ValueError, "SRC-001/25 A34"):
+            run_cleaning(dict(row, date=date(2024, 12, 30)))
+
     def test_a4_preserves_september_invoice_when_releasing_august_rent(self):
         august = receipt(27, date(2023, 8, 29), 900_000, sheet="SRC-001/21", period="2023-08")
         september = receipt(27, date(2023, 9, 2), 500_000, sheet="SRC-001/22", period="2023-09")

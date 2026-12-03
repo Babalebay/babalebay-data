@@ -596,7 +596,7 @@ Kolom `status_pembayaran` sekarang berisi `lunas` di 1.548 baris berdasarkan kon
 
 ## Kelengkapan alokasi sewa dan jatuh tempo
 
-Saya cocokkan baris yang kosong dengan `Harga`, `DEBIT`, `DD`, catatan Excel, dan tagihan kamar di tab sekitar. Asumsi baru ditandai di CSV serta daftar cek privat. Untuk asumsi satu pembayaran, bagian sewa dibatasi sampai `Harga` atau nilai debit jika lebih kecil. Selisih yang belum jelas tetap terlihat di debit asli. Tanggal bayar yang berbeda dari periode tagihan tetap mengikuti catatan Excel, termasuk beberapa tanggal dengan tahun atau bulan yang meragukan.
+Saya cocokkan baris yang kosong dengan `Harga`, `DEBIT`, `DD`, catatan Excel, dan tagihan kamar di tab sekitar. Asumsi baru ditandai di CSV serta daftar cek privat. Untuk asumsi satu pembayaran, bagian sewa dibatasi sampai `Harga` atau nilai debit jika lebih kecil. Selisih yang belum jelas tetap terlihat di debit asli. Pada tahap ini, tanggal bayar mengikuti catatan Excel, termasuk beberapa tanggal dengan tahun atau bulan yang meragukan. Lihat [koreksi empat tanggal bayar](#koreksi-empat-tanggal-bayar) untuk hasil tinjauan berikutnya.
 
 | Baris sumber | Dasar alokasi |
 | --- | --- |
@@ -621,6 +621,19 @@ Untuk tanggal jatuh tempo yang kosong pada tagihan dengan alokasi sebelumnya, as
 | `Sept '24` D3 penghuni lama, `Apr '25` A14, `Sept'25` C4, `oct'25 new` C11, dan `dec'25` D11 | D3 memakai tanggal 1 dari jadwal lama di Juli–Agustus. A14 memakai 1 April sesuai catatan pindah jadwal dan pembayaran bulan berikutnya. C4 memakai tanggal 6 dari Agustus dan Oktober karena `DD` 12 dan catatan denda September bertentangan. C11 memakai tanggal masuk 13 Oktober. D11 memakai tanggal 16 dari `DD` yang mengandung tanda tambahan. |
 
 Semua 51 baris sumber kini punya nilai alokasi. Sebanyak 45 sumber menghasilkan 48 alokasi asumsi senilai **Rp55.550.000**, dan enam sumber dikecualikan dengan nilai nol. Dari 52 tanggal jatuh tempo yang sebelumnya kosong, 46 terisi. Enam lainnya bertanda `tidak_berlaku` karena barisnya dikecualikan. Estimasi penerimaan sewa jika alokasi asumsi disertakan sebesar **Rp1.827.050.000**. KPI utama berbasis alokasi sebelumnya sebesar **Rp1.771.500.000**.
+
+## Koreksi empat tanggal bayar
+
+Empat keterlambatan di atas 45 hari berasal dari tahun pada kolom `DATE`. Saya cek nilai asli, `DD`, `Harga`, rincian penghuni, dan pembayaran di tab sekitar. Koreksi mengganti tahun pada empat tanggal bayar. Periode tagihan, nominal, dan penanda asumsi mengikuti hasil pencocokan sebelumnya.
+
+| Kamar dan sel Excel | Tanggal tertulis → tanggal CSV | Jatuh tempo | Dasar koreksi | Hasil |
+| --- | --- | --- | --- | --- |
+| A11 · `Dec '23 B34` | 31 Desember 2024 → 31 Desember 2023 | 27 Desember 2023 (`E34`) | Penghuni dan tarif Rp1.200.000 cocok dengan baris November 2023 dan Januari 2024. Tab Desember 2024 mencatat penghuni lain dengan tarif Rp1.300.000 dan `DD` tanggal 4. | 370 → 4 hari terlambat |
+| D4 · `Dec '23 B54` | 29 Desember 2024 → 29 Desember 2023 | 30 Desember 2023 (`E54`) | November 2023 dan Januari 2024 mencatat penghuni yang sama, tarif Rp1.300.000, dan `DD` tanggal 30. Catatan Desember 2024 ada di baris 81 dengan penghuni dan jadwal berbeda. | 365 hari terlambat → 1 hari lebih awal |
+| D3 · `Jan'23 O26` | 31 Desember 2023 → 31 Desember 2022 | 1 Januari 2023 (`R26`) | `O28–O29` pada blok yang sama mencatat 30 Desember 2022. Tab Februari 2023 mencatat penghuni dan tarif yang sama, dengan pembayaran Februari tersendiri pada 28 Januari. | 364 hari terlambat → 1 hari lebih awal |
+| D10 · `Jan'23 O33` | 31 Desember 2023 → 31 Desember 2022 | 1 Januari 2023 (`R33`) | Tahun mengikuti pola blok Januari. Tab Februari 2023 mencatat penghuni dan tarif yang sama, dengan pembayaran Februari tersendiri pada 31 Januari. | 364 hari terlambat → 1 hari lebih awal |
+
+Setelah proses ulang, skenario yang menyertakan asumsi mencakup 1.494 tagihan dengan tanggal pelunasan yang bisa dihitung. Tingkat tepat waktu naik dari **81,59%** ke **81,79%**, rata-rata pada tagihan yang terlambat turun dari **7,51** ke **2,23 hari**, dan keterlambatan maksimum menjadi **30 hari**. Empat pembayaran tersebut tercatat masing-masing sekali.
 
 ## Berkas kerja internal
 
