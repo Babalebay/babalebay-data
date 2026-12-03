@@ -637,17 +637,17 @@ Setelah proses ulang, skenario yang menyertakan asumsi mencakup 1.494 tagihan de
 
 ## Rekonsiliasi lima selisih tagihan
 
-Dua tagihan disesuaikan berdasarkan rumus dan catatan Excel. Simpan nilai awal di `nominal_harga_asli` dan pakai nilai bersih di `nominal_tagihan`. Untuk dua baris ini, `status_alokasi_sewa` masih `asumsi` karena riwayat kas refund atau asal saldo lebih belum lengkap.
+Pada cek awal, dua tagihan disesuaikan berdasarkan rumus dan catatan Excel. Simpan nilai awal di `nominal_harga_asli` dan pakai nilai bersih di `nominal_tagihan`. Untuk dua baris ini, `status_alokasi_sewa` masih `asumsi` karena riwayat kas refund atau asal saldo lebih belum lengkap. Konfirmasi pemilik pada 3 Desember 2026 menyelesaikan satu kasus lagi, A4 Februari.
 
 | Kamar dan baris sumber | Selisih sebelum | Cek Excel dan keputusan |
 | --- | ---: | --- |
 | A15 · `Jan'23` baris 38 | Rp300.000 | `J38` mencatat pengembalian 25% saat penghuni berhenti. `G38` menghitung Rp1.200.000 dikurangi Rp300.000. Pakai tagihan bersih Rp900.000. Tanggal kas refund masih perlu bukti tersendiri. |
-| A4 · `Feb '24` baris 27 | Rp200.000 | `J27` mencatat permintaan kompensasi peralihan ke AC. Nominal yang disepakati masih perlu bukti. Lihat [cek lanjutan A4](#cek-lanjutan-a4-februari-2024). |
+| A4 · `Feb '24` baris 27 | Rp200.000 | Pemilik mengonfirmasi kompensasi peralihan ke AC. Tagihan bersih Rp1.000.000 sesuai pembayaran. Lihat [cek lanjutan A4](#cek-lanjutan-a4-februari-2024). |
 | A3 · `Sept '24` baris 26 | Rp200.000 | `Aug '24 J26` menyebut saldo lebih Rp200.000 untuk September. `Sept '24 J26` mencatat saldo yang sama dan rencana bayar Rp1.000.000. Nilai di `G26` sesuai. Pakai tagihan bersih Rp1.000.000 setelah saldo diperhitungkan. Asal saldo lebih masih terbuka. |
 | D5 · `Dec '24` baris 82 | Rp100.000 | `J82` merujuk DP November Rp200.000 untuk rencana pindah yang batal. Pemakaian sebagian DP untuk sewa D5 masih perlu bukti. Lihat [cek lanjutan D5](#cek-lanjutan-d5-desember-2024). |
 | D3 · `May '25` baris 113 untuk Juni | Rp900.000 | `Jun '25 K113` merujuk lagi ke DP Mei Rp500.000 dan rumus `G113` sudah memuatnya. DP tetap dihitung sekali. Lihat [cek lanjutan D3](#cek-lanjutan-d3-juni-2025). |
 
-Total `nominal_tagihan` turun dari **Rp1.828.750.000** ke **Rp1.828.250.000**. Total alokasi sewa termasuk asumsi sebesar **Rp1.827.050.000**. Selisih rekonsiliasi turun dari **Rp1.700.000** pada lima tagihan ke **Rp1.200.000** pada tiga tagihan. Status `lunas` mengikuti konfirmasi pemilik.
+Setelah cek Excel, selisih turun dari Rp1.700.000 ke Rp1.200.000. Konfirmasi A4 menurunkannya lagi menjadi **Rp1.000.000** untuk D5 dan D3. Total `nominal_tagihan` terbaru **Rp1.828.050.000**. Total alokasi sewa termasuk asumsi **Rp1.827.050.000**. Status `lunas` mengikuti konfirmasi pemilik.
 
 ### Cek lanjutan D3 Juni 2025
 
@@ -655,14 +655,14 @@ Total `nominal_tagihan` turun dari **Rp1.828.750.000** ke **Rp1.828.250.000**. T
 - `Jun '25 B113` mencatat tanggal 3, 19, dan 30 Juni, `E113` memuat dua hari jatuh tempo (5 dan 30), dan `C113` mencantumkan dua nama. Sel-sel itu belum menghubungkan masing-masing Rp1.100.000 ke tanggal, penghuni, atau tagihan tertentu. Komentar `I113` mencatat pengembalian Rp900.000 pada 17 Juni kepada pihak yang sama dengan rujukan DP di `K113`. Nilainya tercatat di `KREDIT DEPOSIT`.
 - Di tab Juli yang dipakai untuk cleaning (`SRC-001/45`, baris 121), rumus debit Rp300.000 + Rp1.300.000 tercatat pada tanggal 20 dan 28 Juli. Salinan `SRC-002/1 J121` melengkapi tanggal keluar 30 Juli. Catatan Juli belum merujuk salah satu komponen Rp1.100.000 di Juni.
 
-Tagihan Juni di CSV masih Rp1.400.000 dengan alokasi asumsi Rp500.000. Selisih Rp900.000 masih terbuka sampai ada rincian peruntukan dua komponen Rp1.100.000 dan bagian DP yang ikut dikembalikan, jika ada.
+Pada 3 Desember 2026, pemilik menjelaskan bahwa satu kamar bisa punya dua transaksi dalam bulan yang sama ketika penghuni keluar atau pindah dan kamar langsung terisi. Alokasi masing-masing Rp1.100.000 dan bagian DP yang mungkin ikut dikembalikan masih perlu rincian. Tagihan Juni di CSV Rp1.400.000 dengan alokasi asumsi Rp500.000 dan selisih terbuka Rp900.000.
 
 ### Cek lanjutan A4 Februari 2024
 
 - `Jan '24 C27` dan `Feb '24 C27` mencatat penghuni yang sama. Tarif Januari Rp800.000. Pada Februari, `C27` mencantumkan AC, `F27` berisi Rp1.200.000, dan `B27` serta `G27` mencatat bayar Rp1.000.000 pada 1 Februari. `J27` menyebut permintaan kompensasi tanpa nominal atau catatan persetujuan.
 - Rp200.000 di `Feb '24 S27` ada di blok `DEPOSIT`. `Mar '24 J27` menyebut refund deposit penghuni lama dan deposit penghuni baru. Rp200.000 pada `H27` tercatat sebagai kredit, sedangkan `R27` dan `S27` mencatat deposit baru Rp200.000 pada 12 Maret. Riwayat kamar juga mencatat pergantian pada tanggal itu. Catatan ini mendukung pencatatan refund sebagai transaksi deposit yang terpisah dari sewa Februari.
 
-Selisih Rp200.000 cocok dengan dugaan kompensasi, tetapi nominal yang disepakati belum tercatat. CSV tetap memakai tagihan Rp1.200.000 dan alokasi asumsi Rp1.000.000. Status pembayaran mengikuti konfirmasi pemilik.
+Pada 3 Desember 2026, pemilik mengonfirmasi lewat WhatsApp bahwa selisih Rp200.000 adalah kompensasi saat kamar non-AC diubah menjadi AC. `nominal_tagihan` turun dari Rp1.200.000 ke Rp1.000.000, sesuai debit pada 1 Februari. Alokasi Rp1.000.000 kini berstatus `teralokasi` dan hasil pencocokan `lunas`. `Harga` asli Rp1.200.000 dan debit asli Rp1.000.000 tetap tercatat, masing-masing sekali. Alokasi terverifikasi naik Rp1.000.000 menjadi Rp1.772.500.000. Total alokasi termasuk asumsi sebesar Rp1.827.050.000.
 
 ### Cek lanjutan D5 Desember 2024
 
@@ -670,7 +670,7 @@ Selisih Rp200.000 cocok dengan dugaan kompensasi, tetapi nominal yang disepakati
 - `Nov '24 J66` menyebut pindah dari D5 ke C17 dan tambahan tunai Rp100.000. `C66` cocok dengan penghuni D5 Oktober, yang berbeda dari pembayar DP di `Nov '24 C85`. Di D8 pada Desember, `J85` menyebut DP Rp500.000 pada 22 Desember untuk penghuni lain. Kredit Rp186.000 di `H85` belum bisa ditautkan ke DP 27 November.
 - `Jan '25 G82` mencatat Rp1.400.000 untuk penghuni D5 yang sama pada 8 Januari. Catatan kas November–Januari belum menunjukkan pemakaian Rp100.000 dari DP November untuk Desember atau pengembalian DP tersebut.
 
-CSV mencatat tagihan D5 Desember Rp1.400.000 dan alokasi asumsi Rp1.300.000. DP Rp200.000 pada baris D8 November masih dikecualikan dari sewa. Selisih D5 Rp100.000 terbuka sampai ada rincian penggunaan DP.
+Pada 3 Desember 2026, pemilik mengonfirmasi penghuni pindah dari D8 ke D5 dan jatuh tempo bergeser dari tanggal 27 ke tanggal 8. `DD` D5 di `Dec '24 E82` sudah mencatat tanggal 8. Jawaban itu belum merinci penggunaan DP Rp200.000. CSV mencatat tagihan D5 Rp1.400.000, alokasi asumsi Rp1.300.000, dan DP November di luar sewa. Selisih Rp100.000 masih terbuka.
 
 ## Berkas kerja internal
 
