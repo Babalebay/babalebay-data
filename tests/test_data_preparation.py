@@ -128,6 +128,7 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual([p["tanggal_jatuh_tempo"] for p in payments], ["2023-04-30", ""])
         self.assertEqual([p["status_alokasi_sewa"] for p in payments], ["teralokasi", "dikecualikan"])
         self.assertEqual(payments[1]["status_jatuh_tempo"], "tidak_berlaku")
+        self.assertEqual(payments[1]["status_pencocokan_excel"], "tidak_berlaku")
 
     def test_assumed_rent_uses_existing_amount_and_flags_estimated_period(self):
         row = receipt(25, date(2021, 11, 30), 800_000, sheet="SRC-001/1", period="2021-12")
@@ -139,8 +140,41 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["tanggal_jatuh_tempo"], "2021-12-04")
         self.assertEqual(payment["status_jatuh_tempo"], "asumsi")
         self.assertEqual(payment["status_alokasi_sewa"], "asumsi")
-        self.assertEqual(payment["status_pencocokan_excel"], "tidak_diketahui")
+        self.assertEqual(payment["status_pencocokan_excel"], "asumsi")
         self.assertEqual(payment["status_pembayaran"], "lunas")
+
+    def test_assumed_d5_transfer_allocates_only_half_of_november_dp(self):
+        november = receipt(85, date(2024, 11, 27), 200_000, sheet="SRC-001/36", period="2024-11")
+        november.update(no="D8", detail="Kamar Kos #D8", price=1_300_000, dd=8, note="DP 200K planning pindah 8 Dec")
+        december = receipt(82, date(2024, 12, 8), 1_300_000, sheet="SRC-001/37", period="2024-12")
+        december.update(no="D5", detail="Kamar Kos #D5", price=1_400_000, dd=8,
+                        note="DP 200K di D8 27 Nov, rencana pindah dibatalkan")
+
+        payments, review, _ = clean_ledger(Ledger([november, december], [], {}, {}, [JULY_TAB], {"d5", "d8"}))
+
+        self.assertEqual([p["nominal_debit_asli"] for p in payments], [200_000, 1_300_000])
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [100_000, 1_300_000])
+        self.assertEqual([p["id_tagihan"] for p in payments], ["SRC-001/37:A82"] * 2)
+        self.assertEqual([p["status_pencocokan_excel"] for p in payments], ["asumsi"] * 2)
+        self.assertEqual([p["kode_kamar"] for p in payments], ["D5"] * 2)
+        self.assertIn("separuh_dp_diasumsikan_untuk_sewa_d5", {r["pemeriksaan"] for r in review})
+
+    def test_assumed_d3_repeated_dp_and_refund_are_counted_once(self):
+        may = receipt(113, date(2025, 5, 29), 500_000, sheet="SRC-001/42", period="2025-05")
+        may.update(no="D3", detail="Kamar Kos #D3", price=1_400_000, dd=None)
+        june = receipt(113, "3, (19 & 30) Jun", 2_700_000, sheet="SRC-001/43", period="2025-06")
+        june.update(no="D3", detail="Kamar Kos #D3", price=1_400_000, dd="5 30",
+                    note="dp nya di bln may 500rb", deposit_refund=900_000)
+
+        payments, review, stats = clean_ledger(Ledger([may, june], [], {}, {}, [JULY_TAB], {"d3"}))
+
+        self.assertEqual([p["nominal_debit_asli"] for p in payments], [500_000, 2_700_000, ""])
+        self.assertEqual([p["nominal_alokasi_sewa"] for p in payments], [500_000, 200_000, 1_100_000])
+        self.assertEqual([p["nominal_tagihan"] for p in payments], [700_000, "", 1_100_000])
+        self.assertEqual([p["status_pencocokan_excel"] for p in payments], ["asumsi"] * 3)
+        self.assertEqual(payments[2]["tanggal_pembayaran_gabungan"], "2025-06-19|2025-06-30")
+        self.assertEqual(stats["baris_ditahan"], 0)
+        self.assertIn("dp_mei_tercatat_ulang_di_debit_juni", {r["pemeriksaan"] for r in review})
 
     def test_reconciled_net_bills_keep_listed_price_and_original_debit(self):
         for sheet, number, paid_on, debit, reason in (

@@ -647,7 +647,7 @@ Pada cek awal, dua tagihan disesuaikan berdasarkan rumus dan catatan Excel. Simp
 | D5 · `Dec '24` baris 82 | Rp100.000 | `J82` merujuk DP November Rp200.000 untuk rencana pindah yang batal. Pemakaian sebagian DP untuk sewa D5 masih perlu bukti. Lihat [cek lanjutan D5](#cek-lanjutan-d5-desember-2024). |
 | D3 · `May '25` baris 113 untuk Juni | Rp900.000 | `Jun '25 K113` merujuk lagi ke DP Mei Rp500.000 dan rumus `G113` sudah memuatnya. DP tetap dihitung sekali. Lihat [cek lanjutan D3](#cek-lanjutan-d3-juni-2025). |
 
-Setelah cek Excel, selisih turun dari Rp1.700.000 ke Rp1.200.000. Konfirmasi A4 menurunkannya lagi menjadi **Rp1.000.000** untuk D5 dan D3. Total `nominal_tagihan` terbaru **Rp1.828.050.000**. Total alokasi sewa termasuk asumsi **Rp1.827.050.000**. Status `lunas` mengikuti konfirmasi pemilik.
+Setelah cek Excel, selisih turun dari Rp1.700.000 ke Rp1.200.000. Konfirmasi A4 menurunkannya lagi menjadi Rp1.000.000 untuk D5 dan D3. Pada tahap itu, total `nominal_tagihan` Rp1.828.050.000 dan total alokasi sewa termasuk asumsi Rp1.827.050.000. Lihat [hasil setelah asumsi](#tinjauan-akhir-53-baris-pencocokan-excel).
 
 ### Cek lanjutan D3 Juni 2025
 
@@ -655,7 +655,7 @@ Setelah cek Excel, selisih turun dari Rp1.700.000 ke Rp1.200.000. Konfirmasi A4 
 - **Juni (`A113:Y113`).** Satu-satunya Note ada di `I113`. Isinya mencatat transfer refund Rp900.000 pada 17 Juni kepada pihak yang sama dengan rujukan DP di `K113`, dengan catatan “balikin separo, br masuk seminggu”. Dasar nominal separuh dan bagian DP yang ikut dikembalikan belum tercatat. `T113:W113` memuat deposit Rp200.000 dan tanggal historis sampai April 2025. `B113` berisi tanggal 3, 19, dan 30 Juni, `E113` memuat hari jatuh tempo 5 dan 30, dan `C113` mencantumkan dua nama. Sel-sel itu belum memasangkan tiap Rp1.100.000 ke tanggal, penghuni, atau tagihan. Note refund Rp115.000 di `I112` milik D2. Catatan “sdh diambil 17 Juni” di `K114` berada di baris D4.
 - **Juli (`A121:AI121`).** Tidak ada Note di baris 121 pada ketiga salinan Juli. Rumus `G121` berisi Rp300.000 + Rp1.300.000, dengan tanggal 20 dan 28 Juli di `B121`. `SRC-002/1 J121` mencatat tanggal keluar 30 Juli. Catatan Juli dan kas Mei–Juli belum menghubungkan satu pun komponen Rp1.100.000 ke tagihan tertentu.
 
-Pada 3 Desember 2026, pemilik menjelaskan bahwa satu kamar bisa punya dua transaksi dalam bulan yang sama ketika penghuni keluar atau pindah dan kamar langsung terisi. Alokasi masing-masing Rp1.100.000 dan bagian DP yang mungkin ikut dikembalikan masih perlu rincian. Tagihan Juni di CSV Rp1.400.000 dengan alokasi asumsi Rp500.000 dan selisih terbuka Rp900.000.
+Pada 3 Desember 2026, pemilik menjelaskan bahwa satu kamar bisa punya dua transaksi dalam bulan yang sama ketika penghuni keluar atau pindah dan kamar langsung terisi. Sebelum asumsi akhir, tagihan Juni Rp1.400.000 dengan alokasi Rp500.000 dan selisih Rp900.000.
 
 ### Cek lanjutan A4 Februari 2024
 
@@ -671,7 +671,19 @@ Pada 3 Desember 2026, pemilik mengonfirmasi lewat WhatsApp bahwa selisih Rp200.0
 - `Nov '24 J66` menyebut pindah dari D5 ke C17 dan tambahan tunai Rp100.000. `C66` cocok dengan penghuni D5 Oktober, yang berbeda dari pembayar DP di `Nov '24 C85`. Di D8 pada Desember, `J85` menyebut DP Rp500.000 pada 22 Desember untuk penghuni lain. Kredit Rp186.000 di `H85` belum bisa ditautkan ke DP 27 November.
 - Note `Dec '24 V85` mencatat deposit Rp200.000 pada 26 Desember atas nama penghuni D8 yang berbeda. Note yang menyebut Rp100.000 di `Nov '24 F31`, `Dec '24 F31`, dan `Dec '24 F63` ada di baris A8 atau C14. `Jan '25 G82` mencatat Rp1.400.000 untuk penghuni D5 yang sama pada 8 Januari. Note dan catatan kas November–Januari belum menunjukkan pemakaian Rp100.000 dari DP November untuk Desember atau pengembalian DP tersebut.
 
-Pada 3 Desember 2026, pemilik mengonfirmasi penghuni pindah dari D8 ke D5 dan jatuh tempo bergeser dari tanggal 27 ke tanggal 8. `DD` D5 di `Dec '24 E82` sudah mencatat tanggal 8. Jawaban itu belum merinci penggunaan DP Rp200.000. CSV mencatat tagihan D5 Rp1.400.000, alokasi asumsi Rp1.300.000, dan DP November di luar sewa. Selisih Rp100.000 masih terbuka.
+Pada 3 Desember 2026, pemilik mengonfirmasi penghuni pindah dari D8 ke D5 dan jatuh tempo bergeser dari tanggal 27 ke tanggal 8. `DD` D5 di `Dec '24 E82` sudah mencatat tanggal 8. Jawaban itu belum merinci penggunaan DP Rp200.000. Sebelum asumsi akhir, tagihan D5 Rp1.400.000 dengan alokasi Rp1.300.000 dan selisih Rp100.000.
+
+## Tinjauan akhir 53 baris pencocokan Excel
+
+Periksa `KETERANGAN` dan semua Note pada baris yang sama dari kolom awal blok sampai `DEPOSIT`, mencakup 50 baris sumber. Saat catatan kosong, gunakan `Harga`, `DEBIT`, `DD`, dan pembanding kamar yang sudah diperiksa. Pertahankan asumsi periode dan nominal yang masih sesuai. Misalnya, Note `Aug '25 G134` menyebut deposit, tetapi tidak merinci seluruh selisih Rp300.000. Sewa D16 tetap memakai `Harga` Rp1.300.000. Rincian kelompok lain ada di [catatan alokasi dan jatuh tempo](#kelengkapan-alokasi-sewa-dan-jatuh-tempo) dan rujukan per baris di daftar cek privat.
+
+| Kasus | Asumsi dan dasar | Hasil di CSV |
+| --- | --- | --- |
+| D5 · Desember 2024 | `Dec '24 J82` merujuk DP D8 Rp200.000 pada 27 November. Pembayaran tunai Rp1.300.000 di `G82` menyisakan Rp100.000 dari `Harga`. Asumsikan Rp100.000 dari DP itu dipakai untuk D5. Peruntukan sisa Rp100.000 belum diketahui. | Masukkan Rp100.000 dari baris sumber November sebagai DP sewa D5. Gabungkan dengan Rp1.300.000 Desember pada satu tagihan Rp1.400.000. |
+| D3 · Juni 2025, pembayaran pertama | `K113` merujuk DP Mei Rp500.000. Asumsikan komponen Rp1.100.000 pertama terkait pembayar DP. Rp1.600.000 terdiri dari sewa Rp1.400.000 dan deposit Rp200.000. Refund Rp900.000 pada Note `I113` diasumsikan terdiri dari separuh sewa Rp700.000 dan pengembalian deposit Rp200.000. | Tagihan sewa bersih Rp700.000. Alokasikan Rp500.000 dari DP 29 Mei sekali dan Rp200.000 dari bagian bersih pembayaran 3 Juni. Jatuh tempo 5 Juni mengikuti angka pertama di `E113`. |
+| D3 · Juni 2025, pembayaran kedua | `C113` memuat dua nama dan pemilik menjelaskan pergantian penghuni dalam satu bulan. Asumsikan komponen Rp1.100.000 kedua untuk sewa penghuni berikutnya. Tanggal 19 dan 30 Juni tetap gabungan karena pembagian nominal per tanggal belum tercatat. | Tagihan dan alokasi Rp1.100.000, dengan asumsi jatuh tempo 30 Juni dari angka kedua di `E113`. Debit asli Juni Rp2.700.000 tersimpan sekali sebagai rujukan Excel, termasuk DP Mei yang dicantumkan ulang. |
+
+Hasil akhir berisi 1.553 baris. `status_pencocokan_excel` berisi 1.498 `lunas`, 50 `asumsi`, dan 5 `tidak_berlaku` untuk catatan yang dikeluarkan dari sewa. Status pembayaran mengikuti konfirmasi pemilik. Tagihan dan alokasi sewa sama-sama berjumlah **Rp1.828.450.000** jika asumsi disertakan. KPI penerimaan sewa terverifikasi sebesar **Rp1.772.500.000**. Selisih Rp1.000.000 tertutup dalam skenario asumsi.
 
 ## Berkas kerja internal
 

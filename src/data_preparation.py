@@ -29,6 +29,10 @@ REVIEWED_LATE_FEE_ROW = ("SRC-002/3", "A", 95)
 REVIEWED_C11_DEPOSIT_ROW = ("SRC-002/4", "A", 101)
 D2_OCTOBER_2024_ROW = ("SRC-001/35", "A", 52)
 JULY_2024_A9 = ("SRC-001/32", "A", 32)
+D5_NOVEMBER_DP = ("SRC-001/36", "A", 85)
+D5_DECEMBER_PAYMENT = ("SRC-001/37", "A", 82)
+D3_MAY_DP = ("SRC-001/42", "A", 113)
+D3_JUNE_PAYMENT = ("SRC-001/43", "A", 113)
 EXCEL_DEPOSIT_ROWS = {("SRC-001/37", "A", 59), ("SRC-001/37", "A", 60)}
 OCCUPANT_CHANGES = {
     # April E55 gives both due days, and R55–S55 record the new deposit.
@@ -656,6 +660,8 @@ def read_month(sheet, source, sheet_no, period, ledger):
             if (sheet_id, location["block"], row_no) in EXCEL_DEPOSIT_ROWS:
                 # Dec '24: AIR Plan/Act di M:N, tanggal masuk dan nominal deposit di R:S.
                 record.update(air_amounts=row[12:14], deposit_date=row[17], deposit_amount=row[18])
+            if (sheet_id, location["block"], row_no) == D3_JUNE_PAYMENT:
+                record["deposit_refund"] = row[8]
             ledger.records.append(record)
         if all(started[anchor] == 2 for anchor in anchors):
             break
@@ -941,19 +947,19 @@ def complete_payment(payment, source):
         if match_status != "lunas" or not payment["tanggal_jatuh_tempo"]:
             raise ValueError(f"Alokasi asumsi pada {sheet} {block}{number} perlu dicek ulang.")
         payment.update(status_alokasi_sewa="asumsi", status_jatuh_tempo="asumsi",
-                       status_pencocokan_excel="tidak_diketahui")
+                       status_pencocokan_excel="asumsi")
     elif source in EXCLUDED_RENT_ROWS:
         if match_status != "tidak_diketahui" or payment["id_tagihan"]:
             raise ValueError(f"Pengecualian sewa pada {sheet} {block}{number} perlu dicek ulang.")
         payment.update(nominal_alokasi_sewa=0, status_alokasi_sewa="dikecualikan",
-                       status_jatuh_tempo="tidak_berlaku")
+                       status_jatuh_tempo="tidak_berlaku", status_pencocokan_excel="tidak_berlaku")
     elif number in ASSUMED_RENT_ROWS.get((sheet, block), ()):
         price = payment["nominal_harga_asli"]
         if match_status != "tidak_diketahui" or price is None or price <= 0:
             raise ValueError(f"Nominal asumsi pada {sheet} {block}{number} perlu dicek ulang.")
         rent = min(payment["nominal_debit_asli"], int(price))
         period = ASSUMED_RENT_PERIODS.get(source) or payment["periode_tagihan"] or payment["periode_lembar"]
-        payment.update(nominal_alokasi_sewa=rent, status_alokasi_sewa="asumsi")
+        payment.update(nominal_alokasi_sewa=rent, status_alokasi_sewa="asumsi", status_pencocokan_excel="asumsi")
         if period != payment["periode_tagihan"]:
             payment.update(periode_tagihan=period, id_tagihan=f"{sheet}:{block}{number}",
                            nominal_tagihan=price, tanggal_jatuh_tempo="", status_jatuh_tempo="perlu_verifikasi")
@@ -970,6 +976,62 @@ def complete_payment(payment, source):
 
     if not payment["tanggal_jatuh_tempo"] and payment["id_tagihan"] in ASSUMED_DUE_DATES:
         payment.update(tanggal_jatuh_tempo=ASSUMED_DUE_DATES[payment["id_tagihan"]], status_jatuh_tempo="asumsi")
+
+
+def apply_assumed_reconciliations(payments, retained, review, stats):
+    locations = {D5_NOVEMBER_DP, D5_DECEMBER_PAYMENT, D3_MAY_DP, D3_JUNE_PAYMENT}
+    records = {(r["sheet"], r["block"], r["row"]): r for r in retained
+               if (r["sheet"], r["block"], r["row"]) in locations}
+    exported = {(p["sumber_lembar"], p["kolom_awal_blok"], p["baris"]): p for p in payments
+                if (p["sumber_lembar"], p["kolom_awal_blok"], p["baris"]) in locations}
+
+    if D5_NOVEMBER_DP in exported and D5_DECEMBER_PAYMENT in exported:
+        dp, december = exported[D5_NOVEMBER_DP], exported[D5_DECEMBER_PAYMENT]
+        dp_note = str(norm(records[D5_NOVEMBER_DP]["note"]) or "")
+        december_note = str(norm(records[D5_DECEMBER_PAYMENT]["note"]) or "")
+        if (dp["kode_kamar"] != "D8" or dp["tanggal_pembayaran"] != "2024-11-27"
+                or dp["nominal_debit_asli"] != 200_000 or dp["id_tagihan"]
+                or december["kode_kamar"] != "D5" or december["periode_tagihan"] != "2024-12"
+                or not december["id_tagihan"] or dp["status_alokasi_sewa"] != "dikecualikan"
+                or december["nominal_tagihan"] != 1_400_000 or december["nominal_alokasi_sewa"] != 1_300_000
+                or "dp 200k" not in dp_note or "dp 200k" not in december_note or "27 nov" not in december_note):
+            raise ValueError("Asumsi pemakaian DP D8 untuk D5 pada SRC-001/36 A85 perlu dicek ulang.")
+        dp.update(kode_kamar="D5", id_tagihan=december["id_tagihan"], periode_tagihan=december["periode_tagihan"],
+                  tanggal_jatuh_tempo=december["tanggal_jatuh_tempo"], status_jatuh_tempo="asumsi",
+                  nominal_alokasi_sewa=100_000, status_alokasi_sewa="asumsi", status_pencocokan_excel="asumsi")
+        review.append(review_item(records[D5_NOVEMBER_DP], "separuh_dp_diasumsikan_untuk_sewa_d5",
+                                  records[D5_DECEMBER_PAYMENT]))
+
+    if D3_MAY_DP in exported and D3_JUNE_PAYMENT in records:
+        dp, june = exported[D3_MAY_DP], records[D3_JUNE_PAYMENT]
+        listed_price, debit = amount(june["price"]), amount(june["debit"])
+        refund = amount(june.get("deposit_refund"))
+        if (D3_JUNE_PAYMENT in exported or dp["kode_kamar"] != "D3" or dp["periode_tagihan"] != "2025-06"
+                or dp["tanggal_pembayaran"] != "2025-05-29" or dp["nominal_alokasi_sewa"] != 500_000
+                or dp["nominal_tagihan"] != 1_400_000
+                or norm(june["no"]) != "d3" or norm(june["date"]) != "3, (19 & 30) jun"
+                or str(june["dd"]).strip() != "5 30" or "dp nya di bln may 500rb" not in str(norm(june["note"]))
+                or (listed_price, debit, refund) != (1_400_000, 2_700_000, 900_000)):
+            raise ValueError("Asumsi pembagian sewa D3 pada SRC-001/43 A113 perlu dicek ulang.")
+
+        # Rp900.000 diasumsikan mencakup setengah sewa dan pengembalian deposit Rp200.000.
+        advance = dp["nominal_alokasi_sewa"]
+        first_net_rent = advance + 1_100_000 - int(refund)
+        dp["nominal_tagihan"] = first_net_rent
+        remaining_first_rent = first_net_rent - advance
+        second_rent = int(debit) - advance - 1_100_000
+        june_source = dict(dp, sumber_lembar=june["sheet"], kolom_awal_blok=june["block"], baris=june["row"],
+                           periode_lembar=june["period"])
+        payments.append(dict(june_source, tanggal_pembayaran="2025-06-03", tanggal_pembayaran_gabungan="",
+                             nominal_debit_asli=int(debit), nominal_harga_asli=listed_price, dd_asli=june["dd"],
+                             nominal_tagihan="", nominal_alokasi_sewa=remaining_first_rent))
+        payments.append(dict(june_source, id_tagihan="SRC-001/43:A113-baru", tanggal_pembayaran="",
+                             tanggal_pembayaran_gabungan="2025-06-19|2025-06-30", tanggal_jatuh_tempo="2025-06-30",
+                             nominal_tagihan=second_rent, nominal_alokasi_sewa=second_rent))
+        review.append(review_item(june, "dua_sewa_d3_diasumsikan_setelah_refund_dan_dp", records[D3_MAY_DP]))
+        review.append(review_item(june, "dp_mei_tercatat_ulang_di_debit_juni", records[D3_MAY_DP]))
+        stats["baris_ditahan"] -= 1
+        stats["baris_dipulihkan_dengan_asumsi"] += 1
 
 
 def clean_ledger(ledger):
@@ -1229,11 +1291,13 @@ def clean_ledger(ledger):
             unresolved_bills.add(bill_key(row, code, row["period"]))
             review.append(review_item(row, "periode_tagihan_belum_pasti"))
     assign_bills(bill_groups, unresolved_bills, review)
+    for payment in payments:
+        complete_payment(payment, (payment["sumber_lembar"], payment["kolom_awal_blok"], payment["baris"]))
+    apply_assumed_reconciliations(payments, retained, review, stats)
     exported_sources = set()
     completion_reviews = {}
     for payment in payments:
         source = payment["sumber_lembar"], payment["kolom_awal_blok"], payment["baris"]
-        complete_payment(payment, source)
         if source in exported_sources:
             payment["nominal_debit_asli"] = ""
             payment["nominal_harga_asli"] = ""
