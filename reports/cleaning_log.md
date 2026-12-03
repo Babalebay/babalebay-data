@@ -642,7 +642,7 @@ Dua tagihan disesuaikan berdasarkan rumus dan catatan Excel. Simpan nilai awal d
 | Kamar dan baris sumber | Selisih sebelum | Cek Excel dan keputusan |
 | --- | ---: | --- |
 | A15 · `Jan'23` baris 38 | Rp300.000 | `J38` mencatat pengembalian 25% saat penghuni berhenti. `G38` menghitung Rp1.200.000 dikurangi Rp300.000. Pakai tagihan bersih Rp900.000. Tanggal kas refund masih perlu bukti tersendiri. |
-| A4 · `Feb '24` baris 27 | Rp200.000 | `J27` mencatat permintaan kompensasi peralihan ke AC. `H27` pada Maret mencatat refund deposit Rp200.000 saat penghuni berganti. Nominal kompensasi yang disepakati masih perlu bukti. |
+| A4 · `Feb '24` baris 27 | Rp200.000 | `J27` mencatat permintaan kompensasi peralihan ke AC. Nominal yang disepakati masih perlu bukti. Lihat [cek lanjutan A4](#cek-lanjutan-a4-februari-2024). |
 | A3 · `Sept '24` baris 26 | Rp200.000 | `Aug '24 J26` menyebut saldo lebih Rp200.000 untuk September. `Sept '24 J26` mencatat saldo yang sama dan rencana bayar Rp1.000.000. Nilai di `G26` sesuai. Pakai tagihan bersih Rp1.000.000 setelah saldo diperhitungkan. Asal saldo lebih masih terbuka. |
 | D5 · `Dec '24` baris 82 | Rp100.000 | Komentar `G82` mencatat tunai Rp1.300.000. `J82` merujuk DP Rp200.000 pada `Nov '24` baris 85 untuk rencana pindah yang batal. Belum ada catatan Rp100.000 dari DP itu dipakai untuk sewa D5. |
 | D3 · `May '25` baris 113 untuk Juni | Rp900.000 | `Jun '25 K113` merujuk lagi ke DP Mei Rp500.000 dan rumus `G113` sudah memuatnya. DP tetap dihitung sekali. Lihat [cek lanjutan D3](#cek-lanjutan-d3-juni-2025). |
@@ -656,6 +656,13 @@ Total `nominal_tagihan` turun dari **Rp1.828.750.000** ke **Rp1.828.250.000**. T
 - Di tab Juli yang dipakai untuk cleaning (`SRC-001/45`, baris 121), rumus debit Rp300.000 + Rp1.300.000 tercatat pada tanggal 20 dan 28 Juli. Salinan `SRC-002/1 J121` melengkapi tanggal keluar 30 Juli. Catatan Juli belum merujuk salah satu komponen Rp1.100.000 di Juni.
 
 Tagihan Juni di CSV masih Rp1.400.000 dengan alokasi asumsi Rp500.000. Selisih Rp900.000 masih terbuka sampai ada rincian peruntukan dua komponen Rp1.100.000 dan bagian DP yang ikut dikembalikan, jika ada.
+
+### Cek lanjutan A4 Februari 2024
+
+- `Jan '24 C27` dan `Feb '24 C27` mencatat penghuni yang sama. Tarif Januari Rp800.000. Pada Februari, `C27` mencantumkan AC, `F27` berisi Rp1.200.000, dan `B27` serta `G27` mencatat bayar Rp1.000.000 pada 1 Februari. `J27` menyebut permintaan kompensasi tanpa nominal atau catatan persetujuan.
+- Rp200.000 di `Feb '24 S27` ada di blok `DEPOSIT`. `Mar '24 J27` menyebut refund deposit penghuni lama dan deposit penghuni baru. Rp200.000 pada `H27` tercatat sebagai kredit, sedangkan `R27` dan `S27` mencatat deposit baru Rp200.000 pada 12 Maret. Riwayat kamar juga mencatat pergantian pada tanggal itu. Catatan ini mendukung pencatatan refund sebagai transaksi deposit yang terpisah dari sewa Februari.
+
+Selisih Rp200.000 cocok dengan dugaan kompensasi, tetapi nominal yang disepakati belum tercatat. CSV tetap memakai tagihan Rp1.200.000 dan alokasi asumsi Rp1.000.000. Status pembayaran mengikuti konfirmasi pemilik.
 
 ## Berkas kerja internal
 
