@@ -102,9 +102,11 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Lakukan **cleaning** sesuai temuan; dokumentasikan sebelum–sesudah dan alasan perubahan tanpa menghapus/mengubah data demi mengarahkan kesimpulan. Lihat [catatan cleaning](reports/cleaning_log.md).
 - [x] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM. Lihat [contoh dan hasil uji yang diharapkan](data/synthetic/README.md).
 - [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
-- [x] Siapkan `train.csv`, `validation.csv`, `test.csv`, dan [panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae) untuk diserahkan ke tim AI (AE) lewat tautan privat OneDrive. Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label di test).
-- [ ] Bagikan tautan OneDrive ke tim AI dan tunggu konfirmasi review atas isi pertanyaan, label, dan distribusi di tiap split.
+- [x] Siapkan `train.csv`, `validation.csv`, dan `test.csv` di OneDrive privat untuk tim AI (AE). Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label di test).
+- [ ] Bagikan tautan OneDrive dan rujukan dokumen GitHub ke tim AI. Tunggu konfirmasi review atas isi pertanyaan, label, dan distribusi di tiap split.
 - [x] Siapkan `data/processed/payments_clean.csv` untuk diserahkan ke Gontom. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
+
+Skema intent sudah ada di GitHub. Panduan pemakaian sudah siap di versi lokal dokumen yang sama dan menunggu push ke `main`. [Skema di GitHub](https://github.com/Babalebay/babalebay-data/blob/main/integrations/intent_schema.md) · [Panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae)
 
 Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan asumsi. Dalam urutan yang sama, tingkat tepat waktu 81,73% dan 81,85%, dengan rata-rata keterlambatan 2,13 dan 2,23 hari pada tagihan yang telat. Tunggakan tagihan tercatat Rp0 pada kedua skenario. Pembukuan mencakup tagihan Desember 2021–Desember 2025. Rekap tunggakan seluruh kos perlu daftar tagihan tanpa pembayaran. Lihat [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
 
