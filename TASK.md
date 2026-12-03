@@ -103,11 +103,13 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM. Lihat [contoh dan hasil uji yang diharapkan](data/synthetic/README.md).
 - [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
 - [ ] Serahkan `train.csv`, `validation.csv`, `test.csv`, dan [panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae) lewat kanal privat. Tunggu review AE atas isi, label, dan distribusi kelas. Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label).
+- [x] Siapkan `data/processed/payments_clean.csv` untuk diserahkan ke Gontom. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
 
-Lihat [hasil cleaning terbaru](reports/cleaning_log.md#hasil-pengolahan-ulang) untuk angka penerimaan 2021–2025. Sepuluh kasus terakhir dari 24 debit gabungan sudah ditangani untuk analisis internal. Rincian keputusan dan asumsi ada di [cleaning log](reports/cleaning_log.md#asumsi-untuk-10-kasus-terakhir). Saat menyiapkan EDA dan KPI, cek [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber), terutama tagihan tanpa pembayaran dan cakupan Januari–November 2021.
+Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan asumsi. Dalam urutan yang sama, tingkat tepat waktu 81,73% dan 81,85%, dengan rata-rata keterlambatan 2,13 dan 2,23 hari pada tagihan yang telat. Tunggakan tagihan tercatat Rp0 pada kedua skenario. Pembukuan mencakup tagihan Desember 2021–Desember 2025. Rekap tunggakan seluruh kos perlu daftar tagihan tanpa pembayaran. Lihat [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
 
 **Gontom — EDA & Validasi Definisi Metrik**
 
+- [ ] Review `payments_clean.csv`, hasil empat KPI, dan perlakuan baris asumsi. Konfirmasi hasil review sebelum checklist ditutup.
 - [ ] Kerjakan **EDA** pada dataset bersih: periode yang tercakup, pola pembayaran, keterlambatan, tunggakan, dan kualitas data yang membatasi interpretasi.
 - [ ] Buat perhitungan awal empat KPI dan cocokkan definisinya dengan data/aturan pembayaran yang disepakati.
 - [ ] Susun rancangan grafik dan contoh hasil filter periode/status untuk dipakai FS pada minggu 3.

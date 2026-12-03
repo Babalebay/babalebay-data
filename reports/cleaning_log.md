@@ -685,6 +685,21 @@ Periksa `KETERANGAN` dan semua Note pada baris yang sama dari kolom awal blok sa
 
 Hasil akhir berisi 1.553 baris. `status_pencocokan_excel` berisi 1.498 `lunas`, 50 `asumsi`, dan 5 `tidak_berlaku` untuk catatan yang dikeluarkan dari sewa. Status pembayaran mengikuti konfirmasi pemilik. Tagihan dan alokasi sewa sama-sama berjumlah **Rp1.828.450.000** jika asumsi disertakan. KPI penerimaan sewa terverifikasi sebesar **Rp1.772.500.000**. Selisih Rp1.000.000 tertutup dalam skenario asumsi.
 
+## Cek empat KPI untuk Gontom
+
+`payments_clean.csv` siap diserahkan ke Gontom untuk review KPI historis. Cakupan tagihan Desember 2021–Desember 2025. Hasil proses ulang cocok dengan seluruh 1.553 baris CSV. Checklist review Gontom ada di bagian Minggu 2 dan masih menunggu konfirmasi. [TASK.md](../TASK.md)
+
+| KPI | Tanpa asumsi | Dengan asumsi |
+| --- | ---: | ---: |
+| Penerimaan sewa | Rp1.772.500.000 | Rp1.828.450.000 |
+| Sisa tunggakan pada tagihan tercatat | Rp0 dari 1.491 tagihan | Rp0 dari 1.538 tagihan |
+| Pembayaran tepat waktu | 81,73% (1.163 dari 1.423 tagihan) | 81,85% (1.227 dari 1.499 tagihan) |
+| Rata-rata hari keterlambatan | 2,13 hari dari 260 tagihan terlambat | 2,23 hari dari 272 tagihan terlambat |
+
+- Untuk skenario tanpa asumsi, pakai `status_alokasi_sewa = teralokasi`. Sertakan `asumsi` untuk skenario estimasi. Jumlahkan `nominal_alokasi_sewa` untuk penerimaan. Untuk tunggakan, bandingkan total alokasi dengan `nominal_tagihan` sekali per `id_tagihan`. Angka Rp0 hanya mencakup tagihan yang tercatat. Rekap seluruh kos perlu daftar tagihan tanpa pembayaran.
+- Untuk KPI waktu, pakai `tanggal_pembayaran` terakhir per tagihan yang sudah lunas dan bandingkan dengan `tanggal_jatuh_tempo`. Skenario tanpa asumsi memakai `status_jatuh_tempo = excel`. Lewati tagihan dengan tanggal pelunasan gabungan saat menghitung KPI waktu. Rata-rata keterlambatan dihitung pada tagihan yang lewat jatuh tempo.
+- Untuk mencegah hitung ganda DP dan refund, pakai `nominal_alokasi_sewa` untuk rekap dan `nominal_debit_asli` untuk cek sumber. Pada skenario asumsi, DP Mei D3 Rp500.000 dan pengurangan refund Juni Rp900.000 masing-masing diperhitungkan sekali. Pada D5, hanya Rp100.000 dari DP D8 Rp200.000 masuk sewa. Pengecekan sumber berdasarkan kamar, tanggal, rincian, dan debit tidak menemukan duplikasi di baris yang dipakai.
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.
