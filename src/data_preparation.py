@@ -386,6 +386,11 @@ ASSUMED_RENT_PERIODS = {
     ("SRC-001/24", "A", 55): "2023-12",
     ("SRC-001/42", "A", 113): "2025-06",
 }
+# Penyesuaian tagihan bersih. Alokasi kas tetap asumsi sampai riwayatnya jelas.
+RECONCILED_NET_BILLS = {
+    ("SRC-001/14", "A", 38): (1_200_000, 300_000, "tagihan_bersih_setelah_refund_berhenti"),
+    ("SRC-001/34", "A", 26): (1_200_000, 200_000, "tagihan_bersih_setelah_saldo_lebih"),
+}
 # Tanggal di sel Excel dan koreksi tahun yang didukung tab pembanding.
 PAYMENT_DATE_CORRECTIONS = {
     ("SRC-001/14", "N", 26): (date(2023, 12, 31), date(2022, 12, 31)),
@@ -894,8 +899,18 @@ def assign_bills(groups, unresolved, review):
             continue
         price = next(iter(prices))
         total = sum(payment["nominal_alokasi_sewa"] for _, payment, _ in entries)
+        first, primary, _ = entries[0]
+        source = first["sheet"], first["block"], first["row"]
+        reconciliation = RECONCILED_NET_BILLS.get(source)
         status = "tidak_diketahui"
-        if total == price:
+        if reconciliation:
+            listed_price, deduction, reason = reconciliation
+            if len(entries) != 1 or price != listed_price or total != price - deduction:
+                sheet, block, number = source
+                raise ValueError(f"Tagihan bersih pada {sheet} {block}{number} perlu dicek ulang.")
+            price -= deduction
+            review.append(review_item(first, reason))
+        elif total == price:
             status = "lunas"
         elif total < price and (len(dates) > 1 or any(
             STATUS_MARKERS["parsial"].search(str(norm(row["note"]) or "")) for row in rows
@@ -907,7 +922,6 @@ def assign_bills(groups, unresolved, review):
         due = next(iter(due_dates)) if len(due_dates) == 1 else None
         if due is None:
             review.extend(review_item(row, "dd_perlu_verifikasi") for row in rows)
-        first, primary, _ = entries[0]
         suffix = first.get("bill_id_suffix", "")
         bill_id = f"{first['sheet']}:{first['block']}{first['row']}{suffix}"
         for _, payment, _ in entries:

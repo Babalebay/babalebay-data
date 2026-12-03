@@ -635,6 +635,20 @@ Empat keterlambatan di atas 45 hari berasal dari tahun pada kolom `DATE`. Saya c
 
 Setelah proses ulang, skenario yang menyertakan asumsi mencakup 1.494 tagihan dengan tanggal pelunasan yang bisa dihitung. Tingkat tepat waktu naik dari **81,59%** ke **81,79%**, rata-rata pada tagihan yang terlambat turun dari **7,51** ke **2,23 hari**, dan keterlambatan maksimum menjadi **30 hari**. Empat pembayaran tersebut tercatat masing-masing sekali.
 
+## Rekonsiliasi lima selisih tagihan
+
+Dua tagihan disesuaikan berdasarkan rumus dan catatan Excel. Simpan nilai awal di `nominal_harga_asli` dan pakai nilai bersih di `nominal_tagihan`. Untuk dua baris ini, `status_alokasi_sewa` masih `asumsi` karena riwayat kas refund atau asal saldo lebih belum lengkap.
+
+| Kamar dan baris sumber | Selisih sebelum | Cek Excel dan keputusan |
+| --- | ---: | --- |
+| A15 · `Jan'23` baris 38 | Rp300.000 | `J38` mencatat pengembalian 25% saat penghuni berhenti. `G38` menghitung Rp1.200.000 dikurangi Rp300.000. Pakai tagihan bersih Rp900.000. Tanggal kas refund masih perlu bukti tersendiri. |
+| A4 · `Feb '24` baris 27 | Rp200.000 | `J27` mencatat permintaan kompensasi peralihan ke AC. `H27` pada Maret mencatat refund deposit Rp200.000 saat penghuni berganti. Nominal kompensasi yang disepakati masih perlu bukti. |
+| A3 · `Sept '24` baris 26 | Rp200.000 | `Aug '24 J26` menyebut saldo lebih Rp200.000 untuk September. `Sept '24 J26` mencatat saldo yang sama dan rencana bayar Rp1.000.000. Nilai di `G26` sesuai. Pakai tagihan bersih Rp1.000.000 setelah saldo diperhitungkan. Asal saldo lebih masih terbuka. |
+| D5 · `Dec '24` baris 82 | Rp100.000 | Komentar `G82` mencatat tunai Rp1.300.000. `J82` merujuk DP Rp200.000 pada `Nov '24` baris 85 untuk rencana pindah yang batal. Belum ada catatan Rp100.000 dari DP itu dipakai untuk sewa D5. |
+| D3 · `May '25` baris 113 untuk Juni | Rp900.000 | `Jun '25 K113` merujuk lagi ke DP Mei Rp500.000 dan rumus `G113` sudah memuatnya. Rp900.000 di `I113` tercatat sebagai `KREDIT DEPOSIT` dengan komentar pengembalian. DP tetap dihitung sekali. Pembagian dua komponen Rp1.100.000 di `G113` per penghuni dan tagihan masih perlu bukti. |
+
+Total `nominal_tagihan` turun dari **Rp1.828.750.000** ke **Rp1.828.250.000**. Total alokasi sewa termasuk asumsi sebesar **Rp1.827.050.000**. Selisih rekonsiliasi turun dari **Rp1.700.000** pada lima tagihan ke **Rp1.200.000** pada tiga tagihan. Status `lunas` mengikuti konfirmasi pemilik.
+
 ## Berkas kerja internal
 
 - Jalankan `python src/data_preparation.py` dari repo dengan `openpyxl` dan `msoffcrypto-tool` tersedia. Script membaca berkas asli dan membuat ulang `payments_clean.csv` serta `cleaning_review.csv`.

@@ -142,6 +142,28 @@ class PaymentMappingTest(unittest.TestCase):
         self.assertEqual(payment["status_pencocokan_excel"], "tidak_diketahui")
         self.assertEqual(payment["status_pembayaran"], "lunas")
 
+    def test_reconciled_net_bills_keep_listed_price_and_original_debit(self):
+        for sheet, number, paid_on, debit, reason in (
+            ("SRC-001/14", 38, date(2023, 1, 8), 900_000, "tagihan_bersih_setelah_refund_berhenti"),
+            ("SRC-001/34", 26, date(2024, 9, 29), 1_000_000, "tagihan_bersih_setelah_saldo_lebih"),
+        ):
+            with self.subTest(sheet=sheet, number=number):
+                row = receipt(number, paid_on, debit, sheet=sheet, period=paid_on.isoformat()[:7])
+                row.update(price=1_200_000, dd=paid_on.day)
+
+                payments, review, _ = run_cleaning(row)
+
+                payment, = payments
+                self.assertEqual(payment["nominal_tagihan"], debit)
+                self.assertEqual(payment["nominal_harga_asli"], 1_200_000)
+                self.assertEqual(payment["nominal_debit_asli"], debit)
+                self.assertEqual(payment["nominal_alokasi_sewa"], debit)
+                self.assertEqual(payment["status_alokasi_sewa"], "asumsi")
+                self.assertEqual(payment["status_pembayaran"], "lunas")
+                reasons = {item["pemeriksaan"] for item in review}
+                self.assertIn(reason, reasons)
+                self.assertNotIn("selisih_tagihan_perlu_verifikasi", reasons)
+
     def test_corrected_payment_year_keeps_bill_assumption_and_detects_duplicates(self):
         row = receipt(34, date(2024, 12, 31), 1_200_000, sheet="SRC-001/25", period="2023-12")
         row.update(price=1_200_000, dd=27)
