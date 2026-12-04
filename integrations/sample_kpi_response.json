@@ -1,0 +1,11 @@
+{
+  "skenario": "tanpa_asumsi",
+  "periode": "",
+  "kamar": "",
+  "penerimaan_sewa": 1772500000.0,
+  "tunggakan_tercatat": 0.0,
+  "persen_tepat_waktu": 0.8173,
+  "hari_keterlambatan_rata_rata": 2.13,
+  "jumlah_tagihan_eligible": 1423,
+  "jumlah_tagihan_telat": 260
+}

@@ -8,6 +8,9 @@
 /data/intent/*
 !/data/intent/.gitkeep
 
+# Catatan kerja internal agen (bukan deliverable proyek)
+/reports/plan-file-protocol/
+
 # Rahasia dan file lokal Python/Jupyter
 .env
 .env.*

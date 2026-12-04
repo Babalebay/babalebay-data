@@ -1,2 +1,7 @@
 openpyxl==3.1.5
 msoffcrypto-tool==6.0.0
+pandas==2.3.3
+matplotlib==3.10.9
+notebook==7.6.6
+ipykernel==7.3.0
+streamlit==1.65.0
