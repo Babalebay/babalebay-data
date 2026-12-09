@@ -20,6 +20,7 @@ Baris `dikecualikan` tidak pernah masuk hitungan KPI.
 - **Kasus tepi:**
   - Baris dengan `tanggal_pembayaran` kosong (penerimaan gabungan multi-tanggal di `tanggal_pembayaran_gabungan`) tetap masuk total, tetapi tidak masuk rekap bulanan — dilaporkan terpisah sampai nominal per tanggal diketahui (sesuai README).
   - `nominal_alokasi_sewa` kosong = belum diketahui; tidak dihitung sebagai nol.
+  - **Catatan asimetri (disengaja):** filter KPI 1 hanya memakai `status_alokasi_sewa`; baris `teralokasi` dengan `status_jatuh_tempo=asumsi` tetap masuk KPI 1 pada `tanpa_asumsi` tetapi tidak masuk KPI 3–4. Dampak terukur: 31 baris, Rp35.150.000. Alasannya: uang yang diterima tetap uang diterima walaupun tanggal jatuh temponya hasil asumsi — tetapi tagihan itu tidak layak dinilai tepat waktu.
 - **Hasil terverifikasi (4 Des 2026):** tanpa asumsi **Rp1.772.500.000**; dengan asumsi **Rp1.828.450.000** — sama persis dengan angka di `TASK.md`.
 
 ## KPI 2 — Sisa Tunggakan Tercatat

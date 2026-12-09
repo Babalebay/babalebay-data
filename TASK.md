@@ -84,11 +84,11 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 
 **Gontom — Business & KPI Planning**
 
-- [ ] Siapkan notebook EDA, rancangan `src/payment_metrics.py`, dan format output KPI untuk integrasi FS.
-- [ ] Rumuskan pertanyaan bisnis yang dapat dijawab oleh data pembayaran kos.
-- [ ] Definisikan dan dokumentasikan rumus **penerimaan sewa, tunggakan, tingkat pembayaran tepat waktu, dan hari keterlambatan**; tetapkan aturan kasus pembayaran parsial, belum disetujui, data kosong, serta periode pelaporan.
-- [ ] Tentukan kebutuhan visualisasi dan **filter periode/status** untuk dashboard owner.
-- [ ] Bersama FS, sepakati struktur data/kontrak output KPI dari database ke dashboard.
+- [x] Siapkan notebook EDA, rancangan `src/payment_metrics.py`, dan format output KPI untuk integrasi FS.
+- [x] Rumuskan pertanyaan bisnis yang dapat dijawab oleh data pembayaran kos.
+- [x] Definisikan dan dokumentasikan rumus **penerimaan sewa, tunggakan, tingkat pembayaran tepat waktu, dan hari keterlambatan**; tetapkan aturan kasus pembayaran parsial, belum disetujui, data kosong, serta periode pelaporan.
+- [x] Tentukan kebutuhan visualisasi dan **filter periode/status** untuk dashboard owner.
+- [x] Bersama FS, sepakati struktur data/kontrak output KPI dari database ke dashboard.
 
 **Output Minggu 1:** Inventaris sumber data, aturan anonimisasi, data dictionary awal, daftar pertanyaan bisnis & definisi empat KPI, spesifikasi dataset intent, kesepakatan kebutuhan data dengan FS/AE. **Lokasi repo:** `reports/source_inventory.md`, `reports/data_dictionary.md`, `reports/kpi_definitions.md`, `integrations/intent_schema.md`, `integrations/dashboard_contract.md`.
 
@@ -112,10 +112,10 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Gontom — EDA & Validasi Definisi Metrik**
 
-- [ ] Review `payments_clean.csv`, hasil empat KPI, dan perlakuan baris asumsi. Konfirmasi hasil review sebelum checklist ditutup.
-- [ ] Kerjakan **EDA** pada dataset bersih: periode yang tercakup, pola pembayaran, keterlambatan, tunggakan, dan kualitas data yang membatasi interpretasi.
-- [ ] Buat perhitungan awal empat KPI dan cocokkan definisinya dengan data/aturan pembayaran yang disepakati.
-- [ ] Susun rancangan grafik dan contoh hasil filter periode/status untuk dipakai FS pada minggu 3.
+- [x] Review `payments_clean.csv`, hasil empat KPI, dan perlakuan baris asumsi. Konfirmasi hasil review sebelum checklist ditutup.
+- [x] Kerjakan **EDA** pada dataset bersih: periode yang tercakup, pola pembayaran, keterlambatan, tunggakan, dan kualitas data yang membatasi interpretasi.
+- [x] Buat perhitungan awal empat KPI dan cocokkan definisinya dengan data/aturan pembayaran yang disepakati.
+- [x] Susun rancangan grafik dan contoh hasil filter periode/status untuk dipakai FS pada minggu 3.
 
 **Output Minggu 2:** Dataset pembayaran bersih beserta cleaning log, data dummy terpisah bila digunakan, data dictionary diperbarui, dataset intent train/validation/test + panduan AE, EDA dan perhitungan KPI awal. **Lokasi repo:** `src/data_preparation.py`, `src/intent_dataset.py`, `notebooks/01_data_assessment.ipynb`, `notebooks/02_eda_payments.ipynb`, `reports/cleaning_log.md`; data privat disimpan hanya secara aman di `data/` dan dibagikan ke AE sesuai izin.
 
@@ -131,10 +131,10 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Gontom — KPI & Dashboard**
 
-- [ ] Buat prototipe interaktif di `dashboard/streamlit_app.py` sebagai sarana review KPI sebelum/selama integrasi FS.
-- [ ] Finalisasi logika/perhitungan **4 KPI**: penerimaan sewa, sisa tunggakan, persentase pembayaran tepat waktu, dan hari keterlambatan.
-- [ ] Siapkan visualisasi/tabel dan **filter periode serta status** yang relevan bagi owner.
-- [ ] Integrasikan hasil DS bersama FS ke **dashboard aplikasi web**; gunakan data dari database/sumber yang dapat diperbarui, bukan hanya angka statis.
+- [x] Buat prototipe interaktif di `dashboard/streamlit_app.py` sebagai sarana review KPI sebelum/selama integrasi FS.
+- [x] Finalisasi logika/perhitungan **4 KPI**: penerimaan sewa, sisa tunggakan, persentase pembayaran tepat waktu, dan hari keterlambatan.
+- [x] Siapkan visualisasi/tabel dan **filter periode serta status** yang relevan bagi owner.
+- [x] Integrasikan hasil DS bersama FS ke **dashboard aplikasi web**; gunakan data dari database/sumber yang dapat diperbarui, bukan hanya angka statis.
 - [ ] Uji bahwa filter dan perubahan data pembayaran menghasilkan pembaruan metrik/grafik yang sesuai; catat temuan untuk FS.
 
 **Output Minggu 3:** Empat KPI dan grafik dashboard terintegrasi, filter periode/status berjalan, contoh data/kontrak hasil DS, catatan integrasi dan isu yang perlu diperbaiki. **Lokasi repo:** `src/payment_metrics.py`, `dashboard/streamlit_app.py`, `integrations/dashboard_contract.md`, `integrations/sample_kpi_response.json`, `tests/test_payment_metrics.py`.
@@ -151,10 +151,10 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Gontom — Uji KPI & Business Insight**
 
-- [ ] Validasi **empat indikator pada 20 sampel tagihan** menggunakan hitungan manual di spreadsheet; target **100% cocok** dengan dashboard.
+- [x] Validasi **empat indikator pada 20 sampel tagihan** menggunakan hitungan manual di spreadsheet; target **100% cocok** dengan dashboard.
 - [ ] Verifikasi filter periode/status dan konsistensi data dashboard setelah perubahan/persetujuan pembayaran; catat bukti uji dan perbaikannya bersama FS.
-- [ ] Tuliskan **minimal tiga temuan dan rekomendasi bisnis** yang relevan, dapat ditelusuri ke analisis, serta menyebutkan keterbatasan data.
-- [ ] Finalisasi notebook/laporan analisis, visualisasi, definisi rumus, dan panduan interpretasi dashboard.
+- [x] Tuliskan **minimal tiga temuan dan rekomendasi bisnis** yang relevan, dapat ditelusuri ke analisis, serta menyebutkan keterbatasan data.
+- [x] Finalisasi notebook/laporan analisis, visualisasi, definisi rumus, dan panduan interpretasi dashboard.
 
 **Bersama — Finalisasi Capstone**
 

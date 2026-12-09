@@ -9,7 +9,7 @@
 !/data/intent/.gitkeep
 
 # Catatan kerja internal agen (bukan deliverable proyek)
-/reports/plan-file-protocol/
+/reports/.planning/
 
 # Rahasia dan file lokal Python/Jupyter
 .env
@@ -20,3 +20,4 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+.aider*
