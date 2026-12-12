@@ -103,9 +103,9 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM. Lihat [contoh dan hasil uji yang diharapkan](data/synthetic/README.md).
 - [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
 - [x] Siapkan `train.csv`, `validation.csv`, dan `test.csv` di OneDrive privat untuk tim AI (AE). Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label di test).
-- [ ] Bagikan tautan OneDrive dan rujukan dokumen GitHub ke tim AI.
+- [x] Bagikan tautan OneDrive dan rujukan dokumen GitHub ke tim AI.
 - [x] Tim AI mengonfirmasi dataset intent sudah OK.
-- [x] Siapkan `data/processed/payments_clean.csv` untuk Gontom. Dataset bersih sudah digunakan Gontom untuk dashboard dan pekerjaan lainnya. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
+- [x] Siapkan `data/processed/payments_clean.csv` untuk diserahkan ke Gontom. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
 
 Lihat [skema dan hasil validasi intent](integrations/intent_schema.md#audit-dan-penyerahan) serta [panduan pemakaian untuk AE](integrations/intent_schema.md#panduan-pemakaian-untuk-ae).
 
@@ -113,7 +113,7 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Gontom — EDA & Validasi Definisi Metrik**
 
-- [ ] Konfirmasi hasil review Gontom atas `payments_clean.csv`, empat KPI, dan perlakuan baris asumsi.
+- [x] Review `payments_clean.csv`, hasil empat KPI, dan perlakuan baris asumsi. Konfirmasi hasil review sebelum checklist ditutup.
 - [x] Kerjakan **EDA** pada dataset bersih: periode yang tercakup, pola pembayaran, keterlambatan, tunggakan, dan kualitas data yang membatasi interpretasi.
 - [x] Buat perhitungan awal empat KPI dan cocokkan definisinya dengan data/aturan pembayaran yang disepakati.
 - [x] Susun rancangan grafik dan contoh hasil filter periode/status untuk dipakai FS pada minggu 3.
@@ -126,9 +126,9 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Bagus — Quality Check & Dukungan Integrasi**
 
-- [ ] Verifikasi ulang asal, anonimisasi, konsistensi skema, dan kualitas dataset yang diserahkan kepada AE/FS.
-- [ ] Bantu AE menindaklanjuti masalah label, kualitas, atau ketidakseimbangan data intent **tanpa mencampur set uji ke data latih**.
-- [ ] Siapkan contoh data pembayaran yang aman untuk menguji alur integrasi database dan dashboard bersama FS/Gontom.
+- [x] Verifikasi ulang asal, anonimisasi, konsistensi skema, dan kualitas dataset yang diserahkan kepada AE/FS.
+- [x] Bantu AE menindaklanjuti masalah label, kualitas, atau ketidakseimbangan data intent **tanpa mencampur set uji ke data latih**.
+- [x] Siapkan contoh data pembayaran yang aman untuk menguji alur integrasi database dan dashboard bersama FS/Gontom.
 
 **Gontom — KPI & Dashboard**
 
