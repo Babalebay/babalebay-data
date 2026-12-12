@@ -687,7 +687,7 @@ Hasil akhir berisi 1.553 baris. `status_pencocokan_excel` berisi 1.498 `lunas`, 
 
 ## Cek empat KPI untuk Gontom
 
-`payments_clean.csv` siap diserahkan ke Gontom untuk review KPI historis. Cakupan tagihan Desember 2021–Desember 2025. Hasil proses ulang cocok dengan seluruh 1.553 baris CSV. Checklist review Gontom ada di bagian Minggu 2 dan masih menunggu konfirmasi. [TASK.md](../TASK.md)
+Gontom sudah menggunakan `payments_clean.csv` untuk dashboard dan pekerjaan lainnya. Cakupan tagihan Desember 2021–Desember 2025. Hasil proses ulang cocok dengan seluruh 1.553 baris CSV. Konfirmasi khusus atas hasil review empat KPI dan perlakuan baris asumsi masih dicatat sebagai tindak lanjut di [TASK.md](../TASK.md).
 
 | KPI | Tanpa asumsi | Dengan asumsi |
 | --- | ---: | ---: |

@@ -105,7 +105,7 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Siapkan `train.csv`, `validation.csv`, dan `test.csv` di OneDrive privat untuk tim AI (AE). Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label di test).
 - [ ] Bagikan tautan OneDrive dan rujukan dokumen GitHub ke tim AI.
 - [x] Tim AI mengonfirmasi dataset intent sudah OK.
-- [x] Siapkan `data/processed/payments_clean.csv` untuk diserahkan ke Gontom. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
+- [x] Siapkan `data/processed/payments_clean.csv` untuk Gontom. Dataset bersih sudah digunakan Gontom untuk dashboard dan pekerjaan lainnya. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
 
 Skema intent sudah ada di GitHub. Panduan pemakaian sudah siap di versi lokal dokumen yang sama dan menunggu push ke `main`. [Skema di GitHub](https://github.com/Babalebay/babalebay-data/blob/main/integrations/intent_schema.md) · [Panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae)
 
@@ -113,7 +113,7 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Gontom — EDA & Validasi Definisi Metrik**
 
-- [x] Review `payments_clean.csv`, hasil empat KPI, dan perlakuan baris asumsi. Konfirmasi hasil review sebelum checklist ditutup.
+- [ ] Konfirmasi hasil review Gontom atas `payments_clean.csv`, empat KPI, dan perlakuan baris asumsi.
 - [x] Kerjakan **EDA** pada dataset bersih: periode yang tercakup, pola pembayaran, keterlambatan, tunggakan, dan kualitas data yang membatasi interpretasi.
 - [x] Buat perhitungan awal empat KPI dan cocokkan definisinya dengan data/aturan pembayaran yang disepakati.
 - [x] Susun rancangan grafik dan contoh hasil filter periode/status untuk dipakai FS pada minggu 3.
