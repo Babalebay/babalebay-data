@@ -25,7 +25,8 @@ CSV_PATH = REPO / "data" / "processed" / "payments_clean.csv"
 st.set_page_config(page_title="KPI Pembayaran Babalebay", layout="wide")
 st.title("Dashboard KPI pembayaran — Kos Babalebay")
 st.caption(
-    "Prototipe DS. Definisi metrik: `reports/kpi_definitions.md`; "
+    "Data historis privat DS. Jangan tampilkan rincian kamar dalam demo eksternal. "
+    "Definisi metrik di `reports/kpi_definitions.md` dan "
     "kontrak FS: `integrations/dashboard_contract.md`."
 )
 

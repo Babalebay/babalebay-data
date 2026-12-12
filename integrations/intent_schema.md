@@ -52,7 +52,7 @@ INT-0010,Bisa bantu saya ubah jadwal piket dapur untuk penghuni?,out_of_scope,GR
 
 ## Dataset Minggu 2
 
-300 pertanyaan memakai skenario fiktif dari pekerjaan pemilik dan pengelola kos, seperti mengecek setoran penghuni, menagih sisa, dan menyiapkan rekap penerimaan. Setiap kelompok skenario ditetapkan ke satu split sebelum variasi kalimat ditulis. Kelompok uji disimpan untuk evaluasi.
+Dataset sintetis ini berisi 300 pertanyaan dengan skenario fiktif dari pekerjaan pemilik dan pengelola kos, seperti mengecek setoran penghuni, menagih sisa, dan menyiapkan rekap penerimaan. Setiap kelompok skenario ditetapkan ke satu split sebelum variasi kalimat ditulis. Untuk tiap skenario, tentukan satu kebutuhan informasi sesuai batas label, lalu variasikan pilihan kata dan susunan kalimat tanpa mengubah maksud atau kelompok. Gunakan konteks fiktif tanpa menyalin percakapan atau transaksi penghuni. Jumlah tiap kelas sengaja disamakan untuk evaluasi per label. Distribusi ini tidak menggambarkan frekuensi pertanyaan pengguna di lapangan.
 
 | Intent | Train | Validation | Test | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -70,6 +70,10 @@ INT-0010,Bisa bantu saya ubah jadwal piket dapur untuk penghuni?,out_of_scope,GR
 3. Saat review, cek apakah kalimat terdengar seperti pertanyaan pemilik atau pengelola kos dan labelnya sesuai. Kirim `id` baris serta usulan perbaikan jika ada. Jika satu pertanyaan direvisi, cek juga parafrasanya dalam `group_id` yang sama dan pertahankan split kelompoknya.
 4. Dengan ketiga CSV di `data/intent/`, jalankan `python src/intent_dataset.py` dari repo untuk cek format, distribusi, duplikat, dan kemiripan lintas split.
 
-Validasi lokal lulus pada 1 Desember 2026 untuk 300 pertanyaan dalam 105 kelompok. Set uji berisi 100 pertanyaan, 20 per label.
+## Audit dan penyerahan
 
-Tim AI mengonfirmasi dataset intent sudah OK. Penyerahan ketiga CSV lewat kanal privat masih menunggu konfirmasi. Format CSV dan nama label sudah disetujui pada Minggu 1.
+Validasi ulang pada 12 Desember 2026 sesuai dengan hasil 1 Desember. Ketiga CSV berisi 105 kelompok unik, terdiri dari 30 kelompok train, 25 validation, dan 50 test. Jumlah per kelas cocok dengan tabel. Validator tidak menemukan ID atau teks normalisasi ganda, kelompok lintas split, maupun templat atau pasangan lintas split yang melewati ambang kemiripan.
+
+[Validator](../src/intent_dataset.py) menyamakan nama bulan dan angka saat membandingkan templat. Ambang tinjauan adalah kemiripan karakter minimal 0,87 atau rasio irisan terhadap gabungan kata minimal 0,80. Pemeriksaan ini masih bisa melewatkan parafrasa yang berbeda kosakata. Tinjau makna dan label bersama AE saat menambah pertanyaan, lalu bandingkan kembali distribusi dengan tabel karena jumlah persis per kelas hanya diwajibkan oleh skrip untuk test.
+
+Menurut [catatan Minggu 2](../TASK.md), tautan OneDrive privat untuk tiga CSV dan rujukan dokumentasi sudah dibagikan. Tim AI mengonfirmasi dataset sesuai. Simpan berkas lengkap dan tautan akses di kanal privat.

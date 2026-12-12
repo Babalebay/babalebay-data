@@ -27,4 +27,10 @@ Lembar 12 di `SRC-002` (Juni 2026) dipakai sebagai contoh untuk memperjelas peme
 
 ## Izin pemilik
 
-Kedua berkas boleh dipakai untuk proyek ini dengan dua syarat. Sembunyikan informasi modal dan tulis nama penghuni sebagai inisial. Saya menerima konfirmasi pemilik lewat WhatsApp pada 13 November 2026 (`IZIN-001`). Izin berbagi data ke AE/FS belum dirinci. Simpan berkas asli dan bukti izin di tempat privat.
+Kedua berkas boleh dipakai untuk proyek ini dengan dua syarat. Sembunyikan informasi modal dan tulis nama penghuni sebagai inisial. Saya menerima konfirmasi pemilik lewat WhatsApp pada 13 November 2026 (`IZIN-001`). Simpan berkas asli, kata sandi, bukti email dan percakapan izin di tempat privat di luar Git.
+
+## Batas akses dan hasil audit
+
+Pada 12 Desember 2026, Bagus menegaskan batas penggunaan untuk proyek. Rincian tanpa nama boleh disimpan di repositori privat khusus DS. Untuk demo dan penerima di luar DS, termasuk AE dan FS, gunakan hanya agregat yang aman atau data sintetis. Konfirmasi pelunasan dari pemilik pada 2 Desember menyangkut status tagihan dan tidak memperluas izin berbagi.
+
+Kedua awalan SHA-256 berkas lokal cocok dengan tabel di atas. Pengolahan ulang dari kedua Excel menghasilkan CSV identik dengan salinan lokal. Periksa [rekonsiliasi akhir](cleaning_log.md#rekonsiliasi-audit-12-desember-2026) dan [batas materi demo](anonymization_rules.md#hasil-audit-12-desember-2026) sebelum penyerahan.

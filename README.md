@@ -36,6 +36,10 @@ Jalankan tes dari folder utama repo setelah mengaktifkan `.venv`. Tes memakai co
 python -m unittest discover -s tests -p 'test_data_preparation.py'
 ```
 
+## Audit dan demo
+
+Repo privat ini khusus DS. [Hasil audit 12 Desember](reports/anonymization_rules.md#hasil-audit-12-desember-2026) menjelaskan materi yang boleh ditampilkan. Untuk demo FS, gunakan [contoh sintetis](integrations/dashboard_contract.md) dan jalankan `python scripts/fs_kpi_parity.py --self-test`. Prototipe Streamlit membaca data historis privat.
+
 ## Penyimpanan Data
 
 - Simpan pembukuan asli dan bukti transfer di `data/raw/`, hasil inspeksi di `data/interim/`, hasil pembersihan di `data/processed/`, serta dataset pertanyaan berlabel di `data/intent/`. Git mengabaikan isi keempat folder ini selain penanda `.gitkeep`.

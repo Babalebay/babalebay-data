@@ -687,6 +687,8 @@ Hasil akhir berisi 1.553 baris. `status_pencocokan_excel` berisi 1.498 `lunas`, 
 
 ## Cek empat KPI untuk Gontom
 
+Catatan penyerahan berikut merekam tahap sebelum audit. Lihat [status akhir dan cakupan KPI](#rekonsiliasi-audit-12-desember-2026).
+
 Gontom sudah menggunakan `payments_clean.csv` untuk dashboard dan pekerjaan lainnya. Cakupan tagihan Desember 2021–Desember 2025. Hasil proses ulang cocok dengan seluruh 1.553 baris CSV. Konfirmasi khusus atas hasil review empat KPI dan perlakuan baris asumsi masih dicatat sebagai tindak lanjut di [TASK.md](../TASK.md).
 
 | KPI | Tanpa asumsi | Dengan asumsi |
@@ -699,6 +701,18 @@ Gontom sudah menggunakan `payments_clean.csv` untuk dashboard dan pekerjaan lain
 - Untuk skenario tanpa asumsi, pakai `status_alokasi_sewa = teralokasi`. Sertakan `asumsi` untuk skenario estimasi. Jumlahkan `nominal_alokasi_sewa` untuk penerimaan. Untuk tunggakan, bandingkan total alokasi dengan `nominal_tagihan` sekali per `id_tagihan`. Angka Rp0 hanya mencakup tagihan yang tercatat. Rekap seluruh kos perlu daftar tagihan tanpa pembayaran.
 - Untuk KPI waktu, pakai `tanggal_pembayaran` terakhir per tagihan yang sudah lunas dan bandingkan dengan `tanggal_jatuh_tempo`. Skenario tanpa asumsi memakai `status_jatuh_tempo = excel`. Lewati tagihan dengan tanggal pelunasan gabungan saat menghitung KPI waktu. Rata-rata keterlambatan dihitung pada tagihan yang lewat jatuh tempo.
 - Untuk mencegah hitung ganda DP dan refund, pakai `nominal_alokasi_sewa` untuk rekap dan `nominal_debit_asli` untuk cek sumber. Pada skenario asumsi, DP Mei D3 Rp500.000 dan pengurangan refund Juni Rp900.000 masing-masing diperhitungkan sekali. Pada D5, hanya Rp100.000 dari DP D8 Rp200.000 masuk sewa. Pengecekan sumber berdasarkan kamar, tanggal, rincian, dan debit tidak menemukan duplikasi di baris yang dipakai.
+
+## Rekonsiliasi audit 12 Desember 2026
+
+Angka pada tahap sebelumnya merekam proses peninjauan. Acuan akhir adalah CSV dengan 1.498 alokasi terverifikasi, 50 alokasi asumsi, dan 5 pengecualian. Tambahan penerimaan dari asumsi sebesar Rp55.950.000. [Checklist Minggu 2](../TASK.md) kini menandai review Gontom selesai.
+
+| Tahap | Tanpa asumsi | Dengan asumsi |
+| --- | ---: | ---: |
+| ID tagihan unik setelah seleksi alokasi | 1.491 | 1.538 |
+| Tagihan setelah seleksi jatuh tempo di `bill_table` | 1.460 | 1.538 |
+| Tagihan dengan tanggal untuk KPI waktu | 1.423 | 1.499 |
+
+Tabel KPI di atas memakai seluruh ID pada baris pertama untuk mencocokkan sewa dan tagihan. Setiap ID memiliki total alokasi yang sama dengan nominal tagihannya. [Modul KPI](../src/payment_metrics.py) juga menyaring jatuh tempo sebelum menghitung tunggakan sehingga 31 tagihan dengan tanggal asumsi keluar pada skenario utama. Hasil tunggakan tetap Rp0 pada kedua cakupan. Untuk KPI waktu, 37 dan 39 tagihan lagi keluar karena tanggal pembayaran tunggal tidak tersedia.
 
 ## Berkas kerja internal
 

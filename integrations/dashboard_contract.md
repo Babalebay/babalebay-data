@@ -12,7 +12,9 @@ Output yang dihasilkan `src/payment_metrics.py` siap dipakai Back-End FS. Satu o
 
 ## Response
 
-Lihat `sample_kpi_response.json`. Field:
+[Contoh respons sintetis](sample_kpi_response.json) memakai tiga [tagihan fiktif](../data/synthetic/README.md) Juli 2025. Ketiganya lunas dengan total Rp2.100.000. Dua tepat waktu dan satu terlambat empat hari. Jalankan `python scripts/fs_kpi_parity.py --self-test` tanpa CSV privat atau server FS. Uji ini memeriksa contoh kontrak saja. Saat demo, beri label **sintetis** pada tampilan dan sertakan keterangan ini saat membagikan JSON.
+
+Kolom respons
 
 | Field | Tipe | Arti |
 | --- | --- | --- |
@@ -21,8 +23,8 @@ Lihat `sample_kpi_response.json`. Field:
 | `tunggakan_tercatat` | number | Rp, KPI 2 (hanya tagihan tercatat) |
 | `persen_tepat_waktu` | number 0–1 | KPI 3 |
 | `hari_keterlambatan_rata_rata` | number | KPI 4, hari, hanya tagihan telat |
-| `jumlah_tagihan_eligible` | int | penyebut KPI 3–4 |
-| `jumlah_tagihan_telat` | int | pembilang telat |
+| `jumlah_tagihan_eligible` | int | penyebut KPI 3 |
+| `jumlah_tagihan_telat` | int | penyebut rata-rata KPI 4 |
 
 ## Aturan
 

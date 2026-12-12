@@ -33,6 +33,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import pandas as pd
+
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
@@ -104,14 +106,19 @@ def compare(local, remote):
 def self_test():
     """Verifikasi logika pembanding terhadap sample_kpi_response.json."""
     sample = json.loads((REPO / "integrations" / "sample_kpi_response.json").read_text())
-    df = load_payments(CSV_PATH)
-    local = compute_kpis(df, "tanpa_asumsi")
-    # samakan tipe seperti API (float vs int)
-    local = {**local, "jumlah_tagihan_eligible": int(local["jumlah_tagihan_eligible"]),
-             "jumlah_tagihan_telat": int(local["jumlah_tagihan_telat"])}
+    # Tiga tagihan sintetis Juli lunas dalam satu pembayaran per tagihan.
+    df = pd.read_csv(REPO / "data/synthetic/pembayaran_sintetis.csv",
+                     parse_dates=["tanggal_pembayaran", "tanggal_jatuh_tempo"])
+    df = df.loc[df["periode_tagihan"] == "2025-07"].copy()
+    df["alokasi"] = df["nominal_pembayaran"]
+    df["status_alokasi_sewa"] = "teralokasi"
+    df["status_jatuh_tempo"] = "excel"
+    local = compute_kpis(df, "tanpa_asumsi", "2025-07")
+    if any(local[key] != sample[key] for key in ("skenario", "periode", "kamar")):
+        raise ValueError("Filter contoh sintetis tidak sesuai.")
     rows = compare(local, sample)
     bad = [r for r in rows if not r[3]]
-    print("SELF-TEST vs sample_kpi_response.json")
+    print("SELF-TEST sintetis vs sample_kpi_response.json")
     for f, lv, rv, ok in rows:
         print(f"  {'OK ' if ok else 'BEDA'} {f}: lokal={lv} contoh={rv}")
     return 1 if bad else 0

@@ -107,7 +107,7 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Tim AI mengonfirmasi dataset intent sudah OK.
 - [x] Siapkan `data/processed/payments_clean.csv` untuk Gontom. Dataset bersih sudah digunakan Gontom untuk dashboard dan pekerjaan lainnya. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
 
-Skema intent sudah ada di GitHub. Panduan pemakaian sudah siap di versi lokal dokumen yang sama dan menunggu push ke `main`. [Skema di GitHub](https://github.com/Babalebay/babalebay-data/blob/main/integrations/intent_schema.md) · [Panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae)
+Lihat [skema dan hasil validasi intent](integrations/intent_schema.md#audit-dan-penyerahan) serta [panduan pemakaian untuk AE](integrations/intent_schema.md#panduan-pemakaian-untuk-ae).
 
 Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan asumsi. Dalam urutan yang sama, tingkat tepat waktu 81,73% dan 81,85%, dengan rata-rata keterlambatan 2,13 dan 2,23 hari pada tagihan yang telat. Tunggakan tagihan tercatat Rp0 pada kedua skenario. Pembukuan mencakup tagihan Desember 2021–Desember 2025. Rekap tunggakan seluruh kos perlu daftar tagihan tanpa pembayaran. Lihat [batas data](reports/data_dictionary.md#pencocokan-dan-keterbatasan-sumber).
 
@@ -146,9 +146,11 @@ Penerimaan sewa mencapai Rp1.772.500.000 tanpa asumsi dan Rp1.828.450.000 dengan
 
 **Bagus — Audit Data & Dokumentasi**
 
-- [ ] Finalisasi data dictionary, catatan sumber/izin, aturan anonimisasi, dan log pengolahan data.
-- [ ] Finalisasi dokumentasi dataset intent: lima label, distribusi kelas, cara pembuatan data sintetis (jika ada), skema, split train/validation/test, dan cara pemakaian oleh AE.
-- [ ] Periksa bahwa repositori, laporan, dan bahan demo **tidak mempublikasikan identitas penghuni atau informasi bisnis sensitif** tanpa izin.
+- [x] Finalisasi data dictionary, catatan sumber/izin, aturan anonimisasi, dan log pengolahan data.
+- [x] Finalisasi dokumentasi dataset intent: lima label, distribusi kelas, cara pembuatan data sintetis (jika ada), skema, split train/validation/test, dan cara pemakaian oleh AE.
+- [x] Periksa bahwa repositori, laporan, dan bahan demo **tidak mempublikasikan identitas penghuni atau informasi bisnis sensitif** tanpa izin.
+
+Bukti audit 12 Desember 2026 ada di [inventaris dan izin](reports/source_inventory.md#batas-akses-dan-hasil-audit), [kamus CSV](reports/data_dictionary.md#cara-membaca-csv-final), [rekonsiliasi](reports/cleaning_log.md#rekonsiliasi-audit-12-desember-2026), [validasi intent](integrations/intent_schema.md#audit-dan-penyerahan), serta [pemeriksaan privasi materi repo](reports/anonymization_rules.md#hasil-audit-12-desember-2026).
 
 **Gontom — Uji KPI & Business Insight**
 
