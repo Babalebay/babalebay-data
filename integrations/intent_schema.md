@@ -72,4 +72,4 @@ INT-0010,Bisa bantu saya ubah jadwal piket dapur untuk penghuni?,out_of_scope,GR
 
 Validasi lokal lulus pada 1 Desember 2026 untuk 300 pertanyaan dalam 105 kelompok. Set uji berisi 100 pertanyaan, 20 per label.
 
-Penyerahan ketiga CSV lewat kanal privat dan review isi serta distribusi oleh AE masih menunggu konfirmasi. Format CSV dan nama label sudah disetujui pada Minggu 1.
+Tim AI mengonfirmasi dataset intent sudah OK. Penyerahan ketiga CSV lewat kanal privat masih menunggu konfirmasi. Format CSV dan nama label sudah disetujui pada Minggu 1.

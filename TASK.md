@@ -103,7 +103,8 @@ AE sudah menyetujui format CSV dan nama lima label. Contoh sudah disesuaikan den
 - [x] Buat data contoh **dummy/sintetis** bila perlu untuk pengujian, dengan label dan penyimpanan **terpisah** dari data operasional UMKM. Lihat [contoh dan hasil uji yang diharapkan](data/synthetic/README.md).
 - [x] Susun, bersihkan, dan labeli dataset pertanyaan **lima intent** bersama AE; pisahkan data **train/validation/test** tanpa kebocoran atau duplikasi varian kalimat lintas split. Lihat [ringkasan dataset](integrations/intent_schema.md#dataset-minggu-2).
 - [x] Siapkan `train.csv`, `validation.csv`, dan `test.csv` di OneDrive privat untuk tim AI (AE). Validasi lokal lulus untuk 150 train, 50 validation, dan 100 test (20 per label di test).
-- [ ] Bagikan tautan OneDrive dan rujukan dokumen GitHub ke tim AI. Tunggu konfirmasi review atas isi pertanyaan, label, dan distribusi di tiap split.
+- [ ] Bagikan tautan OneDrive dan rujukan dokumen GitHub ke tim AI.
+- [x] Tim AI mengonfirmasi dataset intent sudah OK.
 - [x] Siapkan `data/processed/payments_clean.csv` untuk diserahkan ke Gontom. Cek ulang 1.553 baris, empat KPI historis, serta penghitungan DP dan refund. Lihat [hasil cek empat KPI](reports/cleaning_log.md#cek-empat-kpi-untuk-gontom).
 
 Skema intent sudah ada di GitHub. Panduan pemakaian sudah siap di versi lokal dokumen yang sama dan menunggu push ke `main`. [Skema di GitHub](https://github.com/Babalebay/babalebay-data/blob/main/integrations/intent_schema.md) · [Panduan pemakaian](integrations/intent_schema.md#panduan-pemakaian-untuk-ae)
