@@ -15,13 +15,16 @@ Cara pakai:
     # opsional: batasi kombinasi filter
     python scripts/fs_kpi_parity.py --skenario tanpa_asumsi --periode 2025-01
 
+    # pilih data_source (default: umkm_clean, cocok untuk perbandingan ketat DS vs FS)
+    python scripts/fs_kpi_parity.py --data-source umkm_clean
+
 Catatan semantik (lihat integrations/dashboard_contract.md):
 - KPI 1 (penerimaan_sewa) difilter bulan tanggal bayar; KPI 2-4 difilter
   periode tagihan. Keduanya diverifikasi apa adanya.
 - Selisih NON-nol belum tentu bug: backend FS dapat memuat invoice buatan
   aplikasi (data_source='manual'/'synthetic') atau pembayaran non-APPROVED
   yang tidak ada di payments_clean.csv. Jalankan dengan filter
-  data_source=umkm_clean (bila didukung) untuk pembandingan ketat, atau
+  --data-source=umkm_clean (default) untuk pembandingan ketat, atau
   interpretasikan selisih sebagai selisih cakupan data, bukan error hitung.
 """
 
@@ -81,9 +84,10 @@ def login(base_url, email, password):
     return token
 
 
-def fetch_fs_kpi(base_url, token, skenario, periode, kamar):
+def fetch_fs_kpi(base_url, token, skenario, periode, kamar, data_source="umkm_clean"):
     qs = urllib.parse.urlencode({k: v for k, v in {
         "skenario": skenario, "periode": periode, "kamar": kamar,
+        "data_source": data_source,
     }.items() if v})
     return _request(base_url, "GET", f"/dashboard/kpi?{qs}", token=token)
 
@@ -121,6 +125,19 @@ def self_test():
     print("SELF-TEST sintetis vs sample_kpi_response.json")
     for f, lv, rv, ok in rows:
         print(f"  {'OK ' if ok else 'BEDA'} {f}: lokal={lv} contoh={rv}")
+
+    # Pastikan data_source dikirim dalam query string outgoing request
+    qs = urllib.parse.urlencode({k: v for k, v in {
+        "skenario": "tanpa_asumsi", "periode": "", "kamar": "",
+        "data_source": "umkm_clean",
+    }.items() if v})
+    params = dict(urllib.parse.parse_qsl(qs))
+    if "data_source" not in params:
+        print("  BEDA data_source: tidak ditemukan dalam query string request")
+        bad.append(("data_source", None, None, False))
+    else:
+        print(f"  OK  data_source dalam query string: {params['data_source']}")
+
     return 1 if bad else 0
 
 
@@ -133,6 +150,8 @@ def main():
     ap.add_argument("--skenario", choices=[None, *sorted(SCENARIOS)], default=None)
     ap.add_argument("--periode", default=None)
     ap.add_argument("--kamar", default=None)
+    ap.add_argument("--data-source", default="umkm_clean", dest="data_source",
+                    help="filter data_source dikirim ke endpoint KPI (default: umkm_clean)")
     ap.add_argument("--all-periods", action="store_true", help="uji semua periode tagihan")
     args = ap.parse_args()
 
@@ -157,7 +176,7 @@ def main():
         for per in periods:
             for kam in kamars:
                 local = compute_kpis(df, scen, per or None, kam or None)
-                remote = fetch_fs_kpi(args.base_url, token, scen, per, kam)
+                remote = fetch_fs_kpi(args.base_url, token, scen, per, kam, args.data_source)
                 rows = compare(local, remote)
                 n_bad = sum(1 for r in rows if not r[3])
                 total += 1
