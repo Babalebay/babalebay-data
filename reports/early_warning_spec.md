@@ -18,7 +18,7 @@ Prototype di notebook 04 membandingkan heuristik vs LogisticRegression vs HistGr
 | LogisticRegression | 45,9% | 38,4% | selisih +2,3pp rerata |
 | HistGradientBoosting | 29,5% | 24,7% | overfit rezim 2025 |
 
-**Uji signifikansi (paired bootstrap, 2000×):** selisih precision logreg − baseline = +2,3pp dengan **CI95 [−5,1pp, +10,5pp]** → secara statistik tidak bisa dibedakan dari noise. Kesimpulan: *tidak ada bukti ML mengalahkan heuristik* — ship rule-based, model opsional.
+**Uji signifikansi (paired bootstrap, 2000×):** selisih precision logreg − baseline = +2,3pp dengan **CI95 [−5,1pp, +10,5pp]** → secara statistik tidak bisa dibedakan dari noise. Kesimpulan: *tidak ada bukti ML mengalahkan heuristik*. Framing-nya: rule-based ini adalah **champion** (petahana yang sudah lolos uji); model ML hanya boleh masuk sebagai **challenger** di shadow mode jika suatu saat diuji ulang dan terbukti mengalahkan champion — bukan pengganti yang diasumsikan lebih baik.
 
 Fitur paling prediktif (permutation importance): `avg_lag_3m` dan `lag_prev` — **momentum keterlambatan**, konsisten dengan analisis streak di notebook 02.
 
@@ -41,6 +41,7 @@ dengan:
 - Hanya tagihan dengan `data_source` apa pun boleh dipakai **kecuali** baris `is_merged_payment_date = 1` untuk keputusan berbasis tanggal (lihat divergensi (i) di `integrations/dashboard_contract.md`).
 - Tagihan `status_tagihan != 'LUNAS'` (BELUM_BAYAR/SEBAGIAN) **tidak masuk penyebut** on-time rate — samakan dengan definisi DS (`payment_metrics.py`: hanya tagihan settled). Ini sengaja mengikuti KPI 3–4 DS; keputusan akhir menunggu sinkronisasi FS (divergensi (iii)).
 - Ambang `0,55` dan `streak >= 3` adalah judgment call — sensitivitas di nb02 menunjukkan D8/D14 stabil di semua kombinasi ambang, tetapi ambang final sebaiknya dikonfirmasi pemilik.
+- **Cold-start (kamar tanpa histori):** kamar/hunian baru dengan <6 `periode_bulan` selesai tidak punya `on_time_rate_6m` yang terdefinisi → **perlakukan sebagai netral (tidak flag)** kecuali `streak_telat_aktif >= 3` sudah terpenuhi dari data yang ada; untuk hunian benar-benar baru (0 tagihan selesai), tidak ada sinyal — serahkan ke kebijakan manual pengurus, jangan di-flag otomatis.
 
 ## 4. Desain integrasi (sisi web)
 

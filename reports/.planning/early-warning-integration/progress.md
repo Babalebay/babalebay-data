@@ -1,4 +1,4 @@
-# Progress: Integrasi Early Warning (ML System)
+# Progress: Integrasi Early Warning (rule-based scorer)
 
 ## 2026-12-17
 

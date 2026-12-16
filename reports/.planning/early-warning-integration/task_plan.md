@@ -1,4 +1,4 @@
-# Task Plan: Integrasi Early Warning (ML System) ke babalebay-web
+# Task Plan: Integrasi Early Warning (rule-based scorer) ke babalebay-web
 
 ## Goal
 
@@ -41,7 +41,8 @@ Phase 2 — Menunggu keputusan FS
 
 ## Decisions
 
-- **Rule-based, bukan ML**: bootstrap CI95 [−5,1pp,+10,5pp] memuat 0 → tidak ada bukti logreg mengalahkan heuristik. ML opsional nanti.
+- **Rule-based champion, bukan ML**: bootstrap CI95 [−5,1pp,+10,5pp] memuat 0 → tidak ada bukti logreg mengalahkan heuristik. Model ML hanya boleh jadi challenger di shadow mode, dan itu pun harus menang dulu di uji yang sama.
+- **Cold-start = netral**: kamar tanpa ≥6 periode selesai tidak di-flag otomatis; keputusan manual oleh pengurus (lihat spec §3).
 - **`data_source=umkm_clean` default di parity**: parity hanya apples-to-apples pada data impor DS.
 - **Settled-only untuk fitur early-warning**: ikuti definisi DS; divergensi (iii) menunggu keputusan FS.
 - **3D room-map tidak direplikasi**: data DS tidak punya koordinat denang; visualisasi final = plotly waffle+heatmap di nb02.

@@ -1,4 +1,4 @@
-# Findings: Integrasi Early Warning (ML System)
+# Findings: Integrasi Early Warning (rule-based scorer)
 
 ## Bukti kunci (semua terverifikasi)
 
@@ -28,6 +28,11 @@
 3. KPI3-4 web hitung BELUM_BAYAR/SEBAGIAN sebagai eligible + overdue vs hari ini; DS settled-only. Identik untuk umkm_clean (semua LUNAS).
 4. `import-ds.js`: verifikasi `SUM(total_terbayar)`; DELETE re-import hanya payments+invoices; mapping `status_jatuh_tempo` non-asumsi → 'excel'.
 5. Format kamar `A1` (DS) ↔ `A-01` (web); `kamar` di respons KPI echo input mentah.
+
+### Gap yang ditemukan saat reframe (2026-12-17)
+
+- **Cold-start**: kamar/hunian baru (<6 periode selesai) tidak punya `on_time_rate_6m` → di spec diputuskan netral (tidak flag), keputusan manual oleh pengurus. Ini gap nyata di spec v1 awal.
+- Framing terminologi: artefak = **rule-based scorer (champion)**, bukan "ML system"; model ML hanya challenger di shadow mode. Nama plan dir: `.planning/early-warning-integration/`.
 
 ## Environment & reproduksi
 
