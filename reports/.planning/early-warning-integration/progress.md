@@ -10,3 +10,5 @@
 - `reports/fs_sync_agenda_draft.md` dibuat (5 divergensi, bahasa Indonesia, siap diteruskan).
 - `reports/figures_draft/` dihapus setelah prototipe plotly diadopsi ke nb02; preview server dimatikan.
 - Status: **Phase 1 complete; Phase 2 menunggu tim FS** (agenda sinkronisasi + baseline parity live).
+- Konfirmasi dengan PM: model ML hanya untuk checklist/demonstrasi side-quest, bukan kandidat deploy → selaras dengan framing champion–challenger.
+- nb04: fitur `blok_*` (one-hot A/C/D, drop_first) ditambahkan sesuai daftar fitur PM; re-eksekusi 0 error, metrik berubah tipis (logreg AUC 0,742/AP 0,404; HGB 0,685/0,266; bootstrap CI95 [−5,0;+10,0]) — verdict tidak berubah; `blok_*` importance ≈ 0. Findings/spec/task_plan disinkronkan.

@@ -7,13 +7,14 @@
 | Model | AUC | AP | Precision@k | Recall@k |
 |---|---|---|---|---|
 | Baseline ot_rate_6m<0,55 | — | — | 44,3% | 37,0% |
-| LogisticRegression | 0,735 | 0,419 | 45,9% | 38,4% |
-| HistGradientBoosting | 0,692 | 0,314 | 29,5% | 24,7% |
+| LogisticRegression | 0,742 | 0,404 | 45,9% | 38,4% |
+| HistGradientBoosting | 0,685 | 0,266 | 27,9% | 23,3% |
 
-- Paired bootstrap (2000×): diff precision = +2,3pp, **CI95 [−5,1; +10,5]**, P(diff≤0)=0,372 → tidak signifikan.
+- Fitur model kini sesuai daftar PM: riwayat telat (`lag_prev`, `streak_prev`, `max_streak_12m`), rasio telat (`ot_rate_3m/6m/12m`), blok (`blok_C`, `blok_D` one-hot, A referensi), nominal (`nominal_tagihan`), jatuh tempo (`bulan`/`hari_jatuh_tempo`). `blok_*` permutation importance ≈ 0 — blok bukan driver setelah histori telat dihitung.
+- Paired bootstrap (2000×): diff precision = +2,3pp, **CI95 [−5,0; +10,0]**, P(diff≤0)=0,363 → tidak signifikan.
 - Sensitivitas threshold baseline: thr 0,45–0,50 → precision 55,8%; thr ≥0,55 → 44,3%. **Pemilihan ambang lebih berpengaruh daripada model.**
 - Feature importance: `avg_lag_3m`, `lag_prev` (momentum telat).
-- Kalibrasi logreg: desil atas prediksi 60,9% vs aktual 51,9% — overconfident moderat; HGB lebih parah (60,9%→34,6% versi awal).
+- Kalibrasi logreg: desil atas prediksi 61,1% vs aktual 51,9% — overconfident moderat; HGB lebih buruk dari baseline di test 2025 (AP 0,266).
 
 ### Stabilitas temuan lintas notebook (PCS)
 

@@ -41,7 +41,7 @@ Phase 2 — Menunggu keputusan FS
 
 ## Decisions
 
-- **Rule-based champion, bukan ML**: bootstrap CI95 [−5,1pp,+10,5pp] memuat 0 → tidak ada bukti logreg mengalahkan heuristik. Model ML hanya boleh jadi challenger di shadow mode, dan itu pun harus menang dulu di uji yang sama.
+- **Rule-based champion, bukan ML**: bootstrap CI95 [−5,0pp,+10,0pp] memuat 0 → tidak ada bukti logreg mengalahkan heuristik. Model ML hanya boleh jadi challenger di shadow mode, dan itu pun harus menang dulu di uji yang sama.
 - **Cold-start = netral**: kamar tanpa ≥6 periode selesai tidak di-flag otomatis; keputusan manual oleh pengurus (lihat spec §3).
 - **`data_source=umkm_clean` default di parity**: parity hanya apples-to-apples pada data impor DS.
 - **Settled-only untuk fitur early-warning**: ikuti definisi DS; divergensi (iii) menunggu keputusan FS.

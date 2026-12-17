@@ -16,9 +16,9 @@ Prototype di notebook 04 membandingkan heuristik vs LogisticRegression vs HistGr
 |---|---|---|---|
 | Baseline `ot_rate_6m < 0,55` | 44,3% | 37,0% | aturan 1 baris, transparan |
 | LogisticRegression | 45,9% | 38,4% | selisih +2,3pp rerata |
-| HistGradientBoosting | 29,5% | 24,7% | overfit rezim 2025 |
+| HistGradientBoosting | 27,9% | 23,3% | overfit rezim 2025 |
 
-**Uji signifikansi (paired bootstrap, 2000×):** selisih precision logreg − baseline = +2,3pp dengan **CI95 [−5,1pp, +10,5pp]** → secara statistik tidak bisa dibedakan dari noise. Kesimpulan: *tidak ada bukti ML mengalahkan heuristik*. Framing-nya: rule-based ini adalah **champion** (petahana yang sudah lolos uji); model ML hanya boleh masuk sebagai **challenger** di shadow mode jika suatu saat diuji ulang dan terbukti mengalahkan champion — bukan pengganti yang diasumsikan lebih baik.
+**Uji signifikansi (paired bootstrap, 2000×):** selisih precision logreg − baseline = +2,3pp dengan **CI95 [−5,0pp, +10,0pp]** → secara statistik tidak bisa dibedakan dari noise. Kesimpulan: *tidak ada bukti ML mengalahkan heuristik*. Framing-nya: rule-based ini adalah **champion** (petahana yang sudah lolos uji); model ML hanya boleh masuk sebagai **challenger** di shadow mode jika suatu saat diuji ulang dan terbukti mengalahkan champion — bukan pengganti yang diasumsikan lebih baik.
 
 Fitur paling prediktif (permutation importance): `avg_lag_3m` dan `lag_prev` — **momentum keterlambatan**, konsisten dengan analisis streak di notebook 02.
 
