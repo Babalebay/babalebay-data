@@ -34,3 +34,10 @@ Review mandiri + verifikasi live di backend lokal (setelah `db:migrate`):
 **Verifikasi parity pasca-fix**: `fs_kpi_parity.py --all-periods` → **100 kombinasi, 0 field berbeda** (sebelumnya 27 BEDA). Verified live: Nov 2025 `penerimaan_sewa`=67,3jt (kini = Streamlit), `total_terbayar_periode`=67,8jt.
 
 **Status**: kelima divergensi resolved di branch `feat/owner-remind-staff` — belum merge ke `main`; menunggu review/merge tim FS. Gate berikutnya: integrasi early-warning (butuh ALTER ENUM `event_type` + `dedup_key`).
+
+## 2026-12-19 — Paket implementasi rule-based diserahkan
+
+- `scripts/early_warning_flags.py` dibuat: scorer referensi champion (Python) dari `payments_clean.csv`; aturan `ot_rate_6m<0,55 (n>=6) OR streak>=3`, cold-start netral.
+- **Cross-validasi ganda**: query SQL kanonik diuji di DB web (periode 2025-12) → 3 flag (A-12, D-13, D-03); output Python identik. D-01 sempat false-positive di query ad-hoc (tidak punya tagihan 2025-12) — desain kandidat sudah mengecualikannya.
+- `reports/early_warning_fs_handoff.md` ditulis: migrasi ENUM+dedup_key, service+endpoint `POST /early-warning/scan` (dry_run), dedup, testing, rollout shadow→aktif, acceptance criteria.
+- Status: **menunggu tim FS implementasi**; parity gate 0 BEDA tetap prasyarat.
